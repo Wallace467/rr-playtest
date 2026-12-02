@@ -14,12 +14,12 @@
   #game{top:env(safe-area-inset-top,0px) !important;bottom:env(safe-area-inset-bottom,0px) !important;left:env(safe-area-inset-left,0px) !important;right:env(safe-area-inset-right,0px) !important}
   #game>#rr-root{height:100% !important}
 }</style>
-<meta name="rr-pwa" content="2026-12-02-f80de2f7-36069b74">
-<meta name="rr-pwa-built" content="1796222397">
+<meta name="rr-pwa" content="2026-12-02-6690da6a-fe713a17">
+<meta name="rr-pwa-built" content="1796241477">
 
 <meta name="theme-color" content="#1c1410">
 <title>Range Rat</title>
-<meta name="range-rat-build" content="2026-12-02-f80de2f7">
+<meta name="range-rat-build" content="2026-12-02-6690da6a">
 <meta name="range-rat-unlock" content="full">
 <style>/* Range Rat UI fonts - embedded (base64 woff2, latin subset) so the single-file build works offline.
  * BRIEF s14 (revised 2026-11-25, DECISIONS 95): Atkinson Hyperlegible 400/700 = body text and long readable copy.
@@ -44,10 +44,10 @@ html,body{margin:0;height:100%;background:#1c1410;color:#f3ead2}#game{position:f
 <body>
 <div id="game"></div>
 <script>/* ---- dev build config (build/build.py --dev) ---- */
-window.RR_BUILD = {"devLocked": true, "build": "2026-12-02-f80de2f7", "features": ["feedback", "dev"]};
+window.RR_BUILD = {"devLocked": true, "build": "2026-12-02-6690da6a", "features": ["feedback", "dev"]};
 </script>
 <script>/* ---- feedback config (build/build.py) ---- */
-window.RR_FEEDBACK_CONFIG = {"endpoint": "https://discord.com/api/webhooks/1564911753525993622/5cSgECN_cza_5BLBWjD0GoB0j8h0n_JIy1CJzBs1miOLsxpP3s_9K9bPQ1prPiEKUhLc", "build": "2026-12-02-f80de2f7", "builtAt": "2026-12-02T14:39:57Z"};
+window.RR_FEEDBACK_CONFIG = {"endpoint": "https://discord.com/api/webhooks/1564911753525993622/5cSgECN_cza_5BLBWjD0GoB0j8h0n_JIy1CJzBs1miOLsxpP3s_9K9bPQ1prPiEKUhLc", "build": "2026-12-02-6690da6a", "builtAt": "2026-12-02T19:57:57Z"};
 </script>
 <script>/* ---- ui/feedback.js ---- */
 /* Range Rat — ui/feedback.js — PLAYTEST-ONLY "Send feedback" (see PLAYTEST.md).
@@ -10004,6 +10004,7 @@ window.DIALOG = {
     flashes: "Flashes",
     contrast: "High contrast",
     plainPanels: "Clubhouse only", // Display: always the base UI look (DECISIONS 50)
+    sharpPixels: "Sharp pixels", // Display: crisp pixels at any window size (DECISIONS 111)
     ballMarks: "Ball markings",
     pauseAway: "Pause if away",
     pause: "Pause",
@@ -10056,6 +10057,7 @@ window.DIALOG = {
       flashes: "Screen flashes on bonks, gear-ups and big buys.",
       contrast: "Bolder borders, brighter text, outlines on the field.",
       plainPanels: "Always the Clubhouse look, whatever panels you own.",
+      sharpPixels: "Every pixel the same size, even if the field gets smaller.",
       ballMarks: "Special balls get a stripe, a glint or a ring.",
       pauseAway: "Stops the game when the window loses focus.",
       keyMode: "Hold: keep the key down. Toggle: tap once to walk on.",
@@ -10149,6 +10151,16 @@ window.DIALOG = {
           title: "Coming next",
           items: [
             "Written when the next build goes out."
+          ]
+        },
+        "2026-12-02-train18": {
+          title: "Desk mode and sharper pixels",
+          items: [
+            "Desk mode: drag a corner to resize the window, or use Smaller and Bigger. It settles on a crisp size.",
+            "Put the Desk window anywhere: it snaps to the screen's edges and can stay On top.",
+            "The Desk shop's Buy buttons are easy to read again.",
+            "On big screens the field's pixels are now crisp, and Display has a Sharp pixels switch for any size.",
+            "The scenery now carries on all round the field, with no frame."
           ]
         },
         "2026-12-02-train17": {
@@ -10376,6 +10388,11 @@ window.DIALOG = {
       size: "Size",
       glass: "Glass",
       glassHint: "See-through around the range; clicks go past it",
+      smaller: "Smaller",
+      bigger: "Bigger",
+      onTop: "On top",
+      onTopHint: "Stays over your other windows",
+      resize: "Drag to resize",
       sound: "Sound",
       back: "Back to the big window",
       quit: "Quit",
@@ -14095,6 +14112,7 @@ window.DIALOG = {
       flashes: "Blitzeffekte",
       contrast: "Hoher Kontrast",
       plainPanels: "Nur Clubhaus", // Display: always the base UI look (DECISIONS 50)
+      sharpPixels: "Scharfe Pixel", // Display: crisp pixels at any window size (DECISIONS 111)
       ballMarks: "Ballmarken",
       pauseAway: "Pause wenn weg",
       pause: "Pause",
@@ -14145,6 +14163,7 @@ window.DIALOG = {
         flashes: "Bildblitze bei Treffern, neuer Ausrüstung, großen Käufen.",
         contrast: "Kräftigere Ränder, hellerer Text, Umrisse auf dem Spielfeld.",
         plainPanels: "Immer der Clubhaus-Look, egal welche Paneele du hast.",
+        sharpPixels: "Alle Pixel gleich groß, auch wenn das Feld kleiner wird.",
         ballMarks: "Spezialbälle bekommen einen Streifen, Glanz oder Ring.",
         pauseAway: "Hält das Spiel an, wenn das Fenster den Fokus verliert.",
         keyMode: "Halten: Taste gedrückt lassen. Umschalten: einmal tippen.",
@@ -14236,6 +14255,16 @@ window.DIALOG = {
             title: "Demnächst",
             items: [
               "Wird geschrieben, wenn der nächste Build erscheint."
+            ]
+          },
+          "2026-12-02-train18": {
+            title: "Desktop-Modus und schärfere Pixel",
+            items: [
+              "Desktop-Modus: Zieh an einer Ecke oder nimm Kleiner und Größer. Das Fenster landet auf einer scharfen Größe.",
+              "Das Fenster kann überall hin: Es rastet an den Bildschirmrändern ein und bleibt auf Wunsch Im Vordergrund.",
+              "Die Kaufen-Knöpfe im Shop des Desktop-Modus sind wieder gut lesbar.",
+              "Auf großen Bildschirmen sind die Pixel jetzt scharf, und unter Anzeige gibt es Scharfe Pixel für jede Größe.",
+              "Die Landschaft geht jetzt rund ums Spielfeld weiter, ohne Rahmen."
             ]
           },
           "2026-12-02-train17": {
@@ -14468,6 +14497,11 @@ window.DIALOG = {
         glass: "Glas",
 
         glassHint: "Rund um die Range durchsichtig; Klicks gehen durch",
+        smaller: "Kleiner",
+        bigger: "Größer",
+        onTop: "Im Vordergrund",
+        onTopHint: "Bleibt über deinen anderen Fenstern",
+        resize: "Ziehen, um die Größe zu ändern",
 
         sound: "Ton",
 
@@ -18233,6 +18267,7 @@ window.DIALOG = {
       flashes: "Destellos",
       contrast: "Alto contraste",
       plainPanels: "Solo Casa club", // Display: always the base UI look (DECISIONS 50)
+      sharpPixels: "Píxeles nítidos", // Display: crisp pixels at any window size (DECISIONS 111)
       ballMarks: "Bolas marcadas",
       pauseAway: "Pausa al salir",
       pause: "Pausa",
@@ -18283,6 +18318,7 @@ window.DIALOG = {
         flashes: "Destellos en golpes, equipo nuevo y grandes compras.",
         contrast: "Bordes marcados, texto más claro y contornos en el campo.",
         plainPanels: "Siempre el estilo Casa club, tengas los paneles que tengas.",
+        sharpPixels: "Píxeles iguales, aunque el campo quede más pequeño.",
         ballMarks: "Las bolas especiales llevan una raya, un destello o un aro.",
         pauseAway: "Detiene el juego cuando la ventana pierde el foco.",
         keyMode: "Mantener: tecla pulsada. Alternar: un toque y sigue andando.",
@@ -18373,6 +18409,16 @@ window.DIALOG = {
             title: "Próximamente",
             items: [
               "Se escribirá cuando salga la próxima versión."
+            ]
+          },
+          "2026-12-02-train18": {
+            title: "Modo escritorio y píxeles más nítidos",
+            items: [
+              "Modo escritorio: arrastra una esquina para cambiar el tamaño, o usa Más pequeña y Más grande. Queda en un tamaño nítido.",
+              "Pon la ventana donde quieras: se ajusta a los bordes de la pantalla y puede quedar Siempre visible.",
+              "Los botones de Comprar de la tienda del modo escritorio vuelven a leerse bien.",
+              "En pantallas grandes los píxeles del campo ahora son nítidos, y en Pantalla hay Píxeles nítidos para cualquier tamaño.",
+              "El paisaje ahora sigue alrededor del campo, sin marco."
             ]
           },
           "2026-12-02-train17": {
@@ -18605,6 +18651,11 @@ window.DIALOG = {
         glass: "Cristal",
 
         glassHint: "Transparente alrededor del campo; los clics pasan",
+        smaller: "Más pequeña",
+        bigger: "Más grande",
+        onTop: "Siempre visible",
+        onTopHint: "Se queda encima de tus otras ventanas",
+        resize: "Arrastra para cambiar el tamaño",
 
         sound: "Sonido",
 
@@ -22270,6 +22321,7 @@ window.DIALOG = {
       flashes: "Clarões",
       contrast: "Alto contraste",
       plainPanels: "Painel simples", // Display: always the base UI look (DECISIONS 50)
+      sharpPixels: "Pixels nítidos", // Display: crisp pixels at any window size (DECISIONS 111)
       ballMarks: "Marcas na bola",
       pauseAway: "Pausar se sair",
       pause: "Pausar",
@@ -22320,6 +22372,7 @@ window.DIALOG = {
         flashes: "Flashes em boladas, equipamento novo e grandes compras.",
         contrast: "Bordas mais fortes, texto mais claro, contornos no gramado.",
         plainPanels: "Sempre o visual da Sede do clube, com os painéis que tiver.",
+        sharpPixels: "Pixels do mesmo tamanho, mesmo com o campo menor.",
         ballMarks: "Bolas especiais ganham listra, brilho ou anel.",
         pauseAway: "Pausa o jogo quando a janela perde o foco.",
         keyMode: "Segurar: tecla apertada. Alternar: um toque e o rato anda.",
@@ -22410,6 +22463,16 @@ window.DIALOG = {
             title: "Em breve",
             items: [
               "Escrito quando a próxima versão sair."
+            ]
+          },
+          "2026-12-02-train18": {
+            title: "Modo desktop e pixels mais nítidos",
+            items: [
+              "Modo desktop: arraste um canto para mudar o tamanho, ou use Menor e Maior. A janela fica num tamanho nítido.",
+              "Coloque a janela onde quiser: ela se encaixa nas bordas da tela e pode ficar Sempre visível.",
+              "Os botões Comprar da loja do modo desktop voltaram a ser fáceis de ler.",
+              "Em telas grandes os pixels do campo agora são nítidos, e em Tela há Pixels nítidos para qualquer tamanho.",
+              "A paisagem agora continua ao redor do campo, sem moldura."
             ]
           },
           "2026-12-02-train17": {
@@ -22642,6 +22705,11 @@ window.DIALOG = {
         glass: "Vidro",
 
         glassHint: "Transparente em volta do campo; os cliques passam",
+        smaller: "Menor",
+        bigger: "Maior",
+        onTop: "Sempre visível",
+        onTopHint: "Fica por cima das suas outras janelas",
+        resize: "Arraste para mudar o tamanho",
 
         sound: "Som",
 
@@ -26400,6 +26468,7 @@ window.DIALOG = {
       flashes: "闪光",
       contrast: "高对比度",
       plainPanels: "素面板", // Display: always the base UI look (DECISIONS 50)
+      sharpPixels: "像素对齐", // Display: crisp pixels at any window size (DECISIONS 111)
       ballMarks: "球体标记",
       pauseAway: "离开时暂停",
       pause: "暂停",
@@ -26450,6 +26519,7 @@ window.DIALOG = {
         flashes: "被砸、换新工具和大笔购买时闪屏。",
         contrast: "边框更粗，文字更亮，练习场上加描边。",
         plainPanels: "总是用会所样式，无论你有哪些面板。",
+        sharpPixels: "让每个像素大小一致，即使场地因此变小。",
         ballMarks: "特殊球带有条纹、闪光或圆环标记。",
         pauseAway: "窗口失去焦点时暂停游戏。",
         keyMode: "按住：按着才走。切换：点一下就一直走。",
@@ -26540,6 +26610,16 @@ window.DIALOG = {
             title: "即将推出",
             items: [
               "下个版本发布时再写。"
+            ]
+          },
+          "2026-12-02-train18": {
+            title: "桌面模式和更清楚的像素",
+            items: [
+              "桌面模式：拖动一角调整窗口大小，或用变小和变大，窗口会停在清楚的大小。",
+              "窗口可以放在任何地方：靠近屏幕边时会吸附，也可以置顶。",
+              "桌面模式商店里的购买按钮又看得清了。",
+              "大屏幕上场地的像素现在很清楚，显示里还有像素对齐，任何大小都适用。",
+              "风景现在铺满场地四周，不再有边框。"
             ]
           },
           "2026-12-02-train17": {
@@ -26772,6 +26852,11 @@ window.DIALOG = {
         glass: "透明",
 
         glassHint: "练习场以外透明，点击会穿过去",
+        smaller: "变小",
+        bigger: "变大",
+        onTop: "置顶",
+        onTopHint: "始终显示在其他窗口上方",
+        resize: "拖动以调整大小",
 
         sound: "声音",
 
@@ -31588,6 +31673,7 @@ a.rr-linkbtn{display:inline-flex;align-items:center;justify-content:center;box-s
       lang: '', // '' = follow the browser (navigator.languages) when that locale exists, else English
       shake: true, flashes: true, highContrast: prefersContrast(), pauseUnfocused: false, keyToggle: false, moveKeys: 'wasd',
       gfx: 'auto', showFps: false, // perf pass
+      sharpPixels: false, // DECISIONS 111: crisp pixels at any window size (the field may get smaller); big screens are crisp anyway
       deskSound: false, // Desk mode (DECISIONS 38): quiet unless switched on in its menu
       gusPick: false }; // playtest round 3 note 3 (Ben: off): Gus's pick badge + "Save for" row in the shop, a Settings > Game option: Graphics Auto / High / Low (see GFX in §M) and the optional FPS counter
   }
@@ -47010,6 +47096,7 @@ body.rr-body{margin:0;background:var(--rr-bg);height:100vh;height:100dvh;overflo
         h += tg('highContrast', S('contrast', 'High contrast'), 'contrast');
         if ((B.cosmetics.panel || []).length > 1) h += tg('plainPanels', S('plainPanels', 'Clubhouse only'), 'plainPanels'); // DECISIONS 50: always the base look
         { const m = motionMode(st); h += cycP('motion', S('motionMode', 'Motion'), S('m' + m[0].toUpperCase() + m.slice(1), { full: 'Full', calm: 'Calm', still: 'Still', custom: 'Custom' }[m]), P('hints.motion.' + m, '')); } // Less motion + Screen shake + Flashes in one
+        if (!touchDevice() || DESKTOP_RUN) h += tg('sharpPixels', S('sharpPixels', 'Sharp pixels')); // DECISIONS 111: the window layouts (ui/layout.js fit); phones are whole scales already
         h += cyc('gfx', S('graphics', 'Graphics'), { auto: S('auto', 'Auto'), high: S('high', 'High'), low: S('low', 'Low') }[st.gfx || 'auto'] || S('auto', 'Auto'), 'graphics'); // perf pass (Show FPS: About > Advanced)
         h += inv('intro', S('intro', 'Play intro'), 'intro'); // launch intro (ui/intro.js): studio logo + opening, default on
         if (fsAvailable()) { const f = fsOn(), lbl = P('fullscreen', 'Fullscreen'); h += `<div class="rr-set"><span aria-hidden="true">${esc(lbl)}</span><button class="rr-toggle" role="switch" data-k="set-fullscreen" data-act="fullscreen" aria-checked="${f}" aria-pressed="${f}" aria-label="${esc(lbl)}">${onOff(f)}</button></div>`; } // the desktop window (F11 / Alt+Enter do the same)
@@ -47082,6 +47169,7 @@ body.rr-body{margin:0;background:var(--rr-bg);height:100vh;height:100dvh;overflo
           else if (['shake', 'flashes', 'ballMarks', 'haptics', 'lowPower', 'intro'].includes(k)) state.settings[k] = state.settings[k] === false; // default-on settings
           else state.settings[k] = !state.settings[k];
           sfx('ui_tap'); applySettings(); save(); inst.update(true);
+          if (k === 'sharpPixels') emit('fitChange', { why: k }); // ui/layout.js refits the field
         }));
         el.querySelectorAll('[data-vol]').forEach((s) => { s.addEventListener('input', () => { state.settings[s.dataset.vol] = (+s.value) / 100; s.setAttribute('aria-valuetext', s.value + '%'); applyAudioSettings(); }); s.addEventListener('change', () => { sfx('ui_tap'); save(); }); });
         const CYC = { controls: ['auto', 'joystick', 'tap'], moveKeys: Object.keys(KEYSETS), keyToggle: [false, true], largeText: [false, true], gfx: ['auto', 'high', 'low'], hapticStrength: ['low', 'normal', 'high'] };
@@ -49526,6 +49614,7 @@ body.rr-body{margin:0;background:var(--rr-bg);height:100vh;height:100dvh;overflo
   // leave at null (null = this build). Then put a fresh { id: 'next', draft: true } on top. A draft never shows.
   const WN_LOG = [
     { id: 'next', at: null, draft: true },
+    { id: '2026-12-02-train18', at: null }, // train 18 (wip/train-18, 2 Dec): the Desk mode rework, crisp pixels, the field blends into its scenery (DECISIONS 111)
     { id: '2026-12-02-train17', at: null }, // train 17 (wip/train-17, 2 Dec): the big moments second pass (DECISIONS 108), tidier screens (DECISIONS 110)
     { id: '2026-12-02-train16', at: null }, // train 16 (wip/words-1202, 2 Dec): hits are accidents, clearer payment lines, tip balls picked up, four translations fixed (DECISIONS 109)
     { id: '2026-12-01-train15', at: null }, // train 15 (wip/train-15, 1 Dec): the clearer first two minutes (DECISIONS 107)
@@ -53716,14 +53805,14 @@ body.rr-body{margin:0;background:var(--rr-bg);height:100vh;height:100dvh;overflo
 #rr-root.rl-wide .rr-col{display:grid;grid-template-columns:var(--rl-cw) minmax(0,1fr) var(--rl-sw);grid-template-rows:auto minmax(0,1fr);grid-template-areas:"corner hud side" "corner field side";column-gap:var(--rl-gap);row-gap:calc(10px*var(--rr-fs));padding:var(--rl-pad);align-items:stretch;justify-items:stretch}
 #rr-root.rl-wide .rr-fieldwrap{grid-area:field;min-height:0;min-width:0;overflow:hidden;border:2px solid var(--rr-line);border-radius:calc(10px*var(--rr-round))}
 #rr-root.rl-wide .rr-fieldwrap{background:#1d140f radial-gradient(circle at 50% 40%,#2a1d15,#1a120d 75%)}
-#rr-root.rl-wide .rr-stage{box-shadow:0 0 0 2px #1a110c,0 0 0 4px #5a4232,0 6px 18px rgba(0,0,0,.45)}
+#rr-root.rl-wide .rr-stage{box-shadow:0 0 0 2px #1a110c,0 0 0 4px #5a4232,0 6px 18px rgba(0,0,0,.45)}#rr-root.rl-wide.rl-dressed .rr-stage{box-shadow:none}
 /* the bigger phone field (DECISIONS 55): when a bigger whole scale fits only without it, the small-goal card steps aside
    (rl-bignb; its goals stay in the Journal). A, the dressed sides: the range's surroundings in the letterbox (.rl-sides, two
    strips drawn by the engine), the default on the wide layout (DECISIONS 56) and in a phone field's side gaps (DECISIONS 55
    "phones: dressed gaps"), a preview elsewhere (?sides=A / RANGE_RAT._test.sides). C (a preview, off by default): the field
    framed in the HUD's wood, ring widths in field px (--rl-fu = one logical px in CSS px: crisp at any whole scale) */
 .rl-sides{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
-.rl-sides>div{position:absolute;background-repeat:no-repeat;image-rendering:pixelated;image-rendering:crisp-edges}
+.rl-sides>div{position:absolute;background-repeat:no-repeat;image-rendering:pixelated;image-rendering:crisp-edges}.rl-sides>div.rl-vb{background-repeat:repeat}
 #rr-root.rl-sidesC .rr-fieldwrap{background:var(--rr-bar-tx),var(--rr-bar-bg)!important}
 #rr-root.rl-sidesC .rr-stage{box-shadow:0 0 0 var(--rl-fu) #1a110c,0 0 0 calc(var(--rl-fu)*2) var(--rr-bar-line),0 0 0 calc(var(--rl-fu)*3) #1a110c,0 calc(var(--rl-fu)*2) 0 calc(var(--rl-fu)*3) rgba(0,0,0,.35)!important}
 #rr-root.rl-narrow.rl-bignb #rl-nextbar{display:none}
@@ -54182,6 +54271,8 @@ body.rr-body{margin:0;background:var(--rr-bg);height:100vh;height:100dvh;overflo
     R.on('stun', () => setMood('dizzy', 2200));
     R.on('prestige', () => { const s = stats(); if (s) revealIdx = s.rangeIdx; lastFit = null; apply(); });
     R.on('screen', () => { lastFit = null; setTimeout(apply, 0); });
+    R.on('fitChange', () => { lastFit = null; apply(); }); // Settings > Display > Sharp pixels (DECISIONS 111)
+    R.on('gfx', () => apply()); // graphics level 3 draws at renderScale 1: the crisp sizes change
     R.on('locale', () => { cur = null; lastFit = null; for (const c of journals) journals.delete(c); apply(); }); // a11y/i18n pass: rebuild every column in the new language
     W.addEventListener('resize', () => { lastResizeT = performance.now(); apply(); });
     // the field cell can change size without the window changing (Gus row appears, HUD wraps, tabs change)
@@ -54222,10 +54313,33 @@ body.rr-body{margin:0;background:var(--rr-bg);height:100vh;height:100dvh;overflo
     // smaller than 1x (a very short window, e.g. a 1920x220 strip): shrink to fit rather than crop, so the whole field
     // (and the rat) is always in view. Not pretty, but sane; normal windows never get here.
     if (raw < 1) return Math.max(0.25, raw);
+    // crisp pixels (DECISIONS 111, Ben 2 Dec "Auto + setting"): the art is drawn at renderScale backing px per field px, so
+    // every pixel is the same size only at a whole multiple of it. The window layouts take that crisp size when it costs
+    // about 13% or less (QHD, 4K, ultrawide, a 1366x768 laptop; not 1080p, MacBooks or the Deck), and always with Settings > Display > Sharp pixels on
+    if (crispOn) {
+      const st = Math.max(1, (R && R.renderScale) | 0), c = Math.floor(raw / st + 1e-6) * st;
+      if (c >= st && (c / raw >= CRISP_KEEP || sharpOn())) return c;
+    }
     // integer first (UI.md 2.1). If that leaves more than a quarter of the space empty, use the exact fit:
     // on DPR >= 2 this is invisible, on a DPR-1 desktop window it beats a postage-stamp field.
     return s / raw >= 0.92 ? s : Math.max(1, raw); // owner: "lots and lots of whitespace" -> fill unless integer is within 8%
   };
+  /** a crisp field must also start on a whole device pixel (a centred box can land on a half one: every other row doubled).
+   *  Nudges the stage by the CSS translate property (not transform, which other code may own), now and after the frame */
+  let snapRaf = 0;
+  function snapStage(on) {
+    const st = root && root.querySelector('.rr-stage'); if (!st) return;
+    const put = () => {
+      st.style.translate = ''; if (sidesEl) sidesEl.style.translate = ''; if (!on) return;
+      const c = st.querySelector('canvas'); if (!c) return; const b = c.getBoundingClientRect(), d = dpr();
+      const fx = Math.round(b.left * d) - b.left * d, fy = Math.round(b.top * d) - b.top * d;
+      if (Math.abs(fx) > 0.01 || Math.abs(fy) > 0.01) { const t = `${(fx / d).toFixed(4)}px ${(fy / d).toFixed(4)}px`; st.style.translate = t; if (sidesEl) sidesEl.style.translate = t; } // the scenery moves with the field: no seam
+    };
+    put(); cancelAnimationFrame(snapRaf); snapRaf = requestAnimationFrame(() => { snapRaf = 0; put(); });
+  }
+  const CRISP_KEEP = 0.865, CRISP = !/[?&]crisp=0\b/.test(W.location.search); // ?crisp=0: the fill-the-window fit as before
+  let crispOn = false; // set per layout pass (applyNow): the window layouts only, the phone's own fit (fitB) is whole scales already
+  const sharpOn = () => { try { return !!(R && R.state && R.state.settings && R.state.settings.sharpPixels); } catch (e) { return false; } };
   const em = () => 15 * (parseFloat(getComputedStyle(root).getPropertyValue('--rr-fs')) || 1);
 
   /** apply(): coalesced to one pass per animation frame (resize drags fire many events). applyNow(): immediate. */
@@ -54290,6 +54404,7 @@ body.rr-body{margin:0;background:var(--rr-bg);height:100vh;height:100dvh;overflo
       fw = E.fieldwrap.clientWidth; fh = E.fieldwrap.clientHeight;
       root.style.setProperty('--rl-hudh', E.hud.offsetHeight + 'px'); // the full-height Settings sheet stops under the HUD
     }
+    crispOn = CRISP && lay !== 'narrow';
     s = fit(fw, fh, lw, lh);
     const s2 = fit(fw, fh, lw, lh - 14);
     if (s2 > s) { s = s2; cropBottom = true; }
@@ -54328,8 +54443,10 @@ body.rr-body{margin:0;background:var(--rr-bg);height:100vh;height:100dvh;overflo
     // phone field leaves (2026-11-15, DECISIONS 55 "phones: dressed gaps": no plain dark bars on phones), a preview elsewhere;
     // never with C. Duo and Desk mode unchanged
     const dress = (lay === 'wide' || sid.indexOf('A') >= 0) && sid.indexOf('C') < 0 && !padX; // the page strips: wide (and ?sides=A); a phone draws its world in the canvas
+    root.classList.toggle('rl-dressed', !!dress); // the scenery all round: no frame (Ben 2 Dec: "it should blend in nicely")
     R.setViewport({ cssW, cssH, scale: s / dpr(), cropY: cropTop || undefined, cropX: cropX || undefined, dress: dress || undefined, padX: padX || undefined, edgeX });
     lastFit = { lay, s, cssW, cssH, cropBottom, cropTop, cropX, dress, padX, W: Wd, H: Hd, fw, fh, arith };
+    snapStage(crispOn && s >= 1 && Math.abs(s / Math.max(1, (R.renderScale | 0) || 1) - Math.round(s / Math.max(1, (R.renderScale | 0) || 1))) < 1e-6);
     if (lay === 'narrow') fitCheckSoon();
     if (lay === 'wide') { els.corner.dataset.fitk = ''; }
     // pixels are sampled only outside a resize drag; during a drag the cached bands are re-laid out arithmetically
@@ -54429,7 +54546,7 @@ body.rr-body{margin:0;background:var(--rr-bg);height:100vh;height:100dvh;overflo
     if (!on) { if (sidesEl) sidesEl.style.display = 'none'; sidesK = ''; return; }
     if (!sidesEl || sidesEl.parentNode !== E.fieldwrap) {
       sidesEl = document.createElement('div'); sidesEl.className = 'rl-sides'; sidesEl.setAttribute('aria-hidden', 'true');
-      sidesEl.innerHTML = '<div></div><div></div>';
+      sidesEl.innerHTML = '<div></div><div></div><div class="rl-vb"></div><div class="rl-vb"></div><div class="rl-vb"></div>';
       E.fieldwrap.insertBefore(sidesEl, E.fieldwrap.firstChild); sidesK = ''; sidesPicK = ['', ''];
     }
     sidesEl.style.display = '';
@@ -54457,6 +54574,36 @@ body.rr-body{margin:0;background:var(--rr-bg);height:100vh;height:100dvh;overflo
         }, 'image/png');
       } catch (e) { /* no picture: the mat shows */ }
     }
+    paintVBands(f, u, stL, stT, cy, L, Rt, N);
+  }
+  // the scenery above and below a field that doesn't fill its cell's height (a crisp size, DECISIONS 111; Ben 2 Dec "Extend the
+  // scenery"): above, the sky's top colour carries on up; below, the strips' last 48 rows of grass and trees repeat down, each
+  // half lined up with its own strip. Made from the same graded strips, so dusk, night and the range change come with them
+  const VB_ROWS = 48;
+  let vbK = '', vbUrl = ['', ''];
+  function paintVBands(f, u, stL, stT, cy, L, Rt, N) {
+    const box = sidesEl.children, top = box[2], bl = box[3], br = box[4];
+    const gapB = lastFit.fh - stT - lastFit.cssH;
+    if (stT < 0.5 && gapB < 0.5) { for (const b of [top, bl, br]) b.style.display = 'none'; vbK = ''; return; }
+    const mid = stL + lastFit.cssW / 2, vis = cy + lastFit.cssH / u; // visible logical rows end here (a cropped bottom included)
+    const k = [u, stL, stT, cy, lastFit.cssW, lastFit.cssH, lastFit.fw, lastFit.fh, N, L.key, Rt.key].join('|'); if (k === vbK) return; vbK = k;
+    top.style.display = stT >= 0.5 ? '' : 'none'; bl.style.display = br.style.display = gapB >= 0.5 ? '' : 'none';
+    try {
+      const sy = L.cv.height / f.h, px = L.cv.getContext('2d').getImageData(0, Math.max(0, Math.round(cy * sy)), 1, 1).data;
+      Object.assign(top.style, { left: '0px', top: '0px', width: lastFit.fw + 'px', height: Math.ceil(stT) + 'px', background: `rgb(${px[0]},${px[1]},${px[2]})` });
+    } catch (e) { top.style.display = 'none'; }
+    const T = Math.max(8, Math.min(VB_ROWS, Math.floor(vis) - 120)), y0 = stT + lastFit.cssH;
+    [[bl, L, 0, 0, stL + (SIDE_EDGE - (lastFit.cropX || 0) - N) * u], [br, Rt, 1, mid, stL + (f.w - SIDE_EDGE - (lastFit.cropX || 0)) * u]].forEach(([b, st, i, x, sx]) => {
+      const w = i ? lastFit.fw - mid : mid;
+      Object.assign(b.style, { left: x + 'px', top: y0 + 'px', width: w + 'px', height: Math.ceil(gapB) + 'px', backgroundSize: (N * u) + 'px ' + (T * u) + 'px', backgroundPosition: (sx - x) + 'px 0px' });
+      try {
+        const sy = st.cv.height / f.h, h = Math.round(T * sy), tc = document.createElement('canvas'); tc.width = st.cv.width; tc.height = h;
+        tc.getContext('2d').drawImage(st.cv, 0, Math.round((vis - T) * sy), st.cv.width, h, 0, 0, st.cv.width, h);
+        const url = tc.toDataURL('image/png'), old = vbUrl[i]; vbUrl[i] = url;
+        b.style.backgroundImage = old && old !== url ? `url(${url}), url(${old})` : `url(${url})`; // the old picture stays under the new one until it is decoded
+        if (old && old !== url) setTimeout(() => { if (vbUrl[i] === url) b.style.backgroundImage = `url(${url})`; }, 1000);
+      } catch (e) { b.style.display = 'none'; }
+    });
   }
 
   let sampler = null, settleT = 0, bandCols = null, skyKeyAt = null, skyT = 0, readDrawn = -1;
@@ -55300,7 +55447,7 @@ body.rr-body{margin:0;background:var(--rr-bg);height:100vh;height:100dvh;overflo
  * the desktop wrapper's desk window, or the ?desk=1|2|3 dev/test hook). Desk mode is decided once per page load.
  *
  *   the field     the portrait field alone, backing store 180x320 (the engine's renderScale 1), integer-scaled in DEVICE
- *                 pixels with image-rendering: pixelated, top-left in the window (the wrapper sizes the window to it)
+ *                 pixels with image-rendering: pixelated, centred in the window (the wrapper snaps the window to fit it)
  *   the bar       the field's top band (14 logical px): a drag grip, ONE chip (acorns + acorns a second) and the corner
  *                 button. Glass: that band is see-through (the canvas loses its sky band) and clicks pass through it,
  *                 except on the grip / chip / button (and anything open over the field)
@@ -55315,9 +55462,10 @@ body.rr-body{margin:0;background:var(--rr-bg);height:100vh;height:100dvh;overflo
  * no CSS animations, transitions, shadows or filters in the desk chrome; nothing measures layout per frame. The engine
  * does the rest (loop/game.js DESK: timers instead of rAF, draws only when something moved, none while hidden).
  *
- * Wrapper API (desktop/app/preload.js, window.RR_DESKTOP.desk): config {scale, glass, canGlass, platform}, set({scale |
- * glass}), leave(), quit(), ignore(bool), rects([...]), onUpdate(cb), onVisibility(cb). Without the wrapper (?desk=) the
- * buttons only change this page.
+ * Wrapper API (desktop/app/preload.js, window.RR_DESKTOP.desk): config {zoom, k, kMin, kMax, onTop, canOnTop, glass,
+ * canGlass, platform}, set({step: -1 | 1} | {onTop} | {glass}), leave(), quit(), ignore(bool), rects([...]), onUpdate(cb),
+ * onVisibility(cb). Without the wrapper (?desk=) the size and on-top buttons are off and the rest only change this page.
+ * The Desk mode rework (DECISIONS 111, 2 Dec 2026): the window resizes freely and snaps to a crisp size when you let go.
  */
 (function (W) {
   'use strict';
@@ -55335,7 +55483,8 @@ html.dk-html{--dk-z:.5625}
 #rr-root.rl-desk{background:transparent!important;--dk-s:1px}
 #rr-root.rl-desk .rr-col{display:block!important;position:absolute;inset:0;padding:0;margin:0}
 #rr-root.rl-desk .rr-wind,#rr-root.rl-desk .rr-fx>.rr-bubble,#rr-root.rl-desk .rr-hud,#rr-root.rl-desk .rr-bottom,#rr-root.rl-desk #rl-side,#rr-root.rl-desk #rl-corner,#rr-root.rl-desk #rl-gusdock,#rr-root.rl-desk .rh-obj{display:none!important}
-#rr-root.rl-desk .rr-fieldwrap{position:absolute;inset:0;background:transparent!important;overflow:hidden;border:0;box-shadow:none!important}
+#rr-root.rl-desk.dk-solid{background:#120d0a!important} /* a window between crisp sizes: the field sits centred on this */
+#rr-root.rl-desk .rr-fieldwrap{position:absolute;left:var(--dk-x,0px);top:var(--dk-y,0px);width:var(--dk-w,100%);height:var(--dk-h,100%);background:transparent!important;overflow:hidden;border:0;box-shadow:none!important}
 #rr-root.rl-desk .rr-stage{position:absolute!important;left:0;top:var(--dk-top,0px);margin:0!important;box-shadow:none!important}
 #rr-root.rl-desk .rr-stage canvas{image-rendering:pixelated;image-rendering:crisp-edges}
 #rr-root.rl-desk .rr-pdock,#rr-root.rl-desk .rr-banner,#rr-root.rl-desk .rr-autobtn,#rr-root.rl-desk .rr-dodgebtn,#rr-root.rl-desk .rr-chestbtn,
@@ -55351,6 +55500,11 @@ html.dk-html .rh-scrim{padding:4px}
 #dk-sp{flex:1 1 0}
 #dk-menu{flex:0 0 auto;width:calc(var(--dk-s)*12);height:calc(var(--dk-s)*11);padding:0;border:max(1px,calc(var(--dk-s)*.5)) solid #5a4232;border-radius:calc(var(--dk-s)*2.5);background:#2a1d16;color:#fffaee;font-size:calc(var(--dk-s)*8);line-height:1;display:grid;place-items:center;cursor:pointer}
 #dk-menu[aria-expanded=true]{background:#f2c641;color:#2a1c16;border-color:#f2c641}
+.dk-rz{position:absolute;bottom:0;z-index:41;width:calc(var(--dk-s)*11);height:calc(var(--dk-s)*11);opacity:.7;touch-action:none}
+.dk-rz[hidden]{display:none}
+#dk-rz-br{right:0;cursor:nwse-resize;background:linear-gradient(135deg,transparent 0 52%,#fffaee 52% 60%,transparent 60% 70%,#fffaee 70% 78%,transparent 78%)}
+#dk-rz-bl{left:0;cursor:nesw-resize;background:linear-gradient(225deg,transparent 0 52%,#fffaee 52% 60%,transparent 60% 70%,#fffaee 70% 78%,transparent 78%)}
+.dk-rz:hover,.dk-rz.on{opacity:1}
 #dk-pop{position:absolute;z-index:45;left:0;top:calc(var(--dk-s)*${BAND});width:calc(var(--dk-s)*${FW});height:calc(var(--dk-s)*${FH - BAND});overflow:hidden;background:#1c1410}
 #dk-pop[hidden]{display:none}
 #dk-pop .dk-in{zoom:var(--dk-z);width:320px;height:var(--dk-ih,546px);display:flex;flex-direction:column;color:var(--rr-text,#fffaee);font-family:var(--rr-font-body,system-ui,sans-serif);font-size:15px}
@@ -55360,16 +55514,22 @@ html.dk-html .rh-scrim{padding:4px}
 #dk-pop .dk-ctl{display:flex;flex-wrap:wrap;gap:5px 8px;align-items:center;padding:5px 8px 6px;border-top:2px solid #5a4232;background:#241913}
 #dk-pop .dk-ctl .dk-grp{display:flex;gap:4px;align-items:center}
 #dk-pop .dk-ctl .lbl{font-size:13px;color:var(--rr-text2,#d8c7a8)}
-#dk-pop button{min-height:32px;padding:2px 9px;border-radius:8px;border:2px solid #5a4232;background:#33261d;color:#fffaee;font-weight:700}
-#dk-pop button[aria-pressed=true]{background:#f2c641;border-color:#f2c641;color:#2a1c16}
+#dk-pop .dk-head button,#dk-pop .dk-ctl button{min-height:32px;padding:2px 9px;border-radius:8px;border:2px solid #5a4232;background:#33261d;color:#fffaee;font-weight:700}
+#dk-pop .dk-ctl button[aria-pressed=true]{background:#f2c641;border-color:#f2c641;color:#2a1c16}
 #dk-pop .dk-wide{flex:1 1 auto}#dk-pop .dk-grp.dk-wide{width:100%}
+#dk-pop .dk-ctl button:disabled{opacity:.45}
+#dk-pop .dk-ctl button.dk-step{min-width:34px;font-size:18px;line-height:1}
 #dk-pop .dk-keys{width:100%;font-size:11px;color:var(--rr-text2,#d8c7a8);text-align:center}
 #rr-root.rl-desk *,#rr-root.rl-desk *::before,#rr-root.rl-desk *::after{transition:none!important;animation-iteration-count:1!important} /* nothing loops forever on a window that sits there all day (the chest bob, glows) */
 #dk-bar *,#dk-pop *{animation:none!important}
+#rr-root.rl-desk .rr-banner.rr-trophy{width:96%;gap:6px;padding:4px 6px 4px 4px}
+#rr-root.rl-desk .rr-banner.rr-trophy .t,#rr-root.rl-desk .rr-banner.rr-trophy .rw{display:none}
+#rr-root.rl-desk .rr-banner.rr-trophy .tm{width:30px;height:30px}#rr-root.rl-desk .rr-banner.rr-trophy .tm img{width:28px;height:28px}
+#rr-root.rl-desk .rr-banner.rr-trophy .n{font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 `;
 
   let R = null, root = null, E = null, cfg = null, bar = null, pop = null, shopInst = null, booted = false;
-  let fit = { s: 1, k: 1, top: 0 }, rects = [], ignoring = null, chipT = 0, chipSig = '';
+  let fit = { s: 1, k: 1, top: 0, x: 0, y: 0 }, rects = [], ignoring = null, chipT = 0, chipSig = '';
 
   function init() {
     R = W.RANGE_RAT;
@@ -55409,6 +55569,18 @@ html.dk-html .rh-scrim{padding:4px}
     pop.querySelector('[data-dk=close]').addEventListener('click', (e) => { e.stopPropagation(); closePop(); });
     pop.querySelector('[data-dk=ctl]').addEventListener('click', onCtl);
     E.fieldwrap.appendChild(pop);
+    // the bottom corners resize the window (the wrapper follows the cursor and snaps to a crisp size when you let go)
+    const w = wrap();
+    for (const c of ['bl', 'br']) {
+      const h = D.createElement('div'); h.id = 'dk-rz-' + c; h.className = 'dk-rz'; h.title = tx('resize', 'Drag to resize'); h.setAttribute('aria-hidden', 'true');
+      h.hidden = !(w && typeof w.resize === 'function');
+      let active = false;
+      const end = () => { if (!active) return; active = false; h.classList.remove('on'); try { w.resize('end', c); } catch (e) { /* ignore */ } };
+      h.addEventListener('pointerdown', (e) => { e.stopPropagation(); e.preventDefault(); if (!w || e.button !== 0) return; active = true; h.classList.add('on'); try { h.setPointerCapture(e.pointerId); } catch (er) { /* ignore */ } try { w.resize('start', c); } catch (er) { active = false; } });
+      h.addEventListener('pointerup', end); h.addEventListener('pointercancel', end); h.addEventListener('lostpointercapture', end);
+      for (const ev of ['mousedown', 'click']) h.addEventListener(ev, (e) => e.stopPropagation());
+      E.fieldwrap.appendChild(h);
+    }
   }
   function wtInfo() { try { return R.workTimer ? R.workTimer() : null; } catch (e) { return null; } }
   function chipSoon() { if (chipT || R.deskInfo().hidden) return; chipT = setTimeout(() => { chipT = 0; updateChip(false); }, 250); }
@@ -55438,12 +55610,14 @@ html.dk-html .rh-scrim{padding:4px}
     collectRects(); R.deskRedraw && R.deskRedraw();
   }
   function renderCtl() {
-    const ctl = pop.querySelector('[data-dk=ctl]'), sc = cfg.scale | 0 || 1, snd = !!(R.desk && R.desk.sound);
+    const ctl = pop.querySelector('[data-dk=ctl]'), snd = !!(R.desk && R.desk.sound);
     const on = dget('settings.on', 'On'), off = dget('settings.off', 'Off');
     const mac = /mac/i.test(cfg.platform || (W.RR_DESKTOP && W.RR_DESKTOP.platform) || '') || cfg.platform === 'darwin';
-    let h = `<div class="dk-grp"><span class="lbl">${esc(tx('size', 'Size'))}</span>${[1, 2, 3].map((n) => `<button type="button" data-dk-scale="${n}" aria-pressed="${n === sc}">${n}x</button>`).join('')}</div>`;
+    const w0 = wrap(), canS = !!w0 && cfg.kMin != null && cfg.k > cfg.kMin, canB = !!w0 && cfg.kMax != null && cfg.k < cfg.kMax;
+    let h = `<div class="dk-grp"><span class="lbl">${esc(tx('size', 'Size'))}</span><button type="button" class="dk-step" data-dk-act="smaller" aria-label="${esc(tx('smaller', 'Smaller'))}" title="${esc(tx('smaller', 'Smaller'))}"${canS ? '' : ' disabled'}>−</button><button type="button" class="dk-step" data-dk-act="bigger" aria-label="${esc(tx('bigger', 'Bigger'))}" title="${esc(tx('bigger', 'Bigger'))}"${canB ? '' : ' disabled'}>+</button></div>`;
     h += `<div class="dk-grp"><span class="lbl">${esc(tx('sound', 'Sound'))}</span><button type="button" data-dk-act="sound" role="switch" aria-checked="${snd}" aria-pressed="${snd}">${esc(snd ? on : off)}</button></div>`;
     if (cfg.canGlass) h += `<div class="dk-grp" title="${esc(tx('glassHint', 'See-through around the range; clicks go past it'))}"><span class="lbl">${esc(tx('glass', 'Glass'))}</span><button type="button" data-dk-act="glass" role="switch" aria-checked="${!!cfg.glass}" aria-pressed="${!!cfg.glass}">${esc(cfg.glass ? on : off)}</button></div>`;
+    if (cfg.canOnTop) h += `<div class="dk-grp" title="${esc(tx('onTopHint', 'Stays over your other windows'))}"><span class="lbl">${esc(tx('onTop', 'On top'))}</span><button type="button" data-dk-act="ontop" role="switch" aria-checked="${cfg.onTop !== false}" aria-pressed="${cfg.onTop !== false}">${esc(cfg.onTop !== false ? on : off)}</button></div>`;
     const w = wtInfo();
     if (w && w.avail) { // the Work timer (desktop build): opens its panel over the field; the button says what is running
       const t = dget('text.focus.title', 'Work timer'), lb = w.phase === 'idle' ? dget('settings.deskOpen', 'Open') : w.short;
@@ -55456,8 +55630,9 @@ html.dk-html .rh-scrim{padding:4px}
   function onCtl(e) {
     const b = e.target && e.target.closest ? e.target.closest('button') : null; if (!b) return; e.stopPropagation();
     const w = wrap();
-    if (b.dataset.dkScale) { const n = +b.dataset.dkScale; cfg.scale = n; if (w) w.set({ scale: n }); renderCtl(); return; }
     const a = b.dataset.dkAct;
+    if (a === 'smaller' || a === 'bigger') { if (w) w.set({ step: a === 'bigger' ? 1 : -1 }); return; } // the wrapper answers with rr:desk-update
+    if (a === 'ontop') { cfg.onTop = cfg.onTop === false; if (w) w.set({ onTop: cfg.onTop }); renderCtl(); return; }
     if (a === 'sound') { try { R.setDeskSound(!(R.desk && R.desk.sound)); } catch (er) { /* ignore */ } renderCtl(); }
     else if (a === 'glass') { cfg.glass = !cfg.glass; if (w) w.set({ glass: cfg.glass }); applyGlass(); relayout(); renderCtl(); }
     else if (a === 'back') { try { R.save(); W.RR_DESKTOP.storage.flush(); } catch (er) { /* the wrapper saves on switch too */ } if (w && w.leave) w.leave(); }
@@ -55467,13 +55642,17 @@ html.dk-html .rh-scrim{padding:4px}
 
   // ------------------------------------------------------------------ layout (ui/layout.js hands the 'desk' layout here)
   function applyGlass() { if (!root) return; root.classList.toggle('dk-glass', !!cfg.glass); root.classList.toggle('dk-solid', !cfg.glass); if (!cfg.glass) setIgnore(false); }
-  /** fit the field: k device px per field px (integer, >= 1), top-left; glass crops the canvas' sky band (the bar sits there) */
+  /** fit the field: k device px per field px (integer, >= 1), centred in the window on whole device px (the wrapper snaps
+   *  the window to a crisp size when a resize ends, so the gap is 0 then; while you drag an edge the field steps between
+   *  crisp sizes); glass crops the canvas' sky band (the bar sits there) */
   function apply() {
     if (!root || !R) return;
     root.classList.add('rl-desk');
     const dpr = W.devicePixelRatio || 1, Wd = root.clientWidth || W.innerWidth, Hd = root.clientHeight || W.innerHeight;
     const k = Math.max(1, Math.floor(Math.min(Wd * dpr / FW, Hd * dpr / FH) + 1e-6)), s = k / dpr, glass = !!cfg.glass;
-    fit = { s, k, top: glass ? BAND * s : 0 };
+    const x = Math.max(0, Math.floor((Wd - FW * s) / 2 * dpr) / dpr), y = Math.max(0, Math.floor((Hd - FH * s) / 2 * dpr) / dpr);
+    fit = { s, k, top: glass ? BAND * s : 0, x, y };
+    root.style.setProperty('--dk-x', x + 'px'); root.style.setProperty('--dk-y', y + 'px'); root.style.setProperty('--dk-w', FW * s + 'px'); root.style.setProperty('--dk-h', FH * s + 'px');
     root.style.setProperty('--dk-s', s + 'px'); D.documentElement.style.setProperty('--dk-z', String(FW * s / 320)); root.style.setProperty('--dk-top', fit.top + 'px');
     root.style.setProperty('--dk-ih', Math.floor((FH - BAND) * 320 / FW) + 'px'); // the pop-out's inner height in its own (zoomed) px
     R.setViewport({ cssW: FW * s, cssH: (glass ? FH - BAND : FH) * s, scale: s, cropY: glass ? BAND : undefined });
@@ -55488,8 +55667,8 @@ html.dk-html .rh-scrim{padding:4px}
   function collectRects() {
     if (!root) return;
     const r = (el) => { if (!el || el.hidden) return null; const b = el.getBoundingClientRect(); return b.width && b.height ? { x: Math.round(b.left), y: Math.round(b.top), w: Math.round(b.width), h: Math.round(b.height) } : null; };
-    const list = [{ x: 0, y: Math.round(fit.top || BAND * fit.s), w: Math.round(FW * fit.s), h: Math.round((FH - BAND) * fit.s) }]; // the field below the band
-    for (const id of ['dk-grip', 'dk-chip', 'dk-menu']) { const q = r(D.getElementById(id)); if (q) list.push(q); }
+    const list = [{ x: Math.round(fit.x), y: Math.round(fit.y + (fit.top || BAND * fit.s)), w: Math.round(FW * fit.s), h: Math.round((FH - BAND) * fit.s) }]; // the field below the band
+    for (const id of ['dk-grip', 'dk-chip', 'dk-menu', 'dk-rz-bl', 'dk-rz-br']) { const q = r(D.getElementById(id)); if (q) list.push(q); }
     if (pop && !pop.hidden) { const q = r(pop); if (q) list.push(q); }
     const sig = JSON.stringify(list); if (sig === JSON.stringify(rects)) return; rects = list;
     const w = wrap(); if (w && w.rects) try { w.rects(list); } catch (e) { /* ignore */ }

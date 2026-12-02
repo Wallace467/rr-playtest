@@ -14,12 +14,12 @@
   #game{top:env(safe-area-inset-top,0px) !important;bottom:env(safe-area-inset-bottom,0px) !important;left:env(safe-area-inset-left,0px) !important;right:env(safe-area-inset-right,0px) !important}
   #game>#rr-root{height:100% !important}
 }</style>
-<meta name="rr-pwa" content="2026-12-01-c0d35864-ad41631f">
-<meta name="rr-pwa-built" content="1796146237">
+<meta name="rr-pwa" content="2026-12-02-0360247e-65194ba2">
+<meta name="rr-pwa-built" content="1796199391">
 
 <meta name="theme-color" content="#1c1410">
 <title>Range Rat</title>
-<meta name="range-rat-build" content="2026-12-01-c0d35864">
+<meta name="range-rat-build" content="2026-12-02-0360247e">
 <meta name="range-rat-unlock" content="full">
 <style>/* Range Rat UI fonts - embedded (base64 woff2, latin subset) so the single-file build works offline.
  * BRIEF s14 (revised 2026-11-25, DECISIONS 95): Atkinson Hyperlegible 400/700 = body text and long readable copy.
@@ -44,10 +44,10 @@ html,body{margin:0;height:100%;background:#1c1410;color:#f3ead2}#game{position:f
 <body>
 <div id="game"></div>
 <script>/* ---- dev build config (build/build.py --dev) ---- */
-window.RR_BUILD = {"devLocked": true, "build": "2026-12-01-c0d35864", "features": ["feedback", "dev"]};
+window.RR_BUILD = {"devLocked": true, "build": "2026-12-02-0360247e", "features": ["feedback", "dev"]};
 </script>
 <script>/* ---- feedback config (build/build.py) ---- */
-window.RR_FEEDBACK_CONFIG = {"endpoint": "https://discord.com/api/webhooks/1564911753525993622/5cSgECN_cza_5BLBWjD0GoB0j8h0n_JIy1CJzBs1miOLsxpP3s_9K9bPQ1prPiEKUhLc", "build": "2026-12-01-c0d35864", "builtAt": "2026-12-01T17:30:37Z"};
+window.RR_FEEDBACK_CONFIG = {"endpoint": "https://discord.com/api/webhooks/1564911753525993622/5cSgECN_cza_5BLBWjD0GoB0j8h0n_JIy1CJzBs1miOLsxpP3s_9K9bPQ1prPiEKUhLc", "build": "2026-12-02-0360247e", "builtAt": "2026-12-02T08:16:30Z"};
 </script>
 <script>/* ---- ui/feedback.js ---- */
 /* Range Rat — ui/feedback.js — PLAYTEST-ONLY "Send feedback" (see PLAYTEST.md).
@@ -10003,7 +10003,7 @@ window.DIALOG = {
     shake: "Screen shake",
     flashes: "Flashes",
     contrast: "High contrast",
-    plainPanels: "Plain panels", // Display: always the base UI look (DECISIONS 50)
+    plainPanels: "Clubhouse only", // Display: always the base UI look (DECISIONS 50)
     ballMarks: "Ball markings",
     pauseAway: "Pause if away",
     pause: "Pause",
@@ -10058,7 +10058,7 @@ window.DIALOG = {
       plainPanels: "Always the Clubhouse look, whatever panels you own.",
       ballMarks: "Special balls get a stripe, a glint or a ring.",
       pauseAway: "Stops the game when the window loses focus.",
-      keyMode: "Toggle: tap a direction once to keep walking.",
+      keyMode: "Hold: keep the key down. Toggle: tap once to walk on.",
       graphics: "Auto turns effects down if the game can't keep up.",
       showFps: "A small frame-rate counter on the field.",
       deskMode: "A small range that stays on top in a screen corner.", // Desk mode (DECISIONS 38)
@@ -10149,6 +10149,15 @@ window.DIALOG = {
           title: "Coming next",
           items: [
             "Written when the next build goes out."
+          ]
+        },
+        "2026-12-01-train15": {
+          title: "A clearer first day",
+          items: [
+            "A new game starts with one delivery: collect 6 balls and bring them to the ball house.",
+            "The ball house has its own sign at the top, so its balls and yours don’t get mixed up.",
+            "Before the first gear, one small goal shows at a time.",
+            "After your first Retriever Tube, the next three shots land close together."
           ]
         },
         "2026-12-01-train14": {
@@ -10792,7 +10801,7 @@ window.DIALOG = {
       where: {"hat": "On your rat's head", "outfit": "On your rat", "paint": "On your cart and tractor", "trail": "Behind your rat as it runs", "decor": "On the ball house roof", "flag": "On the yardage flags, out on the field", "pin": "On the pins on the target greens", "grass": "Mowed into the whole field", "beds": "Flower beds along the tee line", "tee": "Along the tee line", "sign": "On the ball house's sign", "life": "Out on the range", "regulars": "Golfing at your bays", "panel": "On every sheet, bar and button", "look": "Your rat itself"},
       looksOnly: "Looks only: no effect on earnings.",
       panels: "Panels", // the Tailor's Panels tab (DECISIONS 50)
-      plainOn: "Plain panels is on in Settings: you'll see Clubhouse.",
+      plainOn: "Clubhouse only is on in Settings.",
       equipWhere: "{name}: {where}",
       focusLock: "Work-timer treat: finish {n} work blocks",
       rat: "Rat",
@@ -13109,6 +13118,30 @@ window.DIALOG = {
   });
 })(window.DIALOG);
 /* ---- end of the grouped shop block ---- */
+/* ---- the first two minutes (loop/26_first2.js §FT, DECISIONS 107; ?first2=0 off): the first delivery goal,
+ * the ball house label and its empty warning, the first helper on the goal strip. Every locale file carries the same block at its end. ---- */
+(function (D) {
+  if (!D) return;
+  const isO = (v) => !!v && typeof v === 'object' && !Array.isArray(v);
+  const merge = (dst, src) => { for (const k of Object.keys(src)) { if (isO(src[k]) && isO(dst[k])) merge(dst[k], src[k]); else dst[k] = src[k]; } return dst; };
+  merge(D, {
+    "text": {
+      "first2": {
+        "collect": "Collect {n} balls, then bring them back",
+        "bring": "Bring them to the ball house",
+        "word": "House",
+        "house": "Ball house",
+        "empty": "House empty",
+        "emptyLong": "House empty: bring balls back",
+        "short": "Beetle",
+        "fetches": "Fetches balls",
+        "whyBuy": "Picks up balls for you while you work, all day long.",
+        "ariaBuy": "{name}: picks up balls. {n} of {m} acorns saved."
+      }
+    }
+  });
+})(window.DIALOG);
+/* ---- end of the first two minutes block ---- */
 
 /* ---- locales (accessibility & localisation pass) ----
  * The tables above are English and are also the fallback for every other locale.
@@ -14073,7 +14106,7 @@ window.DIALOG = {
         plainPanels: "Immer der Clubhaus-Look, egal welche Paneele du hast.",
         ballMarks: "Spezialbälle bekommen einen Streifen, Glanz oder Ring.",
         pauseAway: "Hält das Spiel an, wenn das Fenster den Fokus verliert.",
-        keyMode: "Umschalten: Richtung einmal tippen, dann läuft die Ratte.",
+        keyMode: "Halten: Taste gedrückt lassen. Umschalten: einmal tippen.",
         graphics: "Auto senkt Effekte, wenn das Spiel nicht mitkommt.",
         showFps: "Ein kleiner Bildraten-Zähler auf dem Spielfeld.",
         deskMode: "Eine kleine Range, immer im Vordergrund in einer Ecke.", // Desk mode (DECISIONS 38)
@@ -14162,6 +14195,15 @@ window.DIALOG = {
             title: "Demnächst",
             items: [
               "Wird geschrieben, wenn der nächste Build erscheint."
+            ]
+          },
+          "2026-12-01-train15": {
+            title: "Ein klarerer erster Tag",
+            items: [
+              "Ein neues Spiel beginnt mit einer Lieferung: 6 Bälle sammeln und zum Ballhaus bringen.",
+              "Das Ballhaus hat oben sein eigenes Zeichen, damit du seine Bälle und deine nicht verwechselst.",
+              "Vor der ersten Ausrüstung siehst du immer nur ein kleines Ziel.",
+              "Nach deinem ersten Ballsammelrohr landen die nächsten drei Bälle nah beieinander."
             ]
           },
           "2026-12-01-train14": {
@@ -17194,6 +17236,30 @@ window.DIALOG = {
   });
 })(window.DIALOG);
 /* ---- end of the grouped shop block ---- */
+/* ---- the first two minutes (loop/26_first2.js §FT, DECISIONS 107; ?first2=0 off): the first delivery goal,
+ * the ball house label and its empty warning, the first helper on the goal strip. MACHINE DRAFT, needs a native read. ---- */
+(function (D) {
+  if (!D || !D.locales || !D.locales["de"]) return;
+  const isO = (v) => !!v && typeof v === 'object' && !Array.isArray(v);
+  const merge = (dst, src) => { for (const k of Object.keys(src)) { if (isO(src[k]) && isO(dst[k])) merge(dst[k], src[k]); else dst[k] = src[k]; } return dst; };
+  merge(D.locales["de"], {
+    "text": {
+      "first2": {
+        "collect": "Sammle {n} Bälle und bring sie zurück",
+        "bring": "Bring sie zum Ballhaus",
+        "word": "Haus",
+        "house": "Ballhaus",
+        "empty": "Haus leer",
+        "emptyLong": "Haus leer: Bälle zurückbringen",
+        "short": "Käfer",
+        "fetches": "Holt Bälle",
+        "whyBuy": "Holt Bälle für dich, während du arbeitest, den ganzen Tag.",
+        "ariaBuy": "{name}: holt Bälle. {n} von {m} Eicheln gespart."
+      }
+    }
+  });
+})(window.DIALOG);
+/* ---- end of the first two minutes block ---- */
 
 </script>
 <script>/* ---- dialog/locales/es.js ---- */
@@ -18137,7 +18203,7 @@ window.DIALOG = {
         plainPanels: "Siempre el estilo Casa club, tengas los paneles que tengas.",
         ballMarks: "Las bolas especiales llevan una raya, un destello o un aro.",
         pauseAway: "Detiene el juego cuando la ventana pierde el foco.",
-        keyMode: "Alternar: toca una dirección una vez y sigue caminando.",
+        keyMode: "Mantener: tecla pulsada. Alternar: un toque y sigue andando.",
         graphics: "Auto baja los efectos si el juego no da abasto.",
         showFps: "Un pequeño contador de fotogramas en el campo.",
         deskMode: "Un campo pequeño siempre encima, en una esquina.", // Desk mode (DECISIONS 38)
@@ -18225,6 +18291,15 @@ window.DIALOG = {
             title: "Próximamente",
             items: [
               "Se escribirá cuando salga la próxima versión."
+            ]
+          },
+          "2026-12-01-train15": {
+            title: "Un primer día más claro",
+            items: [
+              "Una partida nueva empieza con una entrega: recoge 6 bolas y llévalas a la caseta.",
+              "La caseta de bolas tiene su propio icono arriba, para no confundir sus bolas con las tuyas.",
+              "Antes del primer equipo se ve un solo objetivo pequeño.",
+              "Tras tu primer tubo recogebolas, las tres bolas siguientes caen muy juntas."
             ]
           },
           "2026-12-01-train14": {
@@ -21173,6 +21248,30 @@ window.DIALOG = {
   });
 })(window.DIALOG);
 /* ---- end of the grouped shop block ---- */
+/* ---- the first two minutes (loop/26_first2.js §FT, DECISIONS 107; ?first2=0 off): the first delivery goal,
+ * the ball house label and its empty warning, the first helper on the goal strip. MACHINE DRAFT, needs a native read. ---- */
+(function (D) {
+  if (!D || !D.locales || !D.locales["es"]) return;
+  const isO = (v) => !!v && typeof v === 'object' && !Array.isArray(v);
+  const merge = (dst, src) => { for (const k of Object.keys(src)) { if (isO(src[k]) && isO(dst[k])) merge(dst[k], src[k]); else dst[k] = src[k]; } return dst; };
+  merge(D.locales["es"], {
+    "text": {
+      "first2": {
+        "collect": "Recoge {n} bolas y tráelas de vuelta",
+        "bring": "Llévalas a la caseta de bolas",
+        "word": "Caseta",
+        "house": "Caseta de bolas",
+        "empty": "Caseta vacía",
+        "emptyLong": "Caseta vacía: trae bolas",
+        "short": "Escarabajo",
+        "fetches": "Trae bolas",
+        "whyBuy": "Recoge bolas por ti mientras trabajas, todo el día.",
+        "ariaBuy": "{name}: recoge bolas. {n} de {m} bellotas ahorradas."
+      }
+    }
+  });
+})(window.DIALOG);
+/* ---- end of the first two minutes block ---- */
 
 </script>
 <script>/* ---- dialog/locales/pt-BR.js ---- */
@@ -22100,7 +22199,7 @@ window.DIALOG = {
         plainPanels: "Sempre o visual da Sede do clube, com os painéis que tiver.",
         ballMarks: "Bolas especiais ganham listra, brilho ou anel.",
         pauseAway: "Pausa o jogo quando a janela perde o foco.",
-        keyMode: "Alternar: toque uma direção uma vez e o rato segue andando.",
+        keyMode: "Segurar: tecla apertada. Alternar: um toque e ele segue andando.",
         graphics: "No Auto, os efeitos diminuem se o jogo não der conta.",
         showFps: "Um pequeno contador de quadros por segundo no gramado.",
         deskMode: "Um campo pequeno sempre por cima, em um canto da tela.", // Desk mode (DECISIONS 38)
@@ -22188,6 +22287,15 @@ window.DIALOG = {
             title: "Em breve",
             items: [
               "Escrito quando a próxima versão sair."
+            ]
+          },
+          "2026-12-01-train15": {
+            title: "Um primeiro dia mais claro",
+            items: [
+              "Um jogo novo começa com uma entrega: pegue 6 bolas e leve até a casinha.",
+              "A casinha das bolinhas tem seu próprio ícone no topo, para não confundir as bolas dela com as suas.",
+              "Antes do primeiro equipamento, aparece só uma meta pequena.",
+              "Depois do seu primeiro Tubo Catador, as próximas três bolas caem juntinhas."
             ]
           },
           "2026-12-01-train14": {
@@ -25142,6 +25250,30 @@ window.DIALOG = {
   });
 })(window.DIALOG);
 /* ---- end of the grouped shop block ---- */
+/* ---- the first two minutes (loop/26_first2.js §FT, DECISIONS 107; ?first2=0 off): the first delivery goal,
+ * the ball house label and its empty warning, the first helper on the goal strip. MACHINE DRAFT, needs a native read. ---- */
+(function (D) {
+  if (!D || !D.locales || !D.locales["pt-BR"]) return;
+  const isO = (v) => !!v && typeof v === 'object' && !Array.isArray(v);
+  const merge = (dst, src) => { for (const k of Object.keys(src)) { if (isO(src[k]) && isO(dst[k])) merge(dst[k], src[k]); else dst[k] = src[k]; } return dst; };
+  merge(D.locales["pt-BR"], {
+    "text": {
+      "first2": {
+        "collect": "Pegue {n} bolas e traga de volta",
+        "bring": "Leve até a casinha",
+        "word": "Casinha",
+        "house": "Casinha das bolinhas",
+        "empty": "Casinha vazia",
+        "emptyLong": "Casinha vazia: traga bolas",
+        "short": "Besouro",
+        "fetches": "Busca bolas",
+        "whyBuy": "Pega bolas para você enquanto você trabalha, o dia todo.",
+        "ariaBuy": "{name}: pega bolas. {n} de {m} bolotas guardadas."
+      }
+    }
+  });
+})(window.DIALOG);
+/* ---- end of the first two minutes block ---- */
 
 </script>
 <script>/* ---- dialog/locales/qps.js ---- */
@@ -26156,7 +26288,7 @@ window.DIALOG = {
         plainPanels: "总是用会所样式，无论你有哪些面板。",
         ballMarks: "特殊球带有条纹、闪光或圆环标记。",
         pauseAway: "窗口失去焦点时暂停游戏。",
-        keyMode: "切换：方向键点一下就一直走。",
+        keyMode: "按住：按着才走。切换：点一下就一直走。",
         graphics: "“自动”会在游戏跑不动时降低特效。",
         showFps: "在球场上显示一个小小的帧率计数。",
         deskMode: "一个小小的球场，总在最上层，停在屏幕角落。", // Desk mode (DECISIONS 38)
@@ -26244,6 +26376,15 @@ window.DIALOG = {
             title: "即将推出",
             items: [
               "下个版本发布时再写。"
+            ]
+          },
+          "2026-12-01-train15": {
+            title: "第一天更清楚",
+            items: [
+              "新游戏先送一次球：捡6个球，送到球屋。",
+              "上方的球屋有了自己的标志，不会和你手里的球弄混。",
+              "拿到第一件装备前，一次只显示一个小目标。",
+              "买到第一支捡球筒后，接下来三个球会落在一起。"
             ]
           },
           "2026-12-01-train14": {
@@ -29191,6 +29332,30 @@ window.DIALOG = {
   });
 })(window.DIALOG);
 /* ---- end of the grouped shop block ---- */
+/* ---- the first two minutes (loop/26_first2.js §FT, DECISIONS 107; ?first2=0 off): the first delivery goal,
+ * the ball house label and its empty warning, the first helper on the goal strip. MACHINE DRAFT, needs a native read. ---- */
+(function (D) {
+  if (!D || !D.locales || !D.locales["zh-CN"]) return;
+  const isO = (v) => !!v && typeof v === 'object' && !Array.isArray(v);
+  const merge = (dst, src) => { for (const k of Object.keys(src)) { if (isO(src[k]) && isO(dst[k])) merge(dst[k], src[k]); else dst[k] = src[k]; } return dst; };
+  merge(D.locales["zh-CN"], {
+    "text": {
+      "first2": {
+        "collect": "捡{n}个球，送回球屋",
+        "bring": "把球送到球屋",
+        "word": "球屋",
+        "house": "球屋",
+        "empty": "球屋空了",
+        "emptyLong": "球屋空了：快送球回来",
+        "short": "甲虫",
+        "fetches": "帮你捡球",
+        "whyBuy": "你干活时，它也在帮你捡球。",
+        "ariaBuy": "{name}：帮你捡球。已攒 {n} / {m} 橡果。"
+      }
+    }
+  });
+})(window.DIALOG);
+/* ---- end of the first two minutes block ---- */
 
 </script>
 <script>/* ---- loop/game.js ---- */
@@ -29247,6 +29412,8 @@ window.DIALOG = {
   // ?fs=-near drops one, ?fs=0,looks only looks, ?fs=tube250 adds a preview option. Patches W.BALANCE once, before anything
   // reads it (firstSession.keys + apply; design/sim.js reads RR_FS the same way, so both play the same defaults)
   const FS = (() => { let v = []; try { const F = W.BALANCE && W.BALANCE.previews && W.BALANCE.previews.firstSession; if (F) { v = F.keys(QS.get('fs')); F.apply(W.BALANCE, v); } } catch (e) { /* ignore */ } return new Set(v); })();
+  // the first two minutes (§FT, loop/26_first2.js; DECISIONS 107): parts a-e ON by default (Ben 1 Dec). ?first2=0 = the game before, ?first2=a,c = only those, n = the count over the rat too (off: Ben)
+  const FIRST2 = (() => { const v = String(QS.get('first2') || ''); return new Set(v === '' || v === '1' ? ['a', 'b', 'c', 'd', 'e'] : v.split(',').map((k) => k.trim()).filter((k) => /^[a-en]$/.test(k))); })();
   /** save-safety player-facing parts, ON by default (Ben 2026-11-15 21:01, after the previews; ?savesafe=0 hides them): the new player-facing parts (the corrupt-save
    *  "loaded a backup" toast, the add-to-home-screen / save-code nudge on the title, Settings > Saves > Backups). The
    *  invisible parts (rolling backups, the corrupt-load fallback, newer-build guard, import limits) run either way */
@@ -32014,6 +32181,7 @@ a.rr-linkbtn{display:inline-flex;align-items:center;justify-content:center;box-s
       else { const H = o.help = Object.assign({}, s.help); for (const k of ['arrived', 'rows', 'intros']) if (H[k] != null && !isObj(H[k])) H[k] = {};
         if (H.pending !== undefined) H.pending = Array.isArray(H.pending) ? [...new Set(H.pending.filter((k) => typeof k === 'string' && k.length > 0 && k.length <= 64))].slice(0, 40) : []; }
     }
+    if (s.first2 !== undefined) { if (isObj(s.first2)) o.first2 = { r: isNum(s.first2.r) ? clamp(Math.round(s.first2.r), 0, 1e6) : 0, done: s.first2.done ? 1 : 0 }; else delete o.first2; } // §FT (preview, DECISIONS 107)
     if (isObj(s.firsts) && FI_()) { const F = Object.assign(FI_().fresh(), s.firsts); F.tip = F.tip ? 1 : 0; F.chest = F.chest ? 1 : 0; F.held = Array.isArray(F.held) ? F.held.filter((c) => isObj(c) && isNum(c.id)) : []; o.firsts = F; } else o.firsts = null;
     if (isObj(s.shopIntro) && SI_()) { const S = Object.assign(SI_().fresh(), s.shopIntro); S.n = clamp(S.n | 0, 0, SI_().stages.length); S.k = Math.max(0, S.k | 0); if (!isObj(S.x)) S.x = {}; if (!Array.isArray(S.fresh)) S.fresh = []; o.shopIntro = S; } else o.shopIntro = null;
     for (const k of ['cash', 'runCash', 'allTimeCash', 'stock', 'stars', 'dayT', 'tour', 'goalsDone', 'cage', 'cageT', 'paid', 'paidTotal']) if (!isNum(o[k])) o[k] = d[k];
@@ -32866,6 +33034,7 @@ a.rr-linkbtn{display:inline-flex;align-items:center;justify-content:center;box-s
     const firstTip = !held && !state.tutorialFired._firstTip && state.rangeIdx === 0 && !(state.tour > 0) && (FS ? !!state.firsts.tip : ft != null && (state.stats.playSeconds || 0) >= ft);
     const bp = golferBallPos(gf), sx = bp.x, sy = bp.y;
     if (firstTip && FS && !aimed && mode === 'game') { const q = firstTipSpot(bp); if (q) { tx = q.x; ty = q.y; } } // the marked one lands on open grass, away from the rat
+    else if (F2.steer && !aimed) { const q = f2Steer(bp); if (q) { tx = q.x; ty = q.y; } } // §FT d (preview): the first gear's demonstration
     const dist = Math.sqrt(d2(sx, sy, tx, ty));
     const T = clamp(dist / 135, 0.55, 2.1), g = 130;
     const b = newBall(type, sx, sy, 1, (tx - sx) / T, (ty - sy) / T, 0.5 * g * T);
@@ -33639,7 +33808,8 @@ a.rr-linkbtn{display:inline-flex;align-items:center;justify-content:center;box-s
       const tk = golferTier(g); // members / holidaymakers' bays: pops more often, a size up, in gold (DECISIONS 33: the tier must be visible)
       const kt = 1 / tempo(); // keen golfers swing more often: the same number of chips and barks a minute per bay (DOM work, perf)
       const crowd = Math.min(1, 7 / Math.max(1, world.golfers.length)) * (world.req ? 0.5 : 1); // playtest 2026-11-06: "cluttered with all the numbers"
-      if (g.golden > 0) { fx.popup('+' + fmt(price), g.x, g.y - 24, { big: true, color: '#f2c641', money: true, merge: 'gold' + g.bay, value: price, prefix: '+', payout: 'golden' }); if (!reducedMotion()) fx.particles('golden', g.x, g.y - 14, 7, { colors: ['#f2c641', '#fff2a6', '#c98a1a'], speed: 45, up: 45, g: 140, life: 0.6 }); } // golden: every swing pops, bigger, with coins
+      if (f2PayNow(g, price)) { /* §FT a (preview): the first pay after the first delivery, shown off */ }
+      else if (g.golden > 0) { fx.popup('+' + fmt(price), g.x, g.y - 24, { big: true, color: '#f2c641', money: true, merge: 'gold' + g.bay, value: price, prefix: '+', payout: 'golden' }); if (!reducedMotion()) fx.particles('golden', g.x, g.y - 14, 7, { colors: ['#f2c641', '#fff2a6', '#c98a1a'], speed: 45, up: 45, g: 140, life: 0.6 }); } // golden: every swing pops, bigger, with coins
       else if (dc3On('chips') && rangeId() !== 'muni' && helperIncome(price)) { /* clutter pass 3: the swing's "+X" rolls into the ticker by the acorns (Mudbank keeps its chips: there swings are most of the income) */ }
       else if (Math.random() < (tk ? 0.6 : 0.35) * kt * crowd) fx.popup('+' + fmt(price), g.x, g.y - 22, { small: !tk, chip: true, money: true, merge: 'swing' + g.bay, value: price, prefix: '+', color: tk ? '#f2c641' : '#fffaee' });
       g.barkT -= kt;
@@ -33835,8 +34005,10 @@ a.rr-linkbtn{display:inline-flex;align-items:center;justify-content:center;box-s
   function ensureGoals() {
     const n = R().goals.slots || 3;
     if (!Array.isArray(state.goals)) state.goals = [];
+    const fresh = !state.goals.length;
     for (let i = 0; i < n; i++) if (!state.goals[i]) state.goals[i] = newGoal(i);
     state.goals.length = n;
+    if (fresh) f2Begin(); // §FT a (preview): a new game's goals wait for the first delivery
   }
   function goalRerollIn() { const sec = R().goals.manualRerollSec; if (!(sec > 0)) return 0; return Math.max(0, sec - ((state.stats.playSeconds || 0) - (state.goalRerollAt == null ? -1e9 : state.goalRerollAt))); }
   function rerollGoalSlot(i, reason) {
@@ -33850,7 +34022,7 @@ a.rr-linkbtn{display:inline-flex;align-items:center;justify-content:center;box-s
   }
   /** public: swap one goal (free every manualRerollSec). Returns true when it rerolled. */
   function rerollGoal(i) {
-    i = i | 0; if (mode !== 'game' || !state.goals[i]) return false;
+    i = i | 0; if (mode !== 'game' || !state.goals[i] || f2First()) return false;
     const left = goalRerollIn();
     if (left > 0) { sfx('ui_deny'); emit('goalReroll', { slot: i, denied: true, readyIn: Math.ceil(left) }); fire('onDeny', { el: ui_.goalEl && ui_.goalEl(i) }); return false; }
     state.goalRerollAt = state.stats.playSeconds || 0;
@@ -33892,6 +34064,7 @@ a.rr-linkbtn{display:inline-flex;align-items:center;justify-content:center;box-s
   function checkGoals() {
     if (mode !== 'game') return;
     ensureGoals();
+    if (f2First()) { if ((state.stats.deposits | 0) > 0) f2Delivered(); return; } // §FT a (preview): the first delivery is the only goal
     let staleDone = false;
     for (let i = 0; i < state.goals.length; i++) {
       const g = state.goals[i]; if (!g) continue;
@@ -34233,7 +34406,7 @@ a.rr-linkbtn{display:inline-flex;align-items:center;justify-content:center;box-s
       revealed: (k) => !!(isObj(state.reveal) && state.reveal[k]), said: frSaid, night: isNight(), lit: hasLights(),
       dusky: !alwaysNight() && (isNight() || state.dayT >= dn.D - dn.f - 10),
       arrived: (r) => !!(isObj(state.help) && isObj(state.help.arrived) && state.help.arrived[r]), visitT: vt,
-      ballOut: (b) => !!b && world.balls.indexOf(b) >= 0 && !b.belt, beatOn: (id) => { const v = bt[id]; return !!v && (v.until == null || vt < v.until); },
+      ballOut: (b) => !!b && world.balls.indexOf(b) >= 0 && !b.belt, f2fed: FIRST2.has('a') && (state.stats.deposits | 0) > 0, beatOn: (id) => { const v = bt[id]; return !!v && (v.until == null || vt < v.until); },
       input: inputMode === 'pad' ? 'pad' : touchUI() && inputMode !== 'kb' ? 'touch' : 'kb', webSave: webBuild() && !homeScreenApp() };
   }
   const frTry = (f, ...a) => { try { return !!f(...a); } catch (er) { return false; } };
@@ -34722,6 +34895,173 @@ a.rr-linkbtn{display:inline-flex;align-items:center;justify-content:center;box-s
     ui_.bark && ui_.bark(g, line);
   }
 
+  // ===================================================================== §FT THE FIRST TWO MINUTES (DECISIONS 107)
+  // The review of the first four minutes (docs/REVIEW_first_minutes_1201.md): the loop is taught once before the chores start.
+  // ON by default (Ben 1 Dec: "go with your picks"): ?first2=0 = the game as it was, ?first2=a,c only those (FIRST2, loop/00_core.js).
+  //   a  one delivery first: a fresh game's only goal is "Collect 6 balls, then bring them back" (6 = the first hopper), then "Bring
+  //      them to the ball house" with the house under the first-time pointer. The first deposit finishes it; a golfer swings and
+  //      pays right then (a real swing, hurried on by a second or two), Gus says his firstDeposit line, and the normal goals begin
+  //      (the same three goals, dealt at the start as always: they were only waiting, so nothing done meanwhile is lost). The
+  //      main goal strip waits for it too. Acorns: the three goals' rewards are shared out over four, to the same total.
+  //   b  two ball counts told apart: the HUD number wears a little house (and the word, for the first deliveries), its empty
+  //      chip says what is empty. Letter n (off, not picked): the bar over the rat counts n/cap for the first deliveries
+  //   c  before the first gear one small goal shows, never a "Buy N upgrades" one. Display only: the goals are dealt, counted and paid
+  //      as always, so no acorn moves
+  //   d  after the gear beat of the first gear: the next three shots land together near the rat, so the tube picks up a cluster
+  //   e  once Gus has given the first beetle, the strip shows the next one's real price (not before: his gift stays a surprise)
+  // Save: state.first2 = { r: the first delivery's reward, done: 0 | 1 } (only made by part a on a fresh game; sanitized in 15).
+  const F2 = { payArm: 0, payBay: null, ringUntil: 0, ringOn: false, doneAt: 0, cls: null, shown: null, steer: null };
+  const F2_BALLS = 6, F2_TRIPS = 4, F2_STEER = { n: 3, sec: 25, px: 40, run: 1.4 };
+  const f2Mudbank = () => !!state && (state.rangeIdx | 0) === 0 && (state.frontier | 0) === 0 && !(state.tour | 0) && !state.freeRoam && !state.freePlay;
+  /** the "first few deliveries" of part b's words and counts */
+  const f2Early = (k) => FIRST2.has(k || 'b') && f2Mudbank() && (state.stats.deposits | 0) < F2_TRIPS;
+
+  // ---------------------------------------------------------------- a) one delivery first
+  /** ensureGoals dealt a fresh game's goals: hold them behind the first delivery, and share their rewards out over four */
+  function f2Begin() {
+    const st = state.stats;
+    if (!FIRST2.has('a') || state.first2 !== undefined || !f2Mudbank() || (st.deposits | 0) > 0 || (st.ballsCollected | 0) > 0 || (state.goalsDone | 0) > 0 || (+st.playSeconds || 0) > 1) return;
+    const gs = state.goals.filter(Boolean); if (!gs.length) return;
+    let total = 0; for (const g of gs) total += goalRewardOf(g);
+    const each = Math.round(total / (gs.length + 1));
+    for (const g of gs) g.reward = each;
+    state.first2 = { r: total - each * gs.length, done: 0 };
+  }
+  /** the first delivery is the goal now (the normal goals wait) */
+  const f2First = () => FIRST2.has('a') && !!state && isObj(state.first2) && !state.first2.done && f2Mudbank() && (state.gear | 0) === 0 && !(state.paid | 0) && state.cash < 5000; // (a game pushed on without a delivery, the dev panel or a test: the normal goals)
+  const f2N = () => Math.max(1, Math.min(F2_BALLS, playerCap()));
+  const f2Bring = () => f2First() && hopperN() >= f2N();
+  /** the one goal as the UI's goal list shows it (getStats().goals) */
+  function f2GoalView() {
+    const n = f2N();
+    return f2Bring() ? { id: 'firstBring', text: tx('first2.bring', 'Bring them to the ball house'), target: 1, progress: 0, reward: state.first2.r }
+      : { id: 'first', text: tx('first2.collect', 'Collect {n} balls, then bring them back', { n: fmt(n) }), target: n, progress: Math.min(n, hopperN()), reward: state.first2.r };
+  }
+  /** the first delivery is in: its own payoff first (the stream, the thud, the coins home, ~1.2 s), then the goal */
+  function f2Delivered() {
+    if (!F2.doneAt || F2.doneAt - gameT > 2) F2.doneAt = gameT + 1.3;
+    if (gameT >= F2.doneAt) { F2.doneAt = 0; f2Done(); }
+  }
+  function f2Done() {
+    const F = state.first2, reward = F.r, now = state.stats.playSeconds || 0; F.done = 1;
+    for (const g of state.goals) if (g) { g.born = now; g._last = null; } // they start now (their stale clock too)
+    earn(reward, 'goal');
+    emit('goalDone', { id: 'first', target: 1, reward });
+    sting('goal_done');
+    toast(dline('toasts.goalDone', 'Goal done!') + ' +' + fmt(reward), { goal: reward, silent: dcOn('budget') && mode === 'game' });
+    const p = world.player || { x: 90, y: 160 };
+    fire('onGoalDone', { id: 'first', slot: 0, x: p.x, y: p.y - 10, el: ui_.goalEl && ui_.goalEl(0) });
+    fx.popup('+' + fmt(reward), p.x, p.y - 24, { color: '#a9bd5a', big: true, value: reward, payout: 'goal' });
+    // a golfer pays right then: the idle one nearest the house swings next (its own next swing, sooner)
+    let best = null, bd = 1e9; const h = houseXY();
+    for (const g of world.golfers) { if (g.anim >= 0 || (g.st && g.st !== 'play') || g.tea) continue; const d = Math.abs(g.x - h.x); if (d < bd) { bd = d; best = g; } }
+    if (best && isOpen()) best.t = Math.min(best.t, 0.6);
+    F2.payArm = gameT + 0.2; F2.payBay = best ? best.bay : null; F2.ringUntil = best ? gameT + 4 : 0;
+    ui_.refresh && ui_.refresh(true);
+  }
+  /** releaseSwing: the first paid swing after the first delivery is shown off (a big gold "+5", coins). true = it drew the chip */
+  function f2PayNow(g, price) {
+    if (!F2.payArm || gameT < F2.payArm) return false;
+    F2.payArm = 0; F2.payBay = g.bay; F2.ringUntil = gameT + 1.4;
+    fx.popup('+' + fmt(price), g.x, g.y - 24, { big: true, color: '#f2c641', money: true, value: price, prefix: '+' }); // (no payout tone: that shrinks it to a plain chip)
+    if (!reducedMotion()) fx.particles('golden', g.x, g.y - 14, 10, { colors: ['#f2c641', '#fff2a6', '#c98a1a'], speed: 50, up: 50, g: 140, life: 0.7 });
+    sfx('cash', { volume: 0.5 });
+    emit('first2Pay', { bay: g.bay, price });
+    return true;
+  }
+  /** every frame: the house (step 2), then the paying golfer, under the first-time pointer unless a line has its own field pointer */
+  function f2Tick() {
+    if (!FIRST2.size) return;
+    const on = mode === 'game' && f2First(); if (F2.cls !== on && layout.root) { F2.cls = on; layout.root.classList.toggle('rr-f2first', on); }
+    const own = frCur && frCur.e.point && frCur.e.point.world; let at = null, k = 'house';
+    if (mode === 'game' && !own) {
+      if (f2Bring()) { const h = world.house; at = h && isNum(h.x) ? { x: h.x, y: h.y } : null; }
+      else if (gameT < F2.ringUntil && F2.payBay != null) { const g = world.golfers.find((x) => x.bay === F2.payBay); if (g) { at = { x: g.x, y: g.y }; k = 'golfer'; } }
+    }
+    if (at) { frRing(at, k); F2.ringOn = true; } else if (F2.ringOn) { F2.ringOn = false; if (!own) frRing(null); }
+  }
+
+  // ---------------------------------------------------------------- b) two ball counts told apart
+  /** the HUD's stock tile: the house instead of the ball pile, the word for the first deliveries */
+  function f2HudBuilt(h) {
+    if (!FIRST2.has('b')) return; const sw = h.querySelector('[data-h=stockwrap]'); if (!sw) return;
+    sw.classList.add('rr-f2stock'); const l = tx('first2.house', 'Ball house'); sw.setAttribute('aria-label', l); sw.title = l;
+    const w = el('i', 'rr-f2w'); w.dataset.h = 'f2w'; w.hidden = true; w.setAttribute('aria-hidden', 'true'); w.textContent = tx('first2.word', 'House'); sw.querySelector('span').after(w);
+    f2Icon();
+  }
+  function f2HudTick() {
+    if (!FIRST2.has('b')) return; const w = els().hud && els().hud.querySelector('[data-h=f2w]'); if (!w) return;
+    const hide = !f2Early() || state.stock <= 0; if (w.hidden !== hide) w.hidden = hide; // (empty: its chip says the word)
+  }
+  /** the empty chip's words for the first deliveries: the short form where the HUD is a phone's */
+  function f2EmptyChip() {
+    if (!f2Early()) return null;
+    const c = layout.root ? layout.root.classList : null, fs = parseFloat(layout.root && layout.root.style.getPropertyValue('--rr-fs')) || 1;
+    const short = !c || c.contains('rl-narrow') || c.contains('rl-duo') || !(els().hud && els().hud.clientWidth >= 580 * fs); // a desktop's centre column has the room
+    return short ? tx('first2.empty', 'House empty') : tx('first2.emptyLong', 'House empty: bring balls back');
+  }
+  /** the bar over the rat counts for the first deliveries ("4/6") */
+  const f2PinText = (n, cap) => (f2Early('n') && n > 0 ? `<span class="f2n">${fmt(n)}/${fmt(cap)}</span>` : '');
+  /** a little house for the HUD, in the field house's colours (code art, 11x10 at x2); set once as a CSS variable */
+  function f2Icon() {
+    if (F2.icon || !layout.root) return; F2.icon = true;
+    const rows = ['.....o.....', '....oro....', '...orrro...', '..orrrrro..', '.orrdrrrro.', 'orrrrrdrrro', 'ooowwwwwooo', '.owwoooowo.', '.owwobbowo.', '.ooooooooo.'];
+    const col = { o: '#2a1c16', r: '#c9473b', d: '#86292b', w: '#b8864f', b: '#fffaee' }, c = makeCanvas(22, 20), g = c.getContext('2d');
+    rows.forEach((r, y) => { for (let x = 0; x < r.length; x++) if (col[r[x]]) { g.fillStyle = col[r[x]]; g.fillRect(x * 2, y * 2, 2, 2); } });
+    try { layout.root.style.setProperty('--rr-f2house', `url(${c.toDataURL()})`); } catch (e) { /* ignore */ }
+    const s = document.createElement('style'); s.id = 'rr-f2-css';
+    s.textContent = `#rr-root .rr-hud .rr-f2stock[data-h=stockwrap]>span{width:22px;background-image:var(--rr-f2house)}
+.rr-f2w{font-style:normal;font-weight:700;font-size:calc(13px*var(--rr-fs));margin:0 3px 0 2px;color:var(--rr-text2,#d9c79c);white-space:nowrap}.rr-f2w[hidden]{display:none}
+.rr-f2stock[data-chip]::after{white-space:nowrap}
+.rr-pin .f2n{display:block;text-align:center;font-size:calc(13px*var(--rr-fs));line-height:1.05;font-variant-numeric:tabular-nums}
+.rr-pin.m.f2{width:auto;min-width:34px;padding:2px 4px 3px}.rr-pin.m.f2 .bar{margin-top:1px}
+.rr-f2first #rl-nextbar .rl-goal{min-height:52px!important;box-sizing:border-box}.rr-f2first:not(.rl-bignb) .rh-obj:not(.card){visibility:hidden}.rr-f2first .rh-obj.card{display:none}`;
+    document.head.appendChild(s);
+  }
+
+  // ---------------------------------------------------------------- c) fewer competing goals before the first gear
+  const f2Calm = () => FIRST2.has('c') && f2Mudbank() && (state.gear | 0) === 0;
+  /** the one small goal the UI shows (an index into state.goals / getStats().goals), -1 = all of them. Sticky: the first dealt
+   *  (pick up balls), and when it's done the one furthest along. Display only: the others count on and pay as always */
+  function f2GoalOne() {
+    if (mode !== 'game' || f2First() || !f2Calm()) { F2.shown = null; return -1; }
+    const gs = (state.goals || []).filter(Boolean), ok = gs.filter((g) => g.stat !== 'upgradesBought' && goalProg(g) < g.target);
+    if (!ok.length) return gs.length ? 0 : -1;
+    let g = F2.shown && ok.find((x) => x.id === F2.shown.id && x.base === F2.shown.base && x.target === F2.shown.target);
+    if (!g) g = !(state.goalsDone | 0) && ok.find((x) => x.id === 'collect') || ok.reduce((a, x) => (goalProg(x) / x.target > goalProg(a) / a.target ? x : a));
+    F2.shown = { id: g.id, base: g.base, target: g.target };
+    return gs.indexOf(g);
+  }
+
+  // ---------------------------------------------------------------- d) the tube shown working
+  // After the first gear's beat the next three shots land close together, one short walk from the rat. Shots golfers were going
+  // to hit anyway, from the house's own stock: only where they come down is chosen (the first tip ball's spot is too). Real balls,
+  // real arcs; nothing lands on the rat, nothing is moved once it's down.
+  on('payoff', (p) => { if (FIRST2.has('d') && p && p.what === 'gear' && p.phase === 'end' && state && (state.gear | 0) === 1 && f2Mudbank()) F2.steer = { n: F2_STEER.n, until: gameT + F2_STEER.sec, at: null, got: 0 }; });
+  function f2Steer(from) {
+    const S = F2.steer, pl = world.player; if (!S || !pl || mode !== 'game') return null;
+    if (gameT > S.until || S.n <= 0) { F2.steer = null; return null; }
+    if (!S.at || Math.sqrt(d2(S.at.x, S.at.y, pl.x, pl.y)) > F2_STEER.px * 3) { // a spot down the field and to the side (balls run on down the field: straight below him they'd roll over the rat)
+      const open = (q) => G.aOf(q.x, q.y) > 0.15 && G.aOf(q.x, q.y) < 0.85 && G.dOf(q.x, q.y) > fieldD(0.1) && G.dOf(q.x, q.y) < fieldD(0.8) && !(traps.zones && traps.zones.some((z) => inTrapZone(z, q.x, q.y, 6)));
+      S.at = null; for (const a of (pl.x > G.W / 2 ? [140, 120, 160, 40, 20, 180, 0, 220, -40] : [40, 60, 20, 140, 160, 0, 180, -40, 220])) { const r = a * Math.PI / 180, q = { x: pl.x + Math.cos(r) * F2_STEER.px, y: pl.y + Math.sin(r) * F2_STEER.px }; if (open(q)) { S.at = q; break; } }
+      if (!S.at) return null;
+    }
+    S.n--; S.got++;
+    // the bounces and the roll carry a ball on along the shot: aim short of the spot by that much
+    const j = (S.got - 2) * 4, x = S.at.x + j, y = S.at.y + (S.got === 2 ? 3 : -1);
+    emit('first2Steer', { n: S.got, x, y });
+    return { x: from.x + (x - from.x) / F2_STEER.run, y: from.y + (y - from.y) / F2_STEER.run };
+  }
+
+  // ---------------------------------------------------------------- e) the first beetle on the path
+  /** what the strip's "next" line shows instead of the next gear (R.goalNear; Gus's pick keeps asking goalNearGear): the next
+   *  beetle at its real price, once Gus has given the first (BALANCE opening.giftBeetleAtSec) and until one is bought */
+  function f2Helper() {
+    if (!FIRST2.has('e') || !f2Mudbank() || (state.gear | 0) < 1 || !state.giftedBeetle || !up('robots') || upMaxed('robots')) return null;
+    if (lvl('robots') !== 1 || !goalNearGear()) return null;
+    const name = helperName('clockwork') || up('robots').name;
+    return { id: 'robots', helper: true, name, short: tx('first2.short', 'Beetle'), cost: upCost('robots'), kicker: tx('first2.fetches', 'Fetches balls'), why: tx('first2.whyBuy', 'Picks up balls for you while you work, all day long.'), aria: tx('first2.ariaBuy', '{name}: picks up balls. {n} of {m} acorns saved.', { name, n: fmt(Math.min(state.cash, upCost('robots'))), m: fmt(upCost('robots')) }) };
+  }
   // ===================================================================== §H MECHANICS
   // Each range gets a list of small modules built from BALANCE.rangeMechanics[rangeId]
   // (design/GDD.md §6). Module hooks (all optional):
@@ -39840,6 +40180,7 @@ a.rr-linkbtn{display:inline-flex;align-items:center;justify-content:center;box-s
       unattendedTick(dt); // DECISIONS 52: before this step's earnings
       updateDayNight(dt);
       updateTimers(dt);
+      if (F2.doneAt && f2First()) f2Delivered(); // §FT a: the first delivery's goal, a beat after it
       tickIncome(dt);
       if (world.mech && world.mech.update) world.mech.update(dt);
       updatePlayer(dt);
@@ -45642,7 +45983,7 @@ body.rr-body{margin:0;background:var(--rr-bg);height:100vh;height:100dvh;overflo
   function panelWardrobeRows() {
     const list = panelStyles(), base = list[0] && list[0].id, cur = (state.cos.equipped && state.cos.equipped.panel) || base;
     let h = '';
-    if (state.settings.plainPanels) h += `<div class="rr-wwhere" data-plainnote><span>${esc(tx('wardrobe.plainOn', 'Plain panels is on in Settings, so you see the Clubhouse look.'))}</span></div>`;
+    if (state.settings.plainPanels) h += `<div class="rr-wwhere" data-plainnote><span>${esc(tx('wardrobe.plainOn', 'Clubhouse only is on in Settings.'))}</span></div>`;
     for (const c of list) {
       const key = 'panel:' + c.id, owned = c.id === base || !!state.cos.owned[key], eq = cur === c.id;
       let btn;
@@ -46413,7 +46754,7 @@ body.rr-body{margin:0;background:var(--rr-bg);height:100vh;height:100dvh;overflo
         if (T === 'display') {
         h += cyc('largeText', S('textSize', 'Text size'), st.largeText ? S('large', 'Large') : S('normal', 'Normal'));
         h += tg('highContrast', S('contrast', 'High contrast'), 'contrast');
-        if ((B.cosmetics.panel || []).length > 1) h += tg('plainPanels', S('plainPanels', 'Plain panels'), 'plainPanels'); // DECISIONS 50: always the base look
+        if ((B.cosmetics.panel || []).length > 1) h += tg('plainPanels', S('plainPanels', 'Clubhouse only'), 'plainPanels'); // DECISIONS 50: always the base look
         { const m = motionMode(st); h += cycP('motion', S('motionMode', 'Motion'), S('m' + m[0].toUpperCase() + m.slice(1), { full: 'Full', calm: 'Calm', still: 'Still', custom: 'Custom' }[m]), P('hints.motion.' + m, '')); } // Less motion + Screen shake + Flashes in one
         h += cyc('gfx', S('graphics', 'Graphics'), { auto: S('auto', 'Auto'), high: S('high', 'High'), low: S('low', 'Low') }[st.gfx || 'auto'] || S('auto', 'Auto'), 'graphics'); // perf pass (Show FPS: About > Advanced)
         h += inv('intro', S('intro', 'Play intro'), 'intro'); // launch intro (ui/intro.js): studio logo + opening, default on
@@ -46597,6 +46938,7 @@ body.rr-body{margin:0;background:var(--rr-bg);height:100vh;height:100dvh;overflo
       </div>
       <div class="rr-stat" data-h="starwrap" role="group" aria-label="${esc(ui('stars', 'Stars'))}" title="${esc(ui('stars', 'Stars'))}"><img alt="" src="${iconURL('star', 3)}"><b data-h="stars">0</b><small data-h="starpct" class="rr-starpct" aria-hidden="true"></small></div>
       ${wtBuild() ? `<button class="rr-wtpill" data-h="wt" data-k="wt" hidden aria-label="${esc(tx('focus.open', 'Work timer'))}"></button>` : ''}<button class="rr-iconbtn" data-h="mute" data-k="mute" aria-label="${esc(tx('hud.mute', 'Mute sound'))}" aria-pressed="false">${hudIcon('icon_music')}</button><button class="rr-iconbtn rr-hudpause" data-h="pause" data-k="hudpause" aria-label="${esc(sl_('pause', 'Pause'))}" aria-pressed="false">${hudIcon('icon_pause')}</button>`;
+    f2HudBuilt(h); // §FT b (preview)
     h.querySelector('[data-h=pause]').addEventListener('click', (e) => { e.stopPropagation(); unlockAudio(); sfx('ui_tap'); setUserPause(!paused.user); }); // wide/duo; phones use the bottom bar (ui/UI.md §3.1a)
     { const wb = h.querySelector('[data-h=wt]'); if (wb) wb.addEventListener('click', (e) => { e.stopPropagation(); unlockAudio(); sfx('ui_tap', { cue: true }); openFocusPanel(); }); } // §4g: the Work timer pill (desktop build, while one runs)
     h.querySelector('[data-h=mute]').addEventListener('click', (e) => { e.stopPropagation(); unlockAudio(); state.settings.muted = !state.settings.muted; applyAudioSettings(); sfx('ui_tap'); toast(state.settings.muted ? ui('muted', 'Sound off') : ui('unmuted', 'Sound on')); updateHud(true); save(); });
@@ -46742,7 +47084,8 @@ body.rr-body{margin:0;background:var(--rr-bg);height:100vh;height:100dvh;overflo
     lastHud._cashN = hudVals.cash;
     // stock + stars tick too (every number that changes rolls, never jumps)
     for (const k of ['stock', 'stars']) { const tv = state[k]; if (hudVals[k] == null) hudVals[k] = tv; if (hudVals[k] !== tv && (!hudVals['_' + k] || hudVals['_' + k].to[k] !== tv)) { if (hudVals['_' + k]) hudVals['_' + k].cancel(); hudVals['_' + k] = tween(hudVals, { [k]: tv }, reducedMotion() ? 150 : 380, 'outCubic', { onDone: () => { hudVals[k] = tv; hudVals['_' + k] = null; } }); } }
-    if (set('stock', fmt(Math.round(hudVals.stock)))) { const sw = q('stockwrap'), low = state.stock <= Math.max(2, circulation() * 0.12); sw.classList.toggle('rr-stock-low', low); sw.dataset.chip = state.stock <= 0 ? ui('empty', 'Empty!') : low ? ui('low', 'Low') : ''; } // colour-blind: a word chip, never colour alone
+    f2HudTick(); // §FT b (preview)
+    if (set('stock', fmt(Math.round(hudVals.stock)))) { const sw = q('stockwrap'), low = state.stock <= Math.max(2, circulation() * 0.12); sw.classList.toggle('rr-stock-low', low); sw.dataset.chip = state.stock <= 0 ? f2EmptyChip() || ui('empty', 'Empty!') : low ? ui('low', 'Low') : ''; } // colour-blind: a word chip, never colour alone
     // (no hopper count in the HUD: the bar over the rat shows how full it is, and turns gold when full; owner 2026-10-29)
     { const n = Math.round(hudVals.stars), k = n + '|' + state.stars; if (q('starwrap')._k !== k) { q('starwrap')._k = k; set('stars', fmt(n)); const sp = q('starpct'); if (sp) sp.textContent = starBoost(0, n); q('starwrap').setAttribute('aria-label', ui('stars', 'Stars') + ' ' + fmt(state.stars) + ', ' + tx('hud.starsIncome', '{p} income', { p: starBoost(0, state.stars) })); q('starwrap').title = tx('hud.starsIncome', '{p} income', { p: starBoost(0, state.stars) }); } } // stars say what they're worth (owner: "not sure what these stars are")
     { // the calm late game (DECISIONS 67): the stars chip leaves the always-on HUD; it shows for dc3.starShowSec when they change
@@ -48848,6 +49191,7 @@ body.rr-body{margin:0;background:var(--rr-bg);height:100vh;height:100dvh;overflo
   // leave at null (null = this build). Then put a fresh { id: 'next', draft: true } on top. A draft never shows.
   const WN_LOG = [
     { id: 'next', at: null, draft: true },
+    { id: '2026-12-01-train15', at: null }, // train 15 (wip/train-15, 1 Dec): the clearer first two minutes (DECISIONS 107)
     { id: '2026-12-01-train14', at: null }, // train 14 (wip/train-14, 1 Dec): the controller pass, the shop unfolded, reach -25% + beetle caps (DECISIONS 105-106)
     { id: '2026-12-01-train13', at: null }, // train 13 (wip/train-13, 1 Dec): the grouped shop, the payoff moments, Fredoka, Fable's bugs, quieter beetle drops (DECISIONS 87, 95-104)
     { id: '2026-11-25-train12', at: null }, // train 12 (wip/train-12, 25 Nov): perf (black bars, smooth unfocused window, longrun check) and the bug batch from Ben's desktop notes (DECISIONS 90-93)
@@ -49845,13 +50189,14 @@ body.rr-body{margin:0;background:var(--rr-bg);height:100vh;height:100dvh;overflo
     const n = hopperN(), cap = playerCap();
     let html = '';
     // owner (playtest): no goal star on the rat (the goal card shows goal progress); the pin is only the hopper
-    if (n >= cap) html = `<span class="bar"><i style="width:100%;background:var(--rr-gold)"></i></span>`; // full: the bar stays full and gold (owner: it used to vanish, which read as "empty")
+    const f2t = FIRST2.size ? f2PinText(n, cap) : ''; // §FT b (preview): "4/6" for the first deliveries
+    if (n >= cap) html = `${f2t}<span class="bar"><i style="width:100%;background:var(--rr-gold)"></i></span>`; // full: the bar stays full and gold (owner: it used to vanish, which read as "empty")
     // hopper: a bar only. Numbers on a moving rat can't be read (owner); this bar is the only hopper read-out
     else if (p.trapWork && p.trapWork.kind === 'bunker' && world.slope) html = ''; // Gullhaven: the rake readout by the pot says it (balls left, then the tick): one thing, not two (15 Nov)
     else if (p.trapWork) html = esc(tx('pin.' + ((traps.cfg && traps.cfg.id) || 'work'), tx('pin.work', 'Working…')));
     else if (pond.hint) html = esc(tx('pond.hint', 'Stand still here to fish')); // lagoon: teaches fishing (first 5 catches)
-    else if (n > 0) html = `<span class="bar"><i style="width:${Math.round(n / cap * 100)}%;background:${n / cap >= 0.8 ? '#f0a640' : ''}"></i></span>`;
-    pinEl.classList.toggle('m', !p.trapWork && !pond.hint && n > 0);
+    else if (n > 0) html = `${f2t}<span class="bar"><i style="width:${Math.round(n / cap * 100)}%;background:${n / cap >= 0.8 ? '#f0a640' : ''}"></i></span>`;
+    pinEl.classList.toggle('m', !p.trapWork && !pond.hint && n > 0); if (FIRST2.size) pinEl.classList.toggle('f2', !!f2t);
     pinEl.classList.toggle('full', n >= cap); pinEl.classList.toggle('near', n < cap && n / cap >= 0.8);
     // never cover the ball house while depositing (the stream + coin burst happen there)
     { const dp = dropoffXY(); if (flyers.length || d2(p.x, p.y, dp.x, dp.y) < 34 * 34) html = ''; }
@@ -50164,7 +50509,7 @@ body.rr-body{margin:0;background:var(--rr-bg);height:100vh;height:100dvh;overflo
     updateTweens(dtReal * 1000); updateParticles(dtReal); updateFlyers(dtReal * 1000); updateFx(dtReal);
     if (mode !== 'game') for (const s of [world.player, world.house].concat(world.golfers, world.robots)) if (s && s.sq) updateSpring(s.sq, dtReal); // perf: no array per game frame
     updateDialog(); updatePeek(dtReal * 1000); updatePin(dtReal); updateTipMark(); bannerTick(dtReal); updateDodgeBtn(); asstCardTick(); updateChestBtn();
-    townHoldTick(); try { frTick(dtReal * 1000); } catch (e) { frameError('firsts', e); } toastHeldTick(dtReal); quietLogTick(); // the first-time registry (§F2); toasts held under a sheet (R4)
+    townHoldTick(); try { frTick(dtReal * 1000); f2Tick(); } catch (e) { frameError('firsts', e); } toastHeldTick(dtReal); quietLogTick(); // the first-time registry (§F2); toasts held under a sheet (R4)
     if (mode === 'game' && !(paused.modal || paused.dialog)) updateCritters(dtReal);
     if (mode === 'game' && !(paused.modal || paused.dialog || paused.user || paused.menu)) try { livingTick(dtReal); } catch (e) { frameError('living', e); } // §I3 living range
     a11yFrame(dtReal); // gamepad polling + screen-reader announcer (a11y pass)
@@ -51078,9 +51423,9 @@ body.rr-body{margin:0;background:var(--rr-bg);height:100vh;height:100dvh;overflo
       gearTierMax: state.stats.gearTier, gear: gearDef().id, upgradeLevels: Object.assign({}, state.levels), range: rangeId(), rangeIdx: state.rangeIdx, stars: state.stars,
       runCash: state.runCash, pace: paceNow(), prestigeAt: sellTarget(), prestigeReady: prestigeAvailable(), night: isNight(), open: isOpen(), tipBalls: state.stats.tipBalls | 0,
       robots: world.robots.length, fieldBalls: world.balls.filter((b) => !b.demo).length, bays: bayCount(), achievements: B.achievements.filter((a) => state.ach[a.id]).length, // only current trophies (old saves may hold the combo ones)
-      goals: (state.goals || []).filter(Boolean).map((g) => ({ id: g.id, text: goalText(g), target: g.target, progress: Math.min(goalProg(g), g.target), reward: goalRewardOf(g) })),
-      goal: (state.goals || []).filter(Boolean).map((g) => ({ id: g.id, text: goalText(g), target: g.target, progress: Math.min(goalProg(g), g.target), reward: goalRewardOf(g) })),
-      nextGoal: (() => { const g = (state.goals || []).filter(Boolean).find((x) => goalProg(x) < x.target) || (state.goals || [])[0]; return g ? { id: g.id, text: goalText(g), value: Math.min(goalProg(g), g.target), target: g.target, reward: goalRewardOf(g) } : null; })(),
+      goals: f2First() ? [f2GoalView()] : (state.goals || []).filter(Boolean).map((g) => ({ id: g.id, text: goalText(g), target: g.target, progress: Math.min(goalProg(g), g.target), reward: goalRewardOf(g) })),
+      goal: f2First() ? [f2GoalView()] : (state.goals || []).filter(Boolean).map((g) => ({ id: g.id, text: goalText(g), target: g.target, progress: Math.min(goalProg(g), g.target), reward: goalRewardOf(g) })),
+      nextGoal: (() => { if (f2First()) { const v = f2GoalView(); return { id: v.id, text: v.text, value: v.progress, target: v.target, reward: v.reward }; } const g = (state.goals || []).filter(Boolean).find((x) => goalProg(x) < x.target) || (state.goals || [])[0]; return g ? { id: g.id, text: goalText(g), value: Math.min(goalProg(g), g.target), target: g.target, reward: goalRewardOf(g) } : null; })(),
       dodges: state.stats.dodges | 0, dodgeOwned: dodgeState().owned, dodgeLevels: Object.assign({}, dodgeState().levels), swarm: swarmState().type, swarmOwned: Object.keys(swarmState().owned), bugBook: Object.keys(bugBook()), goalRerollIn: Math.ceil(goalRerollIn()),
       beats: Object.keys(state.beats || {}), mechanic: (RM().mechanic || 'none'), trapped: trapCount(), unlocked: isUnlocked(), mode, tour: state.tour | 0, freeRoam: !!state.freeRoam, tourOn: tourOn(), starBoost: starBoost(0, state.stars), starsForSale: prestigeAvailable() || (state.paid | 0) >= parts() - 1 ? starsForSale() : 0, perStarPct: Math.round((B.prestige.multPerStar || 0) * 1000) / 10,
       // Escalation Plan: the price, its parts, ownership, the portfolio and visits
@@ -51461,7 +51806,7 @@ body.rr-body{margin:0;background:var(--rr-bg);height:100vh;height:100dvh;overflo
           else if (!(mode === 'game' && (paused.dialog || paused.modal || paused.user || paused.menu || paused.away || trialLocked()))) { step(DT); k++; }
           updateTweens(ms); updateParticles(DT); updateFlyers(ms); updateFx(DT);
           updateDialog(); updatePeek(ms); updatePin(DT); bannerTick(DT); updateChestBtn();
-          townHoldTick(); try { frTick(ms); } catch (e) { frameError('firsts', e); } toastHeldTick(DT); quietLogTick();
+          townHoldTick(); try { frTick(ms); f2Tick(); } catch (e) { frameError('firsts', e); } toastHeldTick(DT); quietLogTick();
           if (mode === 'game' && !(paused.modal || paused.dialog)) updateCritters(DT);
           if (mode === 'game' && !(paused.modal || paused.dialog || paused.user || paused.menu)) try { livingTick(DT); } catch (e) { frameError('living', e); }
           hudTick += DT; if (hudTick > 0.1 && mode === 'game') { checkReveals(hudTick); hudTick = 0; updateHud(); refreshPanels(false); }
@@ -51773,7 +52118,9 @@ body.rr-body{margin:0;background:var(--rr-bg);height:100vh;height:100dvh;overflo
     focusStart() { return startFocus(); }, focusStop() { const r = endFocus(false, Date.now(), false); if (r) showFocusCard(r); return r; }, focusPause(on) { return pauseFocus(on !== false); }, focusCollect() { return collectJar(); }, openFocus(o) { return openFocusPanel(o); }, /** §4g: the Work timer's state for the desk chip / menu (ui/desk.js) and tests; build: false on phone / web */ workTimer() { return state ? wtInfo() : null; },
     showPromises() { showPromises(); }, timeToCredits() { return { min: timeToCreditsMin(), text: timeToCreditsText(), model: timeToCreditsRaw(false) }; }, // model: the run model now, before the Journal's smoothing (ttcLive)
     /** ui/help.js: minutes of play left at this range (null in the Grand Tour / no model); start a focus block (the kettle's intro card) */
-    timeToSellMin() { return timeToCreditsMin(true); }, goalEtaMin() { return mode === 'game' ? goalEtaMin() : null; }, goalNear() { const g = mode === 'game' ? goalNearGear() : null; if (!g) return null; const ni = (state.gear | 0) + 1; return { id: g.id, name: gearName(ni), cost: gearCost(ni), why: gearWhyText(ni) }; }, startFocus() { return mode === 'game' && focusState().phase === 'idle' ? startFocus() : false; },
+    timeToSellMin() { return timeToCreditsMin(true); }, goalEtaMin() { return mode === 'game' ? goalEtaMin() : null; }, goalNear() { const g = mode === 'game' ? goalNearGear() : null; if (!g) return null; const fh = f2Helper(); if (fh) return fh; /* §FT e (preview) */ const ni = (state.gear | 0) + 1; return { id: g.id, name: gearName(ni), cost: gearCost(ni), why: gearWhyText(ni) }; }, startFocus() { return mode === 'game' && focusState().phase === 'idle' ? startFocus() : false; },
+    /** §FT (preview, DECISIONS 107): the one small goal to show (-1 = all), the parts on, its state (tests) */
+    goalOne() { return state ? f2GoalOne() : -1; }, goalLocked() { return !!state && f2First(); }, first2() { return { on: [...FIRST2], first: !!state && f2First(), bring: !!state && f2Bring(), save: state && state.first2 ? Object.assign({}, state.first2) : null, steer: F2.steer ? { n: F2.steer.n, got: F2.steer.got, at: F2.steer.at } : null, ring: F2.ringOn ? frMark && frMark.k : null }; },
     potterAbout(i) { return potterAbout(i); }, resumeTour() { return resumeTour(); }, showEndingCard() { showEndingCard(); },
     priceLabel() { return priceLabel(); },
     get freePlay() { return state && state.freePlay ? state.freePlay : null; },
@@ -54318,13 +54665,16 @@ body.rr-body{margin:0;background:var(--rr-bg);height:100vh;height:100dvh;overflo
   // ------------------------------------------------------------------ GOALS (owner: "goals should be more obvious")
   // Our own goals component, fed by getStats().goals. Used in every layout instead of the engine's thin bars:
   // header with icon, per-type icon, big n/target, chunky bar, acorn reward pill, closest-to-done emphasised.
-  const GOAL_ICON = { collect: 'icon_ballstock', deposit: 'icon_capacity', tip: 'ball_tip', earn: 'coin', special: 'ball_gold', upgrade: 'icon_gear' };
+  const GOAL_ICON = { first: 'icon_ballstock', firstBring: 'ball_house', collect: 'icon_ballstock', deposit: 'icon_capacity', tip: 'ball_tip', earn: 'coin', special: 'ball_gold', upgrade: 'icon_gear' };
   function iconFit(name, box) { const sp = W.SPRITES && W.SPRITES.sprites && W.SPRITES.sprites[name]; const sc = sp ? Math.max(1, Math.floor(box / Math.max(sp.w, sp.h))) : 1; return img(name, sc); }
+  const goalOne = () => { try { return R.goalOne ? R.goalOne() : -1; } catch (e) { return -1; } };
   function goalList(s) {
     const gs = (s && s.goals) || [];
     let best = -1, bp = -1;
     gs.forEach((g, i) => { const p = g.progress / Math.max(1, g.target); if (p < 1 && p > bp) { bp = p; best = i; } });
-    return gs.map((g, i) => ({ id: g.id, text: fill(g.text, { cash: fmt(g.target), n: fmt(g.target) }), value: Math.min(g.progress, g.target), target: g.target, reward: g.reward, p: clamp(g.progress / Math.max(1, g.target), 0, 1), lead: i === best, idx: i }));
+    const out = gs.map((g, i) => ({ id: g.id, text: fill(g.text, { cash: fmt(g.target), n: fmt(g.target) }), value: Math.min(g.progress, g.target), target: g.target, reward: g.reward, p: clamp(g.progress / Math.max(1, g.target), 0, 1), lead: i === best, idx: i }));
+    const one = goalOne(); // §FT c (preview): one small goal before the first gear
+    return one >= 0 && out[one] ? [Object.assign(out[one], { lead: true })] : out;
   }
   function goalCard(g, compact) {
     return `<div class="rl-goal ${g.lead ? 'lead' : ''} ${g.p >= 1 ? 'done' : ''} ${compact ? 'compact' : ''}" data-goal="${g.idx}" data-goal-id="${esc(g.id)}">
@@ -54342,7 +54692,7 @@ body.rr-body{margin:0;background:var(--rr-bg);height:100vh;height:100dvh;overflo
   // which slots just swapped (manual or stale): their cards flip once on the next render, so you can see which one changed
   const flipSlots = new Set();
   function rerollBtn(i) {
-    const left = rerollIn(); if (left < 0 || !R.rerollGoal) return '';
+    const left = rerollIn(); if (left < 0 || !R.rerollGoal || (R.goalLocked && R.goalLocked())) return '';
     const lab = left > 0 ? fill(ui('swapIn', 'Free swap in {n}s'), { n: left }) : ui('swapGoal', 'Swap this goal');
     return `<button class="rl-reroll ${left > 0 ? 'cd' : ''}" data-rl-reroll="${i}" style="--cd:${cdFrac(left)}" aria-label="${esc(lab)}" title="${esc(lab)}" ${left > 0 ? 'aria-disabled="true"' : ''}>↻${left > 0 ? `<small>${left}s</small>` : ''}</button>`;
   }
@@ -54378,7 +54728,7 @@ body.rr-body{margin:0;background:var(--rr-bg);height:100vh;height:100dvh;overflo
     }
   }
   function renderGoalHosts(s, force) {
-    const left = rerollIn(), sig = JSON.stringify((s.goals || []).map((g) => [g.id, g.target, g.progress, g.reward])) + '|' + left;
+    const left = rerollIn(), sig = JSON.stringify((s.goals || []).map((g) => [g.id, g.target, g.progress, g.reward])) + '|' + left + '|' + goalOne();
     let gl = null, shape = null;
     for (const h of goalHosts) {
       if (!h.el.isConnected) { goalHosts.delete(h); continue; }
@@ -54930,6 +55280,10 @@ html.dk-html .rh-scrim{padding:4px}
    *  (the rule is the engine's, R.goalNear, which also holds Gus's goalParts line back while it shows) */
   function nearGear(s) {
     let g = null; try { g = R.goalNear ? R.goalNear() : null; } catch (e) { g = null; } // (not getShop(): this runs at 4 Hz)
+    if (g && g.helper) { // §FT e (preview): the first beetle on the path (engine f2Helper)
+      const have2 = Math.min(s.cash || 0, g.cost), n2 = H('goal.nums', { n: fmtAs(have2, g.cost), m: fmt(g.cost) });
+      return { label: g.name, labelShort: g.short ? [g.short] : null, kicker: g.kicker, explain: g.why, arrive: '', p: clamp(have2 / Math.max(1, g.cost), 0, 1), near: true, helper: true, aria: g.aria, ready: false, t: '', nums: n2, numsCard: n2, parts: 1, name: shortName(s.range), sell: g.name, target: g.cost, run: have2, part: '', partCost: 0, carryNote: false, carryFull: false };
+    }
     if (!g || !(g.cost > 0)) return null;
     const have = Math.min(s.cash || 0, g.cost), p = clamp(have / Math.max(1, g.cost), 0, 1), nums = H('goal.nums', { n: fmtAs(have, g.cost), m: fmt(g.cost) });
     return { label: g.name, labelShort: null, kicker: dget('ui.nextGear', 'Next gear'), explain: g.why || '', arrive: '', p, near: true, ready: false, t: '', nums, numsCard: nums, parts: 1, name: shortName(s.range), sell: g.name, target: g.cost, run: have, part: '', partCost: 0, carryNote: false, carryFull: false };
@@ -54938,6 +55292,11 @@ html.dk-html .rh-scrim{padding:4px}
   function objective(s0) {
     const s = (s0 && typeof s0 === 'object' ? s0 : null) || stats(), st = (R && R.state) || {}, rs = ranges(); // (only a stats object: a stray arg reads as a fresh read)
     if (!s || !rs.length) return { label: '', explain: '', none: true };
+    // §FT a (preview): where the phone's small-goal card steps aside (rl-bignb), the first delivery takes this strip (elsewhere the strip waits for it)
+    if (root && root.classList.contains('rl-bignb') && R.goalLocked && R.goalLocked() && s.goals && s.goals[0]) {
+      const g = s.goals[0], nums = H('goal.nums', { n: fmt(g.progress), m: fmt(g.target) }), short = g.id === 'first' ? dget('goals.collect', '').replace('{n}', fmt(g.target)) : '';
+      return { label: g.text, labelShort: short ? [short] : null, kicker: dget('ui.nextGoal', 'Next goal'), explain: g.text + '.', arrive: '', p: clamp(g.progress / Math.max(1, g.target), 0, 1), near: true, first: true, aria: dget('ui.nextGoal', 'Next goal') + ': ' + g.text + ', ' + nums, ready: false, t: '', nums, numsCard: nums, parts: 1, name: shortName(s.range), sell: g.text, target: g.target, run: g.progress, part: '', partCost: 0, carryNote: false, carryFull: false };
+    }
     const i = s.rangeIdx | 0, id = s.range, name = shortName(id), lap = st.tour | 0, last = i === rs.length - 1;
     if (st.freeRoam) return { none: true, roam: true, label: H('goal.freeRoam'), explain: H('goal.explainRoam'), p: 0 }; // after the credits (B.tour off)
     if (st.freePlay || !isFinite(s.prestigeAt)) { // the trial's free play: the unlock takes only so many acorns on (QA 2026-11-06 night: unannounced)
@@ -55350,7 +55709,7 @@ h3 .rh-i,.rl-gh .rh-i{margin-top:-14px;margin-bottom:-14px;margin-left:2px} /* l
     obj.querySelector('.n').textContent = o.none ? (o.visit ? H('goal.backTo', { name: o.back }) : '') : obj.classList.contains('card') ? o.numsCard : o.nums;
     obj.style.setProperty('--parts', String(nOn && !card ? 1 : o.parts || 1)); obj.classList.toggle('nq-on', nOn && !card);
     obj.querySelector('.tm').textContent = o.t ? '· ' + o.t : '';
-    obj.setAttribute('aria-label', o.none ? H('goal.kicker') + ': ' + o.label : o.near ? H('goal.ariaGear', { name: o.label, n: fmt(o.run), m: fmt(o.target) }) : H('goal.aria', { sell: o.sell, n: fmt(o.run), m: fmt(o.target) }) + (o.t ? ' ' + o.t : ''));
+    obj.setAttribute('aria-label', o.none ? H('goal.kicker') + ': ' + o.label : o.aria ? o.aria : o.near ? H('goal.ariaGear', { name: o.label, n: fmt(o.run), m: fmt(o.target) }) : H('goal.aria', { sell: o.sell, n: fmt(o.run), m: fmt(o.target) }) + (o.t ? ' ' + o.t : ''));
     obj.classList.remove('no-k', 'no-t', 'wrap');
     fitObjective(o.label, o.labelShort);
   }
@@ -56578,8 +56937,8 @@ button>.rv-tag.rv-foot{top:auto;bottom:-10px;left:0;right:0;margin:0 auto;width:
 
   // ================================================================ Mudbank: the core loop (tutorial lines)
   add({ id: 'start', on: 'call', hook: 'newState: the start dialog', own: 'dialog', line: 'tutorial:start', prio: 3, core: true, met: (st) => tf(st, 'start') || sv(st, 'ballsCollected') > 0 });
-  add({ id: 'pickup', on: 'tutorial:firstPickup', line: 'tutorial:firstPickup', prio: 3, core: true, met: (st) => tf(st, 'firstPickup') || sv(st, 'ballsCollected') > 5 });
-  add({ id: 'hopperFull', on: 'tutorial:hopperFull', line: 'tutorial:hopperFull', point: { world: 'house' }, prio: 3, core: true, met: (st) => tf(st, 'hopperFull') || sv(st, 'deposits') > 0 });
+  add({ id: 'pickup', on: 'tutorial:firstPickup', line: 'tutorial:firstPickup', prio: 3, core: true, done: (c) => c.f2fed /* §FT a (preview): the first delivery is in, its own line goes next */, met: (st) => tf(st, 'firstPickup') || sv(st, 'ballsCollected') > 5 });
+  add({ id: 'hopperFull', on: 'tutorial:hopperFull', line: 'tutorial:hopperFull', point: { world: 'house' }, prio: 3, core: true, done: (c) => c.f2fed, met: (st) => tf(st, 'hopperFull') || sv(st, 'deposits') > 0 });
   add({ id: 'deposit', on: 'tutorial:firstDeposit', line: 'tutorial:firstDeposit', point: { dom: 'stock' }, prio: 3, core: true, met: (st) => tf(st, 'firstDeposit') || sv(st, 'deposits') > 1 });
   add({ id: 'stockLow', on: 'tutorial:stockLow', line: 'tutorial:stockLow', point: { dom: 'stock' }, prio: 3, core: true, met: (st) => tf(st, 'stockLow') || muniDone(st) });
   add({ id: 'shop', on: 'tutorial:shopIntro', line: 'tutorial:shopIntro', point: { dom: 'shop' }, shop: 'upgrade:capacity', prio: 4, core: true,

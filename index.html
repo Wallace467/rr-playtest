@@ -14,12 +14,12 @@
   #game{top:env(safe-area-inset-top,0px) !important;bottom:env(safe-area-inset-bottom,0px) !important;left:env(safe-area-inset-left,0px) !important;right:env(safe-area-inset-right,0px) !important}
   #game>#rr-root{height:100% !important}
 }</style>
-<meta name="rr-pwa" content="2026-12-02-ca4a6ff8-14e97bd3">
-<meta name="rr-pwa-built" content="1796203213">
+<meta name="rr-pwa" content="2026-12-02-f80de2f7-36069b74">
+<meta name="rr-pwa-built" content="1796222397">
 
 <meta name="theme-color" content="#1c1410">
 <title>Range Rat</title>
-<meta name="range-rat-build" content="2026-12-02-ca4a6ff8">
+<meta name="range-rat-build" content="2026-12-02-f80de2f7">
 <meta name="range-rat-unlock" content="full">
 <style>/* Range Rat UI fonts - embedded (base64 woff2, latin subset) so the single-file build works offline.
  * BRIEF s14 (revised 2026-11-25, DECISIONS 95): Atkinson Hyperlegible 400/700 = body text and long readable copy.
@@ -44,10 +44,10 @@ html,body{margin:0;height:100%;background:#1c1410;color:#f3ead2}#game{position:f
 <body>
 <div id="game"></div>
 <script>/* ---- dev build config (build/build.py --dev) ---- */
-window.RR_BUILD = {"devLocked": true, "build": "2026-12-02-ca4a6ff8", "features": ["feedback", "dev"]};
+window.RR_BUILD = {"devLocked": true, "build": "2026-12-02-f80de2f7", "features": ["feedback", "dev"]};
 </script>
 <script>/* ---- feedback config (build/build.py) ---- */
-window.RR_FEEDBACK_CONFIG = {"endpoint": "https://discord.com/api/webhooks/1564911753525993622/5cSgECN_cza_5BLBWjD0GoB0j8h0n_JIy1CJzBs1miOLsxpP3s_9K9bPQ1prPiEKUhLc", "build": "2026-12-02-ca4a6ff8", "builtAt": "2026-12-02T09:20:13Z"};
+window.RR_FEEDBACK_CONFIG = {"endpoint": "https://discord.com/api/webhooks/1564911753525993622/5cSgECN_cza_5BLBWjD0GoB0j8h0n_JIy1CJzBs1miOLsxpP3s_9K9bPQ1prPiEKUhLc", "build": "2026-12-02-f80de2f7", "builtAt": "2026-12-02T14:39:57Z"};
 </script>
 <script>/* ---- ui/feedback.js ---- */
 /* Range Rat — ui/feedback.js — PLAYTEST-ONLY "Send feedback" (see PLAYTEST.md).
@@ -10151,6 +10151,15 @@ window.DIALOG = {
             "Written when the next build goes out."
           ]
         },
+        "2026-12-02-train17": {
+          title: "Bigger moments, tidier screens",
+          items: [
+            "A new piece of gear now shows up large, with the rat, before Gus has his say.",
+            "Paying the last part of a range gets its own moment with Gus and the rat.",
+            "When you can afford the next gear, the savings bar turns into a Buy button.",
+            "Shop rows and goal cards are plainer, and Swap is labelled."
+          ]
+        },
         "2026-12-02-train16": {
           title: "Kinder golfers, clearer words",
           items: [
@@ -13135,6 +13144,7 @@ window.DIALOG = {
   const merge = (dst, src) => { for (const k of Object.keys(src)) { if (isO(src[k]) && isO(dst[k])) merge(dst[k], src[k]); else dst[k] = src[k]; } return dst; };
   merge(D, {
     "text": {
+      "moments2": { "on": "On to {name}" }, // the trial stays at Mudbank after the ceremony (DECISIONS 108 s)
       "first2": {
         "collect": "Collect {n} balls, then bring them back",
         "bring": "Bring them to the ball house",
@@ -13151,6 +13161,28 @@ window.DIALOG = {
   });
 })(window.DIALOG);
 /* ---- end of the first two minutes block ---- */
+/* ---- screens and menus, tidier (DECISIONS 110; ?screens2=0 off): the shop row's running total, the gear trophies' count,
+ * the goals' Swap button, the full savings bar's Buy button. Every locale file carries the same block at its end. ---- */
+(function (D) {
+  if (!D) return;
+  const isO = (v) => !!v && typeof v === 'object' && !Array.isArray(v);
+  const merge = (dst, src) => { for (const k of Object.keys(src)) { if (isO(src[k]) && isO(dst[k])) merge(dst[k], src[k]); else dst[k] = src[k]; } return dst; };
+  merge(D, {
+    "text": {
+      "screens2": {
+        "nowMore": "Now +{p}% in all",
+        "nowLess": "Now {p}% fewer in all",
+        "gearOf": "Gear {n} of {m}",
+        "swap": "Swap",
+        "free": "Free",
+        "buy": "Buy {name} · {n}",
+        "buyAria": "Buy {name} for {n} acorns",
+        "gearReady": "Next gear: you can afford it"
+      }
+    }
+  });
+})(window.DIALOG);
+/* ---- end of the screens block ---- */
 
 /* ---- locales (accessibility & localisation pass) ----
  * The tables above are English and are also the fallback for every other locale.
@@ -14204,6 +14236,15 @@ window.DIALOG = {
             title: "Demnächst",
             items: [
               "Wird geschrieben, wenn der nächste Build erscheint."
+            ]
+          },
+          "2026-12-02-train17": {
+            title: "Größere Momente, aufgeräumtere Bildschirme",
+            items: [
+              "Ein neues Gerät erscheint jetzt groß, mit der Ratte, bevor Gus etwas sagt.",
+              "Die letzte Rate einer Range bekommt ihren eigenen Moment mit Gus und der Ratte.",
+              "Kannst du dir das nächste Gerät leisten, wird der Sparbalken zum Kaufen-Knopf.",
+              "Shop-Zeilen und Zielkarten sind schlichter, und Tauschen ist beschriftet."
             ]
           },
           "2026-12-02-train16": {
@@ -17262,6 +17303,7 @@ window.DIALOG = {
   const merge = (dst, src) => { for (const k of Object.keys(src)) { if (isO(src[k]) && isO(dst[k])) merge(dst[k], src[k]); else dst[k] = src[k]; } return dst; };
   merge(D.locales["de"], {
     "text": {
+      "moments2": { "on": "Weiter nach {name}" }, // the trial stays at Mudbank after the ceremony (DECISIONS 108 s)
       "first2": {
         "collect": "Sammle {n} Bälle und bring sie zurück",
         "bring": "Bring sie zum Ballhaus",
@@ -17278,6 +17320,28 @@ window.DIALOG = {
   });
 })(window.DIALOG);
 /* ---- end of the first two minutes block ---- */
+/* ---- screens and menus, tidier (DECISIONS 110; ?screens2=0 off): the shop row's running total, the gear trophies' count,
+ * the goals' Swap button, the full savings bar's Buy button. MACHINE DRAFT, needs a native read. ---- */
+(function (D) {
+  if (!D || !D.locales || !D.locales["de"]) return;
+  const isO = (v) => !!v && typeof v === 'object' && !Array.isArray(v);
+  const merge = (dst, src) => { for (const k of Object.keys(src)) { if (isO(src[k]) && isO(dst[k])) merge(dst[k], src[k]); else dst[k] = src[k]; } return dst; };
+  merge(D.locales["de"], {
+    "text": {
+      "screens2": {
+        "nowMore": "Jetzt insgesamt +{p}%",
+        "nowLess": "Jetzt insgesamt {p}% weniger",
+        "gearOf": "Gerät {n} von {m}",
+        "swap": "Tauschen",
+        "free": "Gratis",
+        "buy": "{name} kaufen · {n}",
+        "buyAria": "{name} für {n} Eicheln kaufen",
+        "gearReady": "Nächstes Gerät: du kannst es kaufen"
+      }
+    }
+  });
+})(window.DIALOG);
+/* ---- end of the screens block ---- */
 
 </script>
 <script>/* ---- dialog/locales/es.js ---- */
@@ -18309,6 +18373,15 @@ window.DIALOG = {
             title: "Próximamente",
             items: [
               "Se escribirá cuando salga la próxima versión."
+            ]
+          },
+          "2026-12-02-train17": {
+            title: "Momentos más grandes, pantallas más ordenadas",
+            items: [
+              "Un equipo nuevo ahora aparece en grande, con la rata, antes de que Gus diga algo.",
+              "Pagar la última parte de un campo tiene su propio momento con Gus y la rata.",
+              "Cuando te alcanza para el próximo equipo, la barra de ahorro se convierte en un botón de Comprar.",
+              "Las filas de la tienda y las tarjetas de objetivos son más sencillas, y Cambiar tiene su etiqueta."
             ]
           },
           "2026-12-02-train16": {
@@ -21283,6 +21356,7 @@ window.DIALOG = {
   const merge = (dst, src) => { for (const k of Object.keys(src)) { if (isO(src[k]) && isO(dst[k])) merge(dst[k], src[k]); else dst[k] = src[k]; } return dst; };
   merge(D.locales["es"], {
     "text": {
+      "moments2": { "on": "Rumbo a {name}" }, // the trial stays at Mudbank after the ceremony (DECISIONS 108 s)
       "first2": {
         "collect": "Recoge {n} bolas y tráelas de vuelta",
         "bring": "Llévalas a la caseta de bolas",
@@ -21299,6 +21373,28 @@ window.DIALOG = {
   });
 })(window.DIALOG);
 /* ---- end of the first two minutes block ---- */
+/* ---- screens and menus, tidier (DECISIONS 110; ?screens2=0 off): the shop row's running total, the gear trophies' count,
+ * the goals' Swap button, the full savings bar's Buy button. MACHINE DRAFT, needs a native read. ---- */
+(function (D) {
+  if (!D || !D.locales || !D.locales["es"]) return;
+  const isO = (v) => !!v && typeof v === 'object' && !Array.isArray(v);
+  const merge = (dst, src) => { for (const k of Object.keys(src)) { if (isO(src[k]) && isO(dst[k])) merge(dst[k], src[k]); else dst[k] = src[k]; } return dst; };
+  merge(D.locales["es"], {
+    "text": {
+      "screens2": {
+        "nowMore": "Ahora +{p}% en total",
+        "nowLess": "Ahora {p}% menos en total",
+        "gearOf": "Equipo {n} de {m}",
+        "swap": "Cambiar",
+        "free": "Gratis",
+        "buy": "Comprar {name} · {n}",
+        "buyAria": "Comprar {name} por {n} bellotas",
+        "gearReady": "Próximo equipo: ya te alcanza"
+      }
+    }
+  });
+})(window.DIALOG);
+/* ---- end of the screens block ---- */
 
 </script>
 <script>/* ---- dialog/locales/pt-BR.js ---- */
@@ -22314,6 +22410,15 @@ window.DIALOG = {
             title: "Em breve",
             items: [
               "Escrito quando a próxima versão sair."
+            ]
+          },
+          "2026-12-02-train17": {
+            title: "Momentos maiores, telas mais arrumadas",
+            items: [
+              "Um equipamento novo agora aparece grande, com o rato, antes de o Gus falar.",
+              "Pagar a última parcela de um campo ganha um momento próprio com o Gus e o rato.",
+              "Quando dá para comprar o próximo equipamento, a barra de economia vira um botão Comprar.",
+              "As linhas da loja e os cartões de metas ficaram mais simples, e Trocar tem rótulo."
             ]
           },
           "2026-12-02-train16": {
@@ -25294,6 +25399,7 @@ window.DIALOG = {
   const merge = (dst, src) => { for (const k of Object.keys(src)) { if (isO(src[k]) && isO(dst[k])) merge(dst[k], src[k]); else dst[k] = src[k]; } return dst; };
   merge(D.locales["pt-BR"], {
     "text": {
+      "moments2": { "on": "Rumo a {name}" }, // the trial stays at Mudbank after the ceremony (DECISIONS 108 s)
       "first2": {
         "collect": "Pegue {n} bolas e traga de volta",
         "bring": "Leve até o depósito",
@@ -25310,6 +25416,28 @@ window.DIALOG = {
   });
 })(window.DIALOG);
 /* ---- end of the first two minutes block ---- */
+/* ---- screens and menus, tidier (DECISIONS 110; ?screens2=0 off): the shop row's running total, the gear trophies' count,
+ * the goals' Swap button, the full savings bar's Buy button. MACHINE DRAFT, needs a native read. ---- */
+(function (D) {
+  if (!D || !D.locales || !D.locales["pt-BR"]) return;
+  const isO = (v) => !!v && typeof v === 'object' && !Array.isArray(v);
+  const merge = (dst, src) => { for (const k of Object.keys(src)) { if (isO(src[k]) && isO(dst[k])) merge(dst[k], src[k]); else dst[k] = src[k]; } return dst; };
+  merge(D.locales["pt-BR"], {
+    "text": {
+      "screens2": {
+        "nowMore": "Agora +{p}% no total",
+        "nowLess": "Agora {p}% a menos no total",
+        "gearOf": "Equipamento {n} de {m}",
+        "swap": "Trocar",
+        "free": "Grátis",
+        "buy": "Comprar {name} · {n}",
+        "buyAria": "Comprar {name} por {n} bolotas",
+        "gearReady": "Próximo equipamento: dá para comprar"
+      }
+    }
+  });
+})(window.DIALOG);
+/* ---- end of the screens block ---- */
 
 </script>
 <script>/* ---- dialog/locales/qps.js ---- */
@@ -26412,6 +26540,15 @@ window.DIALOG = {
             title: "即将推出",
             items: [
               "下个版本发布时再写。"
+            ]
+          },
+          "2026-12-02-train17": {
+            title: "大场面更大，界面更清爽",
+            items: [
+              "新工具现在会和小鼠一起大大地出现，然后古斯才说话。",
+              "付清练习场的最后一期时，古斯和小鼠会一起登场。",
+              "买得起下件工具时，存钱条会变成购买按钮。",
+              "商店和目标卡片更简洁，更换按钮也有了标签。"
             ]
           },
           "2026-12-02-train16": {
@@ -29385,6 +29522,7 @@ window.DIALOG = {
   const merge = (dst, src) => { for (const k of Object.keys(src)) { if (isO(src[k]) && isO(dst[k])) merge(dst[k], src[k]); else dst[k] = src[k]; } return dst; };
   merge(D.locales["zh-CN"], {
     "text": {
+      "moments2": { "on": "前往{name}" }, // the trial stays at Mudbank after the ceremony (DECISIONS 108 s)
       "first2": {
         "collect": "捡{n}个球，送回储球屋",
         "bring": "把球送到储球屋",
@@ -29401,6 +29539,28 @@ window.DIALOG = {
   });
 })(window.DIALOG);
 /* ---- end of the first two minutes block ---- */
+/* ---- screens and menus, tidier (DECISIONS 110; ?screens2=0 off): the shop row's running total, the gear trophies' count,
+ * the goals' Swap button, the full savings bar's Buy button. MACHINE DRAFT, needs a native read. ---- */
+(function (D) {
+  if (!D || !D.locales || !D.locales["zh-CN"]) return;
+  const isO = (v) => !!v && typeof v === 'object' && !Array.isArray(v);
+  const merge = (dst, src) => { for (const k of Object.keys(src)) { if (isO(src[k]) && isO(dst[k])) merge(dst[k], src[k]); else dst[k] = src[k]; } return dst; };
+  merge(D.locales["zh-CN"], {
+    "text": {
+      "screens2": {
+        "nowMore": "现在共 +{p}%",
+        "nowLess": "现在共少 {p}%",
+        "gearOf": "第{n}件工具，共{m}件",
+        "swap": "更换",
+        "free": "免费",
+        "buy": "购买{name} · {n}",
+        "buyAria": "花{n}橡果购买{name}",
+        "gearReady": "下件工具：买得起了"
+      }
+    }
+  });
+})(window.DIALOG);
+/* ---- end of the screens block ---- */
 
 </script>
 <script>/* ---- loop/game.js ---- */
@@ -29459,6 +29619,13 @@ window.DIALOG = {
   const FS = (() => { let v = []; try { const F = W.BALANCE && W.BALANCE.previews && W.BALANCE.previews.firstSession; if (F) { v = F.keys(QS.get('fs')); F.apply(W.BALANCE, v); } } catch (e) { /* ignore */ } return new Set(v); })();
   // the first two minutes (§FT, loop/26_first2.js; DECISIONS 107): parts a-e ON by default (Ben 1 Dec). ?first2=0 = the game before, ?first2=a,c = only those, n = the count over the rat too (off: Ben)
   const FIRST2 = (() => { const v = String(QS.get('first2') || ''); return new Set(v === '' || v === '1' ? ['a', 'b', 'c', 'd', 'e'] : v.split(',').map((k) => k.trim()).filter((k) => /^[a-en]$/.test(k))); })();
+  // the big moments, second pass (§M2P, loop/78_moments.js, DECISIONS 108): ON (Ben 2 Dec). ?moments2=0 = off, ?moments2=g,y,s some
+  const MOM2 = (() => { const v = String(QS.get('moments2') || '1'); return new Set(v === '1' ? ['g', 'y', 's'] : v.split(',').map((k) => k.trim()).filter((k) => /^[gys]$/.test(k))); })();
+  // screens and menus, tidier (DECISIONS 110; ChatGPT topic 4, Ben 2 Dec: "Go with your picks"): ON by default. ?screens2=0 = as before,
+  // ?screens2=d,s only those. d: the desktop rat corner (a small portrait beside the name, the Goals card gets the room); b: a full
+  // savings bar (the next gear) is a Buy button; s: shop rows (name + level, what the next buy does, the price; milestones in the ⓘ);
+  // g: tighter goal cards, a labelled Swap, trophy counts that say what they count. Display only (no state, no economy)
+  const SCREENS2 = (() => { const v = String(QS.get('screens2') || ''); return new Set(v === '' || v === '1' ? ['d', 'b', 's', 'g'] : v.split(',').map((k) => k.trim()).filter((k) => /^[dbsg]$/.test(k))); })();
   /** save-safety player-facing parts, ON by default (Ben 2026-11-15 21:01, after the previews; ?savesafe=0 hides them): the new player-facing parts (the corrupt-save
    *  "loaded a backup" toast, the add-to-home-screen / save-code nudge on the title, Settings > Saves > Backups). The
    *  invisible parts (rolling backups, the corrupt-load fallback, newer-build guard, import limits) run either way */
@@ -31086,7 +31253,7 @@ a.rr-linkbtn{display:inline-flex;align-items:center;justify-content:center;box-s
         fx.shake(feel.shake.gearUp); fx.nudge(0, -3);
         fx.particles('gearUp', q.x, q.y, feel.particles.gearUp, { colors: ['#f2c641', '#fff2a6', '#fffaee', '#d24c3c'], speed: 110, up: 40, g: 120, life: 0.9 });
         confetti(G.W / 2, G.H * 0.28, feel.particles.confetti, 140);
-        headline(tx('fx.levelUp', 'LEVEL UP!'), p.name || tx('fx.newGear', 'New gear!'), feel.gearUp.bannerMs);
+        if (!(p.beat && momGear(p))) headline(tx('fx.levelUp', 'LEVEL UP!'), p.name || tx('fx.newGear', 'New gear!'), feel.gearUp.bannerMs);
         for (let i = 0; i < 5; i++) fx.sprite('sparkle', q.x + rand(-10, 10), q.y + rand(-12, 4));
         haptic('bump');
       }, at);
@@ -31985,6 +32152,33 @@ a.rr-linkbtn{display:inline-flex;align-items:center;justify-content:center;box-s
       case 'shifts': return ab('shifts', 'Earn while away for {b} h instead of {a} h', awayCapHours, String);
       default: return upEffectText(id, n);
     }
+  }
+
+  /** DECISIONS 110 s (?screens2): a "%" row's running total under its line ("Now +12% in all"), so the row says which % is
+   *  this buy and which the total so far (the line above is always the next buy). '' when the row has none */
+  function upNowText(id) {
+    const u = up(id), L = lvl(id); if (!u || !(L > 0) || upMaxed(id)) return '';
+    if ((GULLEND.on && glRowText(id)) || schRowText(id)) return '';
+    const at0 = (f) => { setLvl(id, 0); try { return f(); } finally { setLvl(id, L); } };
+    const pc = (a, b) => Math.round((b / Math.max(1e-9, a) - 1) * 100), dec = (v) => String(v).replace('.', NUM.dec);
+    const more = (p) => (p > 0 ? tx('screens2.nowMore', 'Now +{p}% in all', { p: dec(p) }) : '');
+    switch (id) {
+      case 'speed': return more(pc(at0(playerSpeed), playerSpeed()));
+      case 'robotspeed': return springsTop() ? '' : more(pc(at0(() => robotStats().v), robotStats().v));
+      case 'robotmagnet': return more(pc(at0(() => robotStats().r), robotStats().r));
+      case 'hedgetrim': case 'fishnet': return more(pc(at0(() => 1 + eff(id)), 1 + eff(id)));
+      case 'windbreak': { const p = Math.round((u.effectPerLevel || 0) * L * 1000) / 10; return p > 0 ? tx('screens2.nowLess', 'Now {p}% fewer in all', { p: dec(p) }) : ''; }
+      default: return '';
+    }
+  }
+  /** DECISIONS 110 s: what the shop row no longer shows (its level out of the top, the next new look, the next bucket), for its ⓘ */
+  function upMilestones(id) {
+    if (!up(id) || !allUpIds().includes(id)) return [];
+    const out = [], bays = id === 'bays', own = bays || id === 'tb1' || id === 'tb2', mx = bays ? maxBaysNow() : upMaxLv(id), l = bays ? bayCount() : lvl(id);
+    if (own) out.push(lvPill(id)); else if (mx && mx <= 60 && id !== 'deck') out.push(tx('shop.levelOf', 'Level {n} of {m}', { n: l, m: mx }));
+    const T = BT_(); if (T && id === T.upgrade) { const k = bucketTier(), top = k >= (T.count | 0); out.push(top ? tx('buckets.top', 'The finest bucket there is') : tx('buckets.nextAt', 'Next bucket: {name} at Lv {n}', { name: bucketName(k + 1), n: (k + 1) * Math.max(1, T.every | 0) })); }
+    else { const n = lookNextAt(id); if (n) out.push(tx('shop.lookAt', 'New look at Lv {n}', { n })); }
+    return out;
   }
 
   /** the Next gear row's line (fresh-eyes QA 2026-11-06 S5, the T3 rule): what buying it does, with the row's real numbers
@@ -39251,13 +39445,14 @@ a.rr-linkbtn{display:inline-flex;align-items:center;justify-content:center;box-s
 
   /** pillar 0: after the trial sale, "Not now" keeps you playing. Mudbank again as a free replay (your stars still count,
    *  Sell stays hidden); unlocking later takes you on to the next range. */
-  function trialFreePlay() {
+  function trialFreePlay(quiet) {
     if (!trialLocked()) return false;
     if (mode === 'game' && world.ready) { refundSwings(); syncWorldToState(); stashSite(rangeId()); }
     state.freePlay = B.ranges[0].id; state.rangeIdx = 0;
     const had = loadSite(B.ranges[0].id); if (!had) resetRun(true); // Mudbank as you left it (it's yours now)
     if (mode === 'game') { resetWorld(!had); buildHud(); ui_.refresh && ui_.refresh(true); }
     emit('trialFreePlay', { range: state.freePlay }); save();
+    if (quiet) return true;
     toastNewRange();
     toast(tx('toast.freePlay', 'Back to Mudbank. Play as long as you like.'));
     // QA 2026-11-06 night: the carry-over cap applies when the unlock moves you on, and nothing said so (DECISIONS 47)
@@ -39398,6 +39593,7 @@ a.rr-linkbtn{display:inline-flex;align-items:center;justify-content:center;box-s
     checkAchievements();
     save();
     if (firstFinale) { state.creditsSeen = true; rsFinale(rid); save(); const fin = B.ranges.findIndex((r) => r.id === rid); if (GULLEND.on && GLF.pending && roam) glFinale(() => showCredits(true, fin)); else setTimeout(() => showCredits(true, fin), 600); } // the credits roll over the range just bought (§GL: after the lamp lights)
+    else if (trialSale && MOM2.has('s') && scene && trialFreePlay(true)) { emit('trialStay', { range: rid, stars: gained }); } // §M2P: stay at your own Mudbank; the offer waits behind the button
     else if (trialSale) { emit('trialEnd', { range: rid, stars: gained }); setTimeout(() => { if (!api.externalUnlock) ui_.unlockScreen && ui_.unlockScreen(); }, 900); }
     else rangeIntro();
     ui_.refresh && ui_.refresh(true);
@@ -45539,6 +45735,8 @@ body.rr-body{margin:0;background:var(--rr-bg);height:100vh;height:100dvh;overflo
 .rr-row .nm{font-size:calc(16px*var(--rr-fs));line-height:1.2;font-weight:700;overflow-wrap:normal}
 .rr-lvrow{display:flex;align-items:center;gap:6px;margin:2px 0 1px}.rr-looknext{flex:0 1 auto;min-width:0;font-size:calc(12px*var(--rr-fs));line-height:1.2;color:var(--rr-text2)}.rr-bline{display:flex;flex-wrap:wrap;align-items:center;column-gap:4px;flex:1 1 auto;min-width:0;font-size:calc(12px*var(--rr-fs));line-height:1.2}.rr-btier{display:inline-block;font-weight:700;color:var(--rr-gold)}.rr-bnext{color:var(--rr-text2)}.rr-btier.rr-tierpop{animation:rr-tierpop .9s ease-out}@keyframes rr-tierpop{0%{transform:scale(1.6);filter:brightness(1.6)}100%{transform:none;filter:none}}@media (prefers-reduced-motion:reduce){.rr-btier.rr-tierpop{animation:none}}.rr-lvpill{flex:0 0 auto;padding:1px 7px;border-radius:calc(999px*var(--rr-round));background:var(--rr-pill-bg,rgba(242,198,65,.16));color:var(--rr-gold);font-weight:700;font-size:calc(13px*var(--rr-fs));font-variant-numeric:tabular-nums}.rr-lvbar{flex:1 1 auto;max-width:120px;height:6px;border-radius:calc(3px*var(--rr-round));background:var(--rr-track);overflow:hidden}.rr-lvbar i{display:block;height:100%;background:var(--rr-fill)}.rr-lvmax{flex:0 0 auto;font-size:calc(12px*var(--rr-fs));color:var(--rr-text2);font-variant-numeric:tabular-nums}.rr-row .nm .lv{font-family:var(--rr-font-label);font-weight:400;font-size:calc(15px*var(--rr-fs));color:var(--rr-gold);margin-left:4px}
 .rr-row .ef{overflow-wrap:normal;font-size:calc(15px*var(--rr-fs));color:var(--rr-text2);line-height:1.25}
+/* DECISIONS 110 s: the level rides on the name line (plain, not a chip); the line under is the next buy, a % row's running total under it */
+.rr-lvpill.rr-lvin:empty{display:none}.rr-lvpill.rr-lvin{display:inline-block;margin-left:.45em;padding:0;background:none;border:0;color:var(--rr-text2);font-family:var(--rr-font-label);font-weight:600;white-space:nowrap;vertical-align:baseline}#rr-root.rr-s2s .rr-row[data-help^="upgrade:"] .ef{color:var(--rr-text)}.rr-row .ef .rr-now{display:block;font-size:calc(13px*var(--rr-fs));color:var(--rr-text2)}
 .rr-buy{position:relative;flex:0 0 auto;width:calc(96px*var(--rr-fs));max-width:42%;height:calc(52px*var(--rr-fs));min-height:44px;font-variant-numeric:tabular-nums;font-weight:700;border:2px solid var(--rr-btn-line);border-radius:calc(9px*var(--rr-round));background:var(--rr-btn-bg);border-image:var(--rr-fr-btn);overflow:hidden;font-family:var(--rr-font-label)!important;font-size:calc(14px*var(--rr-fs))!important;padding:0 6px}
 .rr-buy .fill{position:absolute;left:0;top:0;bottom:0;background:var(--rr-buy-prog)}
 .rr-buy span{position:relative}
@@ -45682,7 +45880,7 @@ body.rr-body{margin:0;background:var(--rr-bg);height:100vh;height:100dvh;overflo
     /** create the DOM skeleton. Wide layouts may replace this whole object. */
     build(host) {
       const st = document.createElement('style'); st.id = 'rr-style'; st.textContent = STYLE + headFontCSS(); document.head.appendChild(st);
-      const root = document.createElement('div'); root.id = 'rr-root';
+      const root = document.createElement('div'); root.id = 'rr-root'; for (const k of SCREENS2) root.classList.add('rr-s2' + k); // DECISIONS 110: the parts' CSS hooks
       if (host === document.body) { document.body.classList.add('rr-body'); root.style.height = '100vh'; root.style.height = '100dvh'; }
       host.appendChild(root); this.root = root;
       root.innerHTML = `<div class="rr-col">
@@ -45861,16 +46059,19 @@ body.rr-body{margin:0;background:var(--rr-bg);height:100vh;height:100dvh;overflo
   /** an element's top inside a scroller's view, from the layout (offsets): a buy button's bounce (a transform) doesn't count */
   const offY = (e) => { let y = 0; for (let x = e; x; x = x.offsetParent) y += x.offsetTop; return y; };
   const viewY = (e, scr) => offY(e) - offY(scr) - scr.scrollTop;
+  // the row a button sits in is what stays put (its button is centred in it: a row that gains a line, DECISIONS 110's
+  // "now" total at Lv 1, would otherwise move its top by half that line)
+  const rowOf = (e) => (e.closest && e.closest('.rr-row')) || e;
   function scrollAnchor(el, scr, tapK) {
     if (!scr.scrollTop) return null; // at the top: nothing to keep (and a list that grows stays at its top)
     const H = scr.clientHeight, inView = (x) => { const y = viewY(x, scr); return y + x.offsetHeight > 0 && y < H; };
     let a = tapK && anchorFind(el, tapK), k = a ? tapK : null;
     if (a && !inView(a)) { a = null; k = null; }
     if (!a) for (const x of el.querySelectorAll('[data-k],[data-buy],[data-help]')) { if (!x.offsetHeight) continue; const y = viewY(x, scr); if (y >= -1 && y < H) { const kk = anchorKey(x); if (kk && anchorFind(el, kk) === x) { a = x; k = kk; break; } } }
-    return a ? { k, y: viewY(a, scr) } : null;
+    return a ? { k, y: viewY(rowOf(a), scr) } : null;
   }
   function scrollRestore(el, scr, anc) {
-    const put = () => { const a = anchorFind(el, anc.k); if (!a) return; const d = viewY(a, scr) - anc.y; if (Math.abs(d) >= 0.5) scr.scrollTop += d; return scr.scrollTop; };
+    const put = () => { const a = anchorFind(el, anc.k); if (!a) return; const d = viewY(rowOf(a), scr) - anc.y; if (Math.abs(d) >= 0.5) scr.scrollTop += d; return scr.scrollTop; };
     let at = put();
     // again once ui/help.js has decorated the new rows (its ⓘ and "New" tags come in a mutation observer, after this)
     // and before the frame paints; not if the player has scrolled meanwhile
@@ -45994,7 +46195,7 @@ body.rr-body{margin:0;background:var(--rr-bg);height:100vh;height:100dvh;overflo
           const icon = iconURL({ dodgecool: 'icon_speed', dodgelong: 'icon_cage', dodgescoop: 'icon_capacity' }[id] || 'icon_speed');
           if (maxed) { doneR(tagRow(icon, dodgeUpName(id), ef, '✓ ' + ui('maxed', 'Maxed'), 'rr-done')); continue; }
           const cost = u.costs[l];
-          row('rat', `<div class="rr-row ${near(cost)}"><img class="ic" alt="" src="${icon}"><div class="mid"><div class="nm">${esc(dodgeUpName(id))}</div><div class="rr-lvrow"><span class="rr-lvpill">${esc(tpl(ui('level', 'Lv {n}'), { n: l }))} / ${max}</span></div><div class="ef">${esc(ef)}</div></div>${costBtn('dodge', id, cost, { name: dodgeUpName(id) })}</div>`, { kind: 'dodge', id, cost });
+          row('rat', `<div class="rr-row ${near(cost)}"><img class="ic" alt="" src="${icon}"><div class="mid">${S2S ? `<div class="nm">${esc(dodgeUpName(id))}${s2Lv(l ? tpl(ui('level', 'Lv {n}'), { n: l }) + ' / ' + max : '')}</div>` : `<div class="nm">${esc(dodgeUpName(id))}</div><div class="rr-lvrow"><span class="rr-lvpill">${esc(tpl(ui('level', 'Lv {n}'), { n: l }))} / ${max}</span></div>`}<div class="ef">${esc(ef)}</div></div>${costBtn('dodge', id, cost, { name: dodgeUpName(id) })}</div>`, { kind: 'dodge', id, cost });
         }
       }
     }
@@ -46569,6 +46770,14 @@ body.rr-body{margin:0;background:var(--rr-bg);height:100vh;height:100dvh;overflo
   const shopDoneRow = (icon, name, note, hk) => `<div class="rr-row rr-done"${hk ? ` data-help="${esc(hk)}"` : ''}><img class="ic" alt="" src="${icon}"><div class="mid"><div class="nm">${esc(name)}</div><div class="ef">${esc(note)}</div></div><span class="rr-donetag">✓ ${esc(ui('maxed', 'Maxed'))}</span></div>`;
   /** the ×1 / ×10 / Max bar under its heading (label) */
   const amtBarHTML = (amt, amtOn, label) => `<div class="rr-amtbar"><h3>${esc(label)}</h3><span style="flex:1"></span>${amtOn ? `<span role="group" aria-label="${esc(tx('shop.buyAmount', 'Buy amount'))}">${[1, 10, 'max'].map((a) => `<button class="rr-amt" data-k="amt-${a}" data-amt="${a}" aria-pressed="${amt === a}">${a === 'max' ? esc(tx('shop.max', 'Max')) : '×' + a}</button>`).join('')}</span>` : ''}</div>`;
+  // DECISIONS 110 s (?screens2): name + level on one line, then what the next buy does (and the running total of a "%" row),
+  // then the price. No level bar, no second count, no "New look at": those are in the row's ⓘ (upMilestones). Lv 0 isn't shown
+  const S2S = SCREENS2.has('s');
+  const s2Lv = (pill) => `<span class="rr-lvpill rr-lvin">${pill && pill !== tpl(ui('level', 'Lv {n}'), { n: 0 }) ? esc(pill) : ''}</span>`; // always there (empty at Lv 0): the panel patches rows in place, so the ⓘ added after it stays last
+  function s2RowMid(id, lvTxt, n) {
+    const now = upNowText(id), bt = BT_() && id === BT_().upgrade;
+    return `<div class="nm">${esc(upName(id))}${s2Lv(lvPill(id, lvTxt))}${pickBadge('upgrade', id)}${schTag(id)}</div><div class="ef">${esc(upWhyText(id, n))}${now ? `<small class="rr-now">${esc(now)}</small>` : ''}</div>${bt ? `<div class="rr-lvrow">${bucketRowBits()}</div>` : ''}`;
+  }
   /** an upgrade's row: { html, cost, st: 'buy' | 'done' (maxed) | 'other' (the maxed Ledger's Rules) } */
   function upRowHTML(id, amt) {
     const maxed = upMaxed(id);
@@ -46577,7 +46786,7 @@ body.rr-body{margin:0;background:var(--rr-bg);height:100vh;height:100dvh;overflo
     const plan = bulkPlan(id, amt), cost = plan.cost;
     const lvTxt = maxed ? '' : (plan.n > 1 || amt !== 1 ? ` → ${plan.level}` : '');
     const hl = introOn() && state.shopIntro.hl && SI_().focus === id ? ' rr-introhl' : ''; // the shop introduction: the first buy Gus pointed at
-    return { st: 'buy', cost, html: `<div class="rr-row ${!maxed && state.cash < cost && state.cash >= cost * nearAt() ? 'near' : ''}${hl}" data-help="upgrade:${esc(id)}"><img class="ic" alt="" src="${iconURL(upIcon(id))}"><div class="mid"><div class="nm">${esc(upName(id))}${pickBadge('upgrade', id)}${schTag(id)}</div><div class="rr-lvrow"><span class="rr-lvpill">${esc(lvPill(id, lvTxt))}</span>${id === 'deck' ? '' : BT_() && id === BT_().upgrade ? bucketRowBits() : lvBar(id)}${lookRowBits(id)}</div><div class="ef">${esc(upWhyText(id, plan.n))}</div></div>${costBtn('upgrade', id, cost, { maxed, name: upName(id), prefix: plan.n > 1 ? '×' + plan.n + ' ' : '' })}</div>` };
+    return { st: 'buy', cost, html: `<div class="rr-row ${!maxed && state.cash < cost && state.cash >= cost * nearAt() ? 'near' : ''}${hl}" data-help="upgrade:${esc(id)}"><img class="ic" alt="" src="${iconURL(upIcon(id))}"><div class="mid">${S2S ? s2RowMid(id, lvTxt, plan.n) : `<div class="nm">${esc(upName(id))}${pickBadge('upgrade', id)}${schTag(id)}</div><div class="rr-lvrow"><span class="rr-lvpill">${esc(lvPill(id, lvTxt))}</span>${id === 'deck' ? '' : BT_() && id === BT_().upgrade ? bucketRowBits() : lvBar(id)}${lookRowBits(id)}</div><div class="ef">${esc(upWhyText(id, plan.n))}</div>`}</div>${costBtn('upgrade', id, cost, { maxed, name: upName(id), prefix: plan.n > 1 ? '×' + plan.n + ' ' : '' })}</div>` };
   }
   const PANELS = {
     shop: component('shop', {
@@ -46728,7 +46937,7 @@ body.rr-body{margin:0;background:var(--rr-bg);height:100vh;height:100dvh;overflo
           const title = r.hide ? '???' : achName(a.id);
           const desc = r.hide ? `<div class="rr-hint">${esc(dstr('achievements.' + a.id + '.hint', tx('ach.hint.' + a.stat, ACH_HINTS[a.stat] || ui('hiddenDesc', 'Keep playing to find this one.'))))}</div>` : `<div class="ef">${esc(achDesc(a))}</div>`;
           const prog = r.done ? `<div class="rr-achok">✓ ${esc(tx('ach.unlocked', 'Unlocked'))}</div>`
-            : r.hide ? '' : `<div class="rr-prog" role="img" aria-label="${esc(tx('ach.progress', '{n} of {m}', { n: fmt(r.v), m: fmt(a.target) }))}"><i style="width:${Math.round(r.f * 100)}%"></i></div><div class="rr-achn">${fmt(r.v)} / ${fmt(a.target)}</div>`;
+            : r.hide ? '' : `<div class="rr-prog" role="img" aria-label="${esc(tx('ach.progress', '{n} of {m}', { n: fmt(r.v), m: fmt(a.target) }))}"><i style="width:${Math.round(r.f * 100)}%"></i></div><div class="rr-achn">${a.stat === 'gearTier' && SCREENS2.has('g') ? esc(tx('screens2.gearOf', 'Gear {n} of {m}', { n: fmt(r.v), m: fmt(a.target) })) : `${fmt(r.v)} / ${fmt(a.target)}`}</div>`; // DECISIONS 110 g: "1 / 3" read like vehicles
           h += `<div class="rr-row rr-ach ${cls}${r.cat === 0 ? ' new' : ''}" data-ach="${esc(a.id)}">${tag}<img class="ic" alt="${esc(r.done ? tx('ach.unlocked', 'Unlocked') : tx('ach.locked', 'Locked'))}" src="${icon}"><div class="mid"><div class="nm">${esc(title)}</div>${desc}${prog}</div><div class="rr-chips">${chipH}</div></div>`;
         }
         return h + '</div>';
@@ -48514,7 +48723,8 @@ body.rr-body{margin:0;background:var(--rr-bg);height:100vh;height:100dvh;overflo
     if (!PAYOFF.gear || mode !== 'game' || !p || !p.byPlayer || p.beat || PO.scene || !world.player) return false;
     if (PO.beat) gearBeatEnd(false);
     poCss();
-    const calm = poCalm(), first = (state.gear | 0) <= 1, len = calm ? 1500 : first ? 2700 : 1900;
+    const calm = poCalm(), first = (state.gear | 0) <= 1, len = calm ? 1500 : (first ? 2700 : 1900) + (MOM2.has('g') ? 500 : 0);
+    if (MOM2.has('g')) momHush(true);
     const hadSheet = !!sheet; if (hadSheet) closeSheet();
     const wait = hadSheet && !calm ? 280 : 0;
     const B0 = PO.beat = poTimeline({ id: p.id, first, t0: nowMs(), raf: 0 });
@@ -48541,7 +48751,7 @@ body.rr-body{margin:0;background:var(--rr-bg);height:100vh;height:100dvh;overflo
       const pl = world.player; if (!pl) return; if (pl.sq) { pl.sq.v = -0.32 * k; pl.sq.vel = -2.2 * k; }
       const bc = bodyCentre(pl); for (let i = 0; i < 6; i++) { const a = i / 6 * 6.283 + ms; fx.sprite('sparkle', bc.x + Math.cos(a) * 12, bc.y - 2 + Math.sin(a) * 8); }
     });
-    B0.at(wait + (calm ? 200 : 650), () => { // Gus nods: his line through the message lane
+    if (!MOM2.has('g')) B0.at(wait + (calm ? 200 : 650), () => { // Gus nods: his line through the message lane
       const line = tx('payoff.gear.' + p.id, GEAR_LINE_FB[p.id] || GEAR_LINE_FB.tube);
       emit('dialog', { trigger: 'payoff:gear', kind: 'bubble', speaker: 'gus', text: line, blocking: false });
       if (ui_.gusBubble) ui_.gusBubble(line, 'pleased', 1, true);
@@ -48550,7 +48760,7 @@ body.rr-body{margin:0;background:var(--rr-bg);height:100vh;height:100dvh;overflo
     return true;
   }
   function gearBeatEnd(skipped) {
-    const B0 = PO.beat; if (!B0) return; PO.beat = null; B0.stop(); cancelAnimationFrame(B0.raf); poKeysOff();
+    const B0 = PO.beat; if (!B0) return; PO.beat = null; B0.stop(); if (MOM2.has('g')) momGearEnd(B0.id); cancelAnimationFrame(B0.raf); poKeysOff();
     if (B0.catcher) B0.catcher.remove();
     if (B0.spot) { B0.spot.classList.remove('on'); setTimeout(() => B0.spot.remove(), 300); }
     if (skipped && feelRT.lvlEl && feelRT.lvlEl.isConnected) feelRT.lvlEl.remove();
@@ -48611,6 +48821,7 @@ body.rr-body{margin:0;background:var(--rr-bg);height:100vh;height:100dvh;overflo
     poMix(0.45, 600);
     requestAnimationFrame(() => sc.classList.add('on'));
     const D = calm ? { deed: 150, sign0: 0, write: 300, stamp: 1100, flip: 1500, gus: 1500, party: 9e9, end: 4600 } : { deed: 350, sign0: 0, write: 1000, stamp: 2700, flip: 3200, gus: 3500, party: 3500, end: 8600 };
+    if (MOM2.has('y') && !calm) momYours(S, D, sc, { deed, sign, gusBox, gusCv, fb });
     // the sign drops in over the range (swinging on its ropes)
     if (!calm) poAnim(sign, [{ transform: 'translate(-50%,-140%) rotate(0deg)', opacity: 0 }, { transform: 'translate(-50%,0) rotate(4deg)', opacity: 1, offset: 0.55 }, { transform: 'translate(-50%,0) rotate(-2.5deg)', offset: 0.78 }, { transform: 'translate(-50%,0) rotate(0deg)' }], { duration: 900, easing: 'ease-out', fill: 'both' });
     else poAnim(sign, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, fill: 'both' });
@@ -48647,13 +48858,14 @@ body.rr-body{margin:0;background:var(--rr-bg);height:100vh;height:100dvh;overflo
     S.at(D.gus, () => {
       say.textContent = tx('payoff.yours.' + rid, YOURS_GUS_FB[rid] || 'Cheers.');
       poAnim(gusBox, calm ? [{ opacity: 0 }, { opacity: 1 }] : [{ opacity: 0, transform: 'translateY(30px)' }, { opacity: 1, transform: 'translateY(-4px)', offset: 0.7 }, { opacity: 1, transform: 'translateY(0)' }], { duration: calm ? 300 : 420, easing: 'ease-out', fill: 'both' });
-      if (!calm) poAnim(gusCv, [{ transform: 'rotate(0deg)' }, { transform: 'translateY(-6px) rotate(-5deg)', offset: 0.35 }, { transform: 'translateY(-6px) rotate(-5deg)', offset: 0.7 }, { transform: 'rotate(0deg)' }], { duration: 1100, delay: 350, easing: 'ease-in-out' });
+      if (!calm && !MOM2.has('y')) poAnim(gusCv, [{ transform: 'rotate(0deg)' }, { transform: 'translateY(-6px) rotate(-5deg)', offset: 0.35 }, { transform: 'translateY(-6px) rotate(-5deg)', offset: 0.7 }, { transform: 'rotate(0deg)' }], { duration: 1100, delay: 350, easing: 'ease-in-out' });
       setTimeout(() => sfx('coin_tink', { volume: 0.5, pitch: 7 }), calm ? 0 : 700); // the clink
       emit('dialog', { trigger: 'payoff:yours', kind: 'scene', speaker: 'gus', text: say.textContent, blocking: false });
     });
     // the party: confetti cannons, fireworks, and the range's own touch
     S.at(D.party, () => {
       const leaves = CH_LEAVES[rid] || null;
+      if (MOM2.has('y')) { chCannon(F, 0, 46, CH_PARTY, leaves, 0.95); chCannon(F, 1, 46, CH_PARTY, leaves, 0.95); sfx('confetti_pop', { volume: 0.6 }); T.go(); return; } // one burst, at the sign
       chCannon(F, 0, 40, CH_PARTY, leaves, 0.95); chCannon(F, 1, 40, CH_PARTY, leaves, 0.95);
       chEmit(F, E_VOLLEY, 0, 0, ['#f2c641', '#c9473b', '#7fb2e6', '#a9bd5a'], 3, 0.5);
       chEmit(F, E_VOLLEY, 0, 0, ['#fff2a6', '#e8a193', '#c79be0'], 3, 2.1);
@@ -48873,6 +49085,84 @@ body.rr-body{margin:0;background:var(--rr-bg);height:100vh;height:100dvh;overflo
     const bob = walking ? -Math.abs(Math.sin(renderMs / 110)) * 1.5 : 0;
     list.push({ y: P.y, d: () => drawSprite(g, nm, x, P.y + bob, { frame: fr }) });
   }
+  // ===================================================================== §M2P THE BIG MOMENTS, SECOND PASS (DECISIONS 108; ON, Ben 2 Dec)
+  // From the review of the moments (1 Dec). ON: ?moments2=0 off, ?moments2=g,y,s some (MOM2, loop/00_core.js).
+  //   g  the gear beat: the headline is the gear's name (no LEVEL UP!), the rat with the new gear stands large over the field (the
+  //      game's own sprite, whole-number pixels); the message lane and popups wait, and Gus speaks when it's over
+  //   y  "This range is yours": one burst, as the sign turns; then the deed steps down and Gus and the rat have the screen,
+  //      large, the mug going up where you can see it
+  //   s  the trial: after the ceremony you stay at your own Mudbank, in control; "On to Oakridge" opens the offer when you want it
+  const M2 = { el: null, btn: null, css: false, raf: 0 };
+  const M2_CSS = `
+.rr-m2gear{position:absolute;z-index:9;pointer-events:none;text-align:center;transform:translate(-50%,-50%)}
+.rr-m2gear canvas{display:block;margin:0 auto;image-rendering:pixelated;filter:drop-shadow(0 5px 0 rgba(0,0,0,.4))}
+.rr-m2gear .nm{font-family:var(--rr-font-head);font-weight:600;font-size:calc(34px*var(--rr-fs));line-height:1.05;color:var(--rr-gold);white-space:nowrap;text-shadow:0 3px 0 #86292b,2px 2px 0 #2a1c16,-2px 2px 0 #2a1c16,2px -2px 0 #2a1c16,-2px -2px 0 #2a1c16}
+.rr-m2gear .wy{display:inline-block;margin-top:4px;padding:2px 10px;border-radius:8px;background:var(--rr-badge);border:2px solid var(--rr-gold);font:700 calc(15px*var(--rr-fs)) var(--rr-font-label);color:var(--rr-text)}
+.rr-m2hush .rr-toasts,.rr-m2hush .rr-peekhost,.rr-m2hush .rr-dialoghost,.rr-m2hush .rr-banner,.rr-m2hush .rr-peek,.rr-m2hush .rr-popups{visibility:hidden!important}
+.rr-m2pair{position:absolute;z-index:7;left:50%;display:flex;align-items:flex-end;justify-content:center;gap:10px;transform:translateX(-50%);opacity:0;pointer-events:none}
+.rr-m2pair canvas{display:block;image-rendering:pixelated;filter:drop-shadow(0 5px 0 rgba(0,0,0,.45))}
+.rr-m2say{position:absolute;z-index:8;left:50%;transform:translateX(-50%);opacity:0;background:#fffaee;color:#2a1c16;border:3px solid #2a1c16;border-radius:10px;padding:9px 14px;font-size:calc(17px*var(--rr-fs));line-height:1.3;max-width:min(84vw,420px);text-align:center;box-shadow:0 4px 0 rgba(0,0,0,.3)}
+.rr-m2on{position:absolute;z-index:20;right:10px;bottom:calc(84px*var(--rr-fs));font:600 calc(16px*var(--rr-fs)) var(--rr-font-label);color:#2a1c16!important;background:var(--rr-gold,#f2c641);border:3px solid #2a1c16;border-radius:8px;min-height:44px;padding:6px 14px;cursor:pointer;box-shadow:inset 0 2px 0 #fff2a6,inset 0 -3px 0 #c98a1a}
+.rr-m2on:focus-visible{outline:3px solid #fffaee;outline-offset:2px}`;
+  function m2Css() { if (M2.css) return; M2.css = true; const s = document.createElement('style'); s.id = 'rr-m2-css'; s.textContent = M2_CSS; document.head.appendChild(s); }
+  /** a sprite on its own canvas at whole-number pixels (k = css px per art px) */
+  function m2Sprite(nm, k, fr) {
+    const key = playerSwapKey(nm), e = getSprite(nm, key), pr = e.res || 1, c = makeCanvas(Math.ceil(e.w * pr), Math.ceil(e.h * pr)), g = c.getContext('2d');
+    g.setTransform(pr, 0, 0, pr, 0, 0); g.imageSmoothingEnabled = false; drawSprite(g, nm, e.ox, e.oy, { frame: fr | 0, swap: key });
+    c.style.width = Math.ceil(e.w) * k + 'px'; c.style.height = Math.ceil(e.h) * k + 'px'; return c;
+  }
+  function momHush(on) { m2Css(); if (layout.root) layout.root.classList.toggle('rr-m2hush', !!on); }
+  // ---- g
+  function momGear(p) {
+    if (!MOM2.has('g') || !PO.beat) return false;
+    m2Css(); const fw = els().fieldwrap; if (!fw) return false;
+    const e = el('div', 'rr-m2gear'), k = Math.max(5, Math.min(9, Math.round(fw.clientWidth / 48))), ni = state.gear | 0;
+    const nm = el('div', 'nm'); nm.textContent = p.name || gearName(ni); const wy = el('div', 'wy'); { const keep = state.gear; state.gear = ni - 1; try { wy.textContent = gearWhyText(ni); } finally { state.gear = keep; } } wy.hidden = !wy.textContent; if (wy.hidden) wy.style.display = 'none';
+    e.append(nm, m2Sprite('player_' + p.id, k), wy); e.setAttribute('aria-hidden', 'true'); e.style.left = '50%'; e.style.top = '46%'; fw.appendChild(e); M2.el = e;
+    if (poCalm()) poAnim(e, [{ opacity: 0 }, { opacity: 1 }], { duration: 250, fill: 'both' });
+    else poAnim(e, [{ transform: 'translate(-50%,-50%) scale(.35)', opacity: 0 }, { transform: 'translate(-50%,-50%) scale(1.1)', opacity: 1, offset: 0.6 }, { transform: 'translate(-50%,-50%) scale(1)' }], { duration: 380, easing: 'ease-out', fill: 'both' });
+    emit('fx', { kind: 'banner', text: nm.textContent });
+    return true;
+  }
+  function momGearEnd(id) {
+    momHush(false); const e = M2.el; M2.el = null;
+    if (e) { const a = poAnim(e, [{ opacity: 1 }, { opacity: 0 }], { duration: 260, fill: 'both' }); setTimeout(() => e.remove(), a ? 280 : 0); }
+    const line = tx('payoff.gear.' + id, GEAR_LINE_FB[id] || GEAR_LINE_FB.tube); // Gus nods, once the gear has had its moment
+    setTimeout(() => { if (mode !== 'game') return; emit('dialog', { trigger: 'payoff:gear', kind: 'bubble', speaker: 'gus', text: line, blocking: false }); if (ui_.gusBubble) ui_.gusBubble(line, 'pleased', 1, true); }, 350);
+  }
+  // ---- y
+  function momYours(S, D, sc, q) {
+    m2Css(); D.gus = 9e9; D.end = 9400;
+    S.at(5300, () => { // the deed has been read: it steps down, and the two of them have the screen
+      poAnim(q.deed, [{ transform: 'translate(-50%,-50%)', opacity: 1 }, { transform: 'translate(-50%,-38%) scale(.94)', opacity: 0 }], { duration: 420, easing: 'ease-in', fill: 'both' });
+    });
+    S.at(5650, () => {
+      const fb = q.fb, k = Math.max(5, Math.min(8, Math.round(fb.w / 64))), pair = el('div', 'rr-m2pair'), gus = document.createElement('canvas'), say = el('div', 'rr-m2say'), rid = S.range;
+      gus.width = gus.height = 48; const gk = Math.max(2, Math.min(4, Math.floor(k / 2))); gus.style.width = gus.style.height = 48 * gk + 'px'; poGusDraw(gus, 0);
+      if (gus.width !== 48) { gus.style.width = gus.width / 2 * gk + 'px'; gus.style.height = gus.height / 2 * gk + 'px'; }
+      const rat = m2Sprite('player_' + (gearDef().id || 'hands'), k);
+      pair.append(gus, rat); pair.style.left = (fb.x + fb.w / 2) + 'px'; pair.style.top = (fb.y + fb.h * 0.36) + 'px'; say.style.left = (fb.x + fb.w / 2) + 'px'; say.style.top = (fb.y + fb.h * 0.36 + 48 * gk + 18) + 'px';
+      say.textContent = tx('payoff.yours.' + rid, YOURS_GUS_FB[rid] || 'Cheers.'); sc.append(pair, say);
+      poAnim(pair, [{ opacity: 0, transform: 'translate(-50%,24px)' }, { opacity: 1, transform: 'translate(-50%,-3px)', offset: 0.7 }, { opacity: 1, transform: 'translate(-50%,0)' }], { duration: 420, easing: 'ease-out', fill: 'both' });
+      poAnim(say, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: 350, fill: 'both' });
+      poAnim(gus, [{ transform: 'none' }, { transform: 'translateY(-16px) rotate(-7deg)', offset: 0.3 }, { transform: 'translateY(-16px) rotate(-7deg)', offset: 0.75 }, { transform: 'none' }], { duration: 1500, delay: 500, easing: 'ease-in-out' });
+      poAnim(rat, [{ transform: 'none' }, { transform: 'translateY(-12px)', offset: 0.35 }, { transform: 'none', offset: 0.6 }, { transform: 'translateY(-6px)', offset: 0.8 }, { transform: 'none' }], { duration: 900, delay: 900, easing: 'ease-in-out' });
+      setTimeout(() => sfx('coin_tink', { volume: 0.5, pitch: 7 }), 900);
+      emit('dialog', { trigger: 'payoff:yours', kind: 'scene', speaker: 'gus', text: say.textContent, blocking: false });
+    });
+  }
+  // ---- s
+  function momStay() {
+    const on = MOM2.has('s') && mode === 'game' && !!state && !!state.freePlay && !FULL_GAME && !state.unlocked && !PO.scene;
+    if (on && !M2.btn && els().fieldwrap) {
+      m2Css(); const b = el('button', 'rr-m2on'); b.type = 'button'; b.textContent = tx('moments2.on', 'On to {name}', { name: rangeShort(B.ranges[1].id) }) + ' ▸';
+      b.addEventListener('pointerdown', (e) => e.stopPropagation()); b.addEventListener('click', (e) => { e.stopPropagation(); sfx('ui_tap'); if (api.externalUnlock) emit('trialEnd', { range: B.ranges[0].id, resumed: true, fromStay: true }); else if (ui_.unlockScreen) ui_.unlockScreen(); }); // the layout owns the offer (ui/layout.js showUnlock on trialEnd)
+      els().fieldwrap.appendChild(b); M2.btn = b;
+    } else if (!on && M2.btn) { M2.btn.remove(); M2.btn = null; }
+  }
+  // checked from the frame loop (loop/85_loop.js frame), twice a second: no timer of its own, so a hidden window doesn't wake for it
+  let momStayAt = 0;
+  function momStayTick(now) { if (MOM2.has('s') && now - momStayAt >= 500) { momStayAt = now; momStay(); } }
   // ===================================================================== §4g WORK TIMER (was "Focus") + §4i HONEST IDLE
   // DECISIONS 46 ("Focus → Work timer, Steam only"): a Pomodoro timer for the player's OWN work or study, for the
   // Steam desk-companion player. Desktop build only (wtBuild): no trace of it on phone / web, where a save that had a block
@@ -49236,6 +49526,7 @@ body.rr-body{margin:0;background:var(--rr-bg);height:100vh;height:100dvh;overflo
   // leave at null (null = this build). Then put a fresh { id: 'next', draft: true } on top. A draft never shows.
   const WN_LOG = [
     { id: 'next', at: null, draft: true },
+    { id: '2026-12-02-train17', at: null }, // train 17 (wip/train-17, 2 Dec): the big moments second pass (DECISIONS 108), tidier screens (DECISIONS 110)
     { id: '2026-12-02-train16', at: null }, // train 16 (wip/words-1202, 2 Dec): hits are accidents, clearer payment lines, tip balls picked up, four translations fixed (DECISIONS 109)
     { id: '2026-12-01-train15', at: null }, // train 15 (wip/train-15, 1 Dec): the clearer first two minutes (DECISIONS 107)
     { id: '2026-12-01-train14', at: null }, // train 14 (wip/train-14, 1 Dec): the controller pass, the shop unfolded, reach -25% + beetle caps (DECISIONS 105-106)
@@ -50468,6 +50759,7 @@ body.rr-body{margin:0;background:var(--rr-bg);height:100vh;height:100dvh;overflo
     const t0 = nowMs();
     loopDepth++; try { frameBody(t); } catch (e) { frameError('frame', e); } finally { loopDepth--; schedule(); }
     try { const w = nowMs() - t0; perfPush('work', w); gfxMonitor(w, t0); fpsTick(w); } catch (e) { /* ignore */ }
+    try { momStayTick(t0); } catch (e) { frameError('stay', e); }
   }
   // ---- graphics quality (perf pass). Settings > Graphics: Auto (default) / High (level 0, never changes) / Low (level 3).
   // Levels: 0 full; 1 half the particles + shorter ball trails; 2 + lite night (moving lights and the sky re-cut at 30 Hz,
@@ -52166,7 +52458,7 @@ body.rr-body{margin:0;background:var(--rr-bg);height:100vh;height:100dvh;overflo
     /** ui/help.js: minutes of play left at this range (null in the Grand Tour / no model); start a focus block (the kettle's intro card) */
     timeToSellMin() { return timeToCreditsMin(true); }, goalEtaMin() { return mode === 'game' ? goalEtaMin() : null; }, goalNear() { const g = mode === 'game' ? goalNearGear() : null; if (!g) return null; const fh = f2Helper(); if (fh) return fh; /* §FT e (preview) */ const ni = (state.gear | 0) + 1; return { id: g.id, name: gearName(ni), cost: gearCost(ni), why: gearWhyText(ni) }; }, startFocus() { return mode === 'game' && focusState().phase === 'idle' ? startFocus() : false; },
     /** §FT (preview, DECISIONS 107): the one small goal to show (-1 = all), the parts on, its state (tests) */
-    goalOne() { return state ? f2GoalOne() : -1; }, goalLocked() { return !!state && f2First(); }, first2() { return { on: [...FIRST2], first: !!state && f2First(), bring: !!state && f2Bring(), save: state && state.first2 ? Object.assign({}, state.first2) : null, steer: F2.steer ? { n: F2.steer.n, got: F2.steer.got, at: F2.steer.at } : null, ring: F2.ringOn ? frMark && frMark.k : null }; },
+    screens2(k) { return k == null ? [...SCREENS2] : SCREENS2.has(k); }, /* DECISIONS 110 */ buyNear(el) { if (mode !== 'game' || !SCREENS2.has('b') || !goalNearGear()) return false; const fh = f2Helper(); return fh ? buy('upgrade', fh.id, el || null, 1) : buy('gear', goalNearGear().id, el || null); }, /* DECISIONS 110 b: the full savings bar's Buy (the shop's own buy; el = the strip, so a gear's beat plays as from a shop row) */ upMilestones(id) { return state && SCREENS2.has('s') ? upMilestones(id) : []; }, goalOne() { return state ? f2GoalOne() : -1; }, goalLocked() { return !!state && f2First(); }, first2() { return { on: [...FIRST2], first: !!state && f2First(), bring: !!state && f2Bring(), save: state && state.first2 ? Object.assign({}, state.first2) : null, steer: F2.steer ? { n: F2.steer.n, got: F2.steer.got, at: F2.steer.at } : null, ring: F2.ringOn ? frMark && frMark.k : null }; },
     potterAbout(i) { return potterAbout(i); }, resumeTour() { return resumeTour(); }, showEndingCard() { showEndingCard(); },
     priceLabel() { return priceLabel(); },
     get freePlay() { return state && state.freePlay ? state.freePlay : null; },
@@ -53256,6 +53548,7 @@ body.rr-body{margin:0;background:var(--rr-bg);height:100vh;height:100dvh;overflo
       // portrait redraws); a hidden meter just takes the new heights (no layout while it's display:none)
       eqs.forEach((e) => { if (e.__k === k) return; e.__k = k; for (let i = 0; i < e.children.length; i++) e.children[i].style.height = (lv[i] || 1) * 12.5 + '%'; });
     }
+    if (s2('d')) { const nm = ratName(); if (animate.pname !== nm) { animate.pname = nm; root.querySelectorAll('[data-rl=pname]').forEach((e) => { e.textContent = nm; }); } } // (a profile switch, a rename)
     if (animate.mood !== mood) { animate.mood = mood; const mt = dget('rat.moods.' + mood, mood); root.querySelectorAll('[data-rl=mood]').forEach((e) => { e.textContent = mt; }); }
   }
   const img = (name, scale, cls, frame) => { const u = spriteURL(name, scale, frame); return u ? `<img class="${cls || 'rl-ic'}" alt="" src="${u}">` : ''; };
@@ -53735,6 +54028,26 @@ body.rr-body{margin:0;background:var(--rr-bg);height:100vh;height:100dvh;overflo
 .rl-next .rl-goal{box-shadow:var(--rr-goal-next-sh,0 0 0 2px #f2c641,0 3px 0 #b98a2c)}
 .rl-next.compact .k{display:none}
 .rl-gsheet .rr-sheetbody{padding:10px}
+/* DECISIONS 110 d (?screens2): the rat corner's portrait is small, beside the rat's name and mood (the Goals card and the rest get the room) */
+#rr-root.rr-s2d #rl-corner>.rl-card.rl-portrait.rl-pside{flex-direction:row;align-items:center;gap:.75em;padding:.45em .6em}
+#rr-root.rr-s2d #rl-corner .rl-pside .frame{flex:0 0 auto;width:var(--rl-pw);margin:0;border-radius:6px}
+.rl-pwho{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:.15em}
+.rl-pname{font-family:var(--rr-font-head);font-weight:700;color:var(--rr-gold);font-size:1.4em;line-height:1.1}
+.rl-pside .rl-mood{text-align:left}
+/* DECISIONS 110 g: tighter goal cards (thinner bars, less padding), and the swap arrow says "Swap" over what it costs (free, or the wait) */
+#rr-root.rr-s2g .rl-goals .rl-goal:not(.compact){padding:.4em .55em;gap:.5em}
+#rr-root.rr-s2g #rl-corner .rl-goals.big .rl-goal{padding:.4em .55em}
+#rr-root.rr-s2g .rl-goals .rl-goal .gb{height:8px;margin-top:.3em}
+#rr-root.rr-s2g #rl-corner .rl-goals.big .gb{height:8px}
+#rr-root.rr-s2g .rl-goals .rl-goal .gi{width:2.2em;height:2.2em}
+#rr-root.rr-s2g #rl-corner .rl-goals.big .gt{font-size:1em}
+#rr-root.rr-s2g .rl-goal .gn{font-size:1.15em}
+#rr-root.rr-s2g .rl-reroll{min-width:3.4em;padding:0 .35em;gap:1px}
+.rl-reroll .rl-swl{font-family:var(--rr-font-label);font-size:calc(14px*var(--rr-fs));line-height:1.05;white-space:nowrap;color:inherit}
+.rl-reroll .rl-swl i{display:none}
+.rl-reroll .rl-swl+small{font-size:calc(12px*var(--rr-fs));color:inherit}
+#rr-root.rl-narrow #rl-nextbar .rl-reroll .rl-swl{font-size:0}#rr-root.rl-narrow #rl-nextbar .rl-reroll .rl-swl i{display:inline;font-style:normal;font-size:calc(18px*var(--rr-fs))}
+#rr-root.rr-s2g.rl-narrow #rl-nextbar .rl-reroll{min-width:44px}
 /* ---------- unlock screen (owned here, BRIEF s8 / UI.md 3.14) ---------- */
 /* the trial wall: dark enough that the next range waiting behind it stays a surprise (round 4 QA note 5; BRIEF s16) */
 .rl-scrim{position:absolute;inset:0;z-index:30;background:rgba(10,6,4,.86);display:flex;align-items:center;justify-content:center;padding:12px}
@@ -53814,6 +54127,10 @@ body.rr-body{margin:0;background:var(--rr-bg);height:100vh;height:100dvh;overflo
 
   function stats() { try { return R.getStats(); } catch (e) { return null; } }
   const fmt = (n) => (R && R.fmt ? R.fmt(n) : String(Math.floor(n)));
+  /** DECISIONS 110 (?screens2): is part k on (d the rat corner, b the Buy strip, s shop rows, g goals and trophies) */
+  const s2 = (k) => { try { return !!(R && R.screens2 && R.screens2(k)); } catch (e) { return false; } };
+  /** the rat's name (the New game card's), or "The Rat" */
+  const ratName = () => { const n = R && R.state && R.state.profile && typeof R.state.profile.name === 'string' ? R.state.profile.name.trim() : ''; return n || dget('text.payoff.anon', 'The Rat'); };
   const theme = (id) => ((W.SPRITES && W.SPRITES.themes && W.SPRITES.themes[id]) || {});
   const ranges = () => ((R.B && R.B.ranges) || []);
   const shortName = (id) => dget('ranges.' + id + '.short', dget('ranges.' + id + '.name', id));
@@ -54301,7 +54618,8 @@ body.rr-body{margin:0;background:var(--rr-bg);height:100vh;height:100dvh;overflo
   function buildJournal(c, opts) {
     opts = opts || {};
     c.classList.add('rl-journal');
-    c.innerHTML = (opts.portrait ? `<div class="rl-card rl-portrait" data-rl="pcard"><div class="frame" data-rl="pframe"></div><div class="rl-mood" data-rl="mood"></div></div>` : '') + `
+    c.innerHTML = (opts.portrait ? (s2('d') ? `<div class="rl-card rl-portrait rl-pside" data-rl="pcard"><div class="frame" data-rl="pframe"></div><div class="rl-pwho"><div class="rl-pname" data-rl="pname">${esc(ratName())}</div><div class="rl-mood" data-rl="mood">${esc(dget('rat.moods.' + mood, mood))}</div></div></div>` // DECISIONS 110 d: a small portrait beside the name and mood
+      : `<div class="rl-card rl-portrait" data-rl="pcard"><div class="frame" data-rl="pframe"></div><div class="rl-mood" data-rl="mood"></div></div>`) : '') + `
       <div class="rl-card" data-rl="goals"><div class="rl-gh">${img('star', 3)}<span>${esc(ui('goals', 'Goals'))}</span></div><div class="rl-mainslot" data-rl="mainslot"></div><div data-rl="goalsbody"></div></div>
       <div class="rl-card rl-nh" data-rl="holes" hidden><div class="rl-nhhd"><span class="rl-h" data-rl="nhh"></span><span class="rl-nhpips" data-rl="nhpips" aria-hidden="true"></span><button class="rr-btn rl-nhbtn" data-rl-act="scorecard"></button></div><div class="rl-nhline" data-rl="nhline"></div></div>
       <div class="rl-card" data-rl="route"><div data-rl="routebody"></div></div>
@@ -54446,12 +54764,13 @@ body.rr-body{margin:0;background:var(--rr-bg);height:100vh;height:100dvh;overflo
     const hs = cards.map((e) => (e ? e.offsetHeight : 0));
     const gh = goals ? goals.offsetHeight : 0;
     const pch = pcard && fr ? pcard.offsetHeight - fr.offsetHeight : 0;              // portrait card chrome (padding + mood label)
-    const u = em(); const kmax = Math.max(3, Math.floor((Wc - u * 1.4) / 48));
-    let drop = order.length, k = 3;                                                   // ---- arithmetic ----
+    const sd = s2('d'), kLo = sd ? 1 : 3;                                             // DECISIONS 110 d: a small portrait (x2, x1 when a card needs it), the cards get the room
+    const u = em(); const kmax = sd ? 2 : Math.max(3, Math.floor((Wc - u * 1.4) / 48));
+    let drop = order.length, k = kLo;                                                 // ---- arithmetic ----
     for (let d = 0; d <= order.length; d++) {
       const vis = hs.slice(d).filter(Boolean); const rest = gh + vis.reduce((a, b) => a + b, 0) + gap * (vis.length + 1) + pch;
       const kk = Math.min(kmax, Math.floor((H - rest) / 48));
-      if (kk >= 3) { drop = d; k = kk; break; }
+      if (kk >= kLo) { drop = d; k = kk; break; }
     }
     const write = () => { // perf: write only what changed (--rl-pw sits on the root: setting it restyles every element)
       cards.forEach((e, i) => { const d = i < drop ? 'none' : ''; if (e && e.style.display !== d) e.style.display = d; });
@@ -54459,8 +54778,8 @@ body.rr-body{margin:0;background:var(--rr-bg);height:100vh;height:100dvh;overflo
     write();                                                                          // ---- write ----
     // one verification read: text that rewraps at the new width can still overflow; step down (bounded, rarely > 1 step)
     let over = false;
-    for (let guard = 0; guard < 4 && (over = c.scrollHeight > c.clientHeight + 1); guard++) { if (k > 3) k--; else if (drop < order.length) drop++; else break; write(); }
-    c._fitStuck = over && k <= 3 && drop >= order.length; // nothing left to drop: updateJournal stops retrying (perf)
+    for (let guard = 0; guard < 4 && (over = c.scrollHeight > c.clientHeight + 1); guard++) { if (k > kLo) k--; else if (drop < order.length) drop++; else break; write(); }
+    c._fitStuck = over && k <= kLo && drop >= order.length; // nothing left to drop: updateJournal stops retrying (perf)
     const pf = PERF.fit || (PERF.fit = { ms: 0, n: 0 }); pf.ms += performance.now() - t0; pf.n++;
   }
   function knownRanges(here, extra) {
@@ -54740,7 +55059,7 @@ body.rr-body{margin:0;background:var(--rr-bg);height:100vh;height:100dvh;overflo
   function rerollBtn(i) {
     const left = rerollIn(); if (left < 0 || !R.rerollGoal || (R.goalLocked && R.goalLocked())) return '';
     const lab = left > 0 ? fill(ui('swapIn', 'Free swap in {n}s'), { n: left }) : ui('swapGoal', 'Swap this goal');
-    return `<button class="rl-reroll ${left > 0 ? 'cd' : ''}" data-rl-reroll="${i}" style="--cd:${cdFrac(left)}" aria-label="${esc(lab)}" title="${esc(lab)}" ${left > 0 ? 'aria-disabled="true"' : ''}>↻${left > 0 ? `<small>${left}s</small>` : ''}</button>`;
+    return `<button class="rl-reroll ${left > 0 ? 'cd' : ''}" data-rl-reroll="${i}" style="--cd:${cdFrac(left)}" aria-label="${esc(lab)}" title="${esc(lab)}" ${left > 0 ? 'aria-disabled="true"' : ''}>${s2('g') ? `<b class="rl-swl"><i aria-hidden="true">↻</i>${esc(dget('text.screens2.swap', 'Swap'))}</b><small>${left > 0 ? left + 's' : esc(dget('text.screens2.free', 'Free'))}</small>` : `↻${left > 0 ? `<small>${left}s</small>` : ''}`}</button>`;
   }
   function goalsHTML(s, opts) {
     const gl = goalList(s); opts = opts || {};
@@ -54933,7 +55252,7 @@ body.rr-body{margin:0;background:var(--rr-bg);height:100vh;height:100dvh;overflo
     root.appendChild(scrim); unlockEl = scrim;
     scrim.addEventListener('pointerdown', (e) => e.stopPropagation());
     // pillar 0: "Not now" keeps you playing (Mudbank free play), it never kicks you to the title
-    scrim.querySelector('[data-rl-u=no]').addEventListener('click', () => { tap(); closeUnlock(); try { if (R.trialFreePlay && R.trialFreePlay()) return; R.save(); } catch (e) { /* ignore */ } R.showTitle(); });
+    scrim.querySelector('[data-rl-u=no]').addEventListener('click', () => { tap(); closeUnlock(); try { if (R.state && R.state.freePlay) return; /* opened from your own Mudbank: just carry on */ if (R.trialFreePlay && R.trialFreePlay()) return; R.save(); } catch (e) { /* ignore */ } R.showTitle(); });
     { const pr = scrim.querySelector('[data-rl-u=promises]'); if (pr) pr.addEventListener('click', () => { tap(); if (R.showPromises) R.showPromises(); }); }
     scrim.querySelector('[data-rl-u=yes]').addEventListener('click', () => {
       tap();
@@ -55237,6 +55556,8 @@ html.dk-html .rh-scrim{padding:4px}
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const fmt = (n) => (R && R.fmt ? R.fmt(n) : String(Math.floor(n)));
+  /** DECISIONS 110 (?screens2): is part k on */
+  const s2 = (k) => { try { return !!(R && R.screens2 && R.screens2(k)); } catch (e) { return false; } };
   const fmtAs = (n, ref) => (R && R.fmtAs ? R.fmtAs(n, ref) : fmt(n)); // "0.1K / 175K": both sides in one unit
   const now = () => (W.performance ? performance.now() : Date.now());
   const stats = () => { try { return R.getStats(); } catch (e) { return null; } };
@@ -55431,6 +55752,7 @@ h3 .rh-i,.rl-gh .rh-i{margin-top:-14px;margin-bottom:-14px;margin-left:2px} /* l
 .rh-pop .rh-x:focus-visible{outline:2px solid #fff2a6}
 .rh-pop p{margin:4px 0 0}
 .rh-pop .rh-why{margin-top:8px;padding-top:6px;border-top:1px solid rgba(239,223,182,.25);font-size:calc(14px*var(--rr-fs,1))}
+.rh-pop .rh-ms{margin-top:6px;color:var(--rr-gold,#f2c641);font-weight:700;font-size:calc(14px*var(--rr-fs,1))}
 .rh-pop .rh-why b{display:block;color:#a9bd5a;font-size:calc(13px*var(--rr-fs,1))}
 .rh-pop .rr-glyph,.rh-card .rr-glyph{font-size:calc(13px*var(--rr-fs,1))}
 .rh-padonly{display:none!important}.rr-pad .rh-padonly{display:inline-flex!important}
@@ -55467,6 +55789,13 @@ h3 .rh-i,.rl-gh .rh-i{margin-top:-14px;margin-bottom:-14px;margin-left:2px} /* l
 .rh-obj.card.ready{background:#f2c641;border-color:#1a110c;border-image:var(--rr-fr-btn,none)}
 .rh-obj .cv{flex:1 0 100%;font-size:calc(13px*var(--rr-fs,1));line-height:1.25;font-weight:700}.rh-obj .cv[hidden]{display:none}
 .rh-obj.ready{background:#f2c641;border-color:#1a110c;color:#1a110c;border-image:var(--rr-fr-btn,none)}.rh-obj.ready .t,.rh-obj.ready .k,.rh-obj.ready .tm{color:#1a110c}.rh-obj.ready .bar i{background:#1a110c}
+/* DECISIONS 110 b: a full savings bar is a Buy button (the card keeps its name over a gold button; the phone strip is the button) */
+.rh-obj .bb{display:none}.rh-obj.buy .bar,.rh-obj.buy .n,.rh-obj.buy .tm,.rh-obj.buy .cv{display:none}
+.rh-obj.buy .bb{display:block;flex:1 1 auto;min-width:0;text-align:center;font-weight:700;color:#1a110c;white-space:normal;line-height:1.15}
+.rh-obj.card.buy .bb{flex:1 0 100%;margin-top:4px;padding:8px 6px;min-height:44px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;border-radius:calc(6px*var(--rr-round,1));background:#f2c641;border:2px solid #1a110c;border-image:var(--rr-fr-btn,none);box-shadow:inset 0 -3px 0 #c98a1a,inset 0 2px 0 #fff2a6;font-size:calc(17px*var(--rr-fs,1))}
+.rh-obj.card.buy:hover .bb{filter:brightness(1.06)}
+.rh-obj.buy:not(.card){position:relative}.rh-obj.buy:not(.card)::before{content:'';position:absolute;left:0;right:0;top:-12px;bottom:0} /* the phone strip is ~34 px tall (it never grows: the field would re-fit): its tap area reaches 44 px up into the field's edge */
+.rh-obj.buy:not(.card){background:#f2c641;border-color:#1a110c;border-image:var(--rr-fr-btn,none);cursor:pointer}.rh-obj.buy:not(.card) .k,.rh-obj.buy:not(.card) .t{display:none}
 .rh-howrow{display:flex;justify-content:flex-end;margin-top:6px}
 .rh-howbtn{min-height:44px;padding:2px 10px;border-radius:999px;border:2px solid #5a4232;background:transparent;color:var(--rr-text,#efdfb6);font-family:var(--rr-font-label,sans-serif);font-weight:700;font-size:calc(13px*var(--rr-fs,1));cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 .rh-howbtn>i{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:999px;border:2px solid currentColor;font:italic 700 12px/1 Georgia,serif}
@@ -55512,6 +55841,12 @@ h3 .rh-i,.rl-gh .rh-i{margin-top:-14px;margin-bottom:-14px;margin-left:2px} /* l
     let top = r.bottom + 6; if (top + h > vh - m) { top = r.top - 6 - h; if (top < m) top = clamp(vh - m - h, m, vh); }
     el.style.left = Math.round(left) + 'px'; el.style.top = Math.round(top) + 'px';
   }
+  /** DECISIONS 110 s (?screens2): a shop row's milestones (its level of the top, the next look or bucket), off the row now */
+  function milesHTML(key) {
+    const [k, id] = String(key).split(':'); if (k !== 'upgrade') return '';
+    let L = []; try { L = (R.upMilestones && R.upMilestones(id)) || []; } catch (e) { L = []; }
+    return L.length ? `<p class="rh-ms">${L.map(esc).join(' · ')}</p>` : '';
+  }
   function openPop(anchor, key, mode) {
     if (pop && pop.anchor === anchor && pop.key === key) { if (mode !== 'hover' && pop.mode === 'hover') { closePop(); } else return; }
     closePop();
@@ -55520,7 +55855,7 @@ h3 .rh-i,.rl-gh .rh-i{margin-top:-14px;margin-bottom:-14px;margin-left:2px} /* l
     el.setAttribute('role', modal ? 'dialog' : 'tooltip'); el.id = id;
     if (modal) { el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-labelledby', id + 't'); el.setAttribute('aria-describedby', id + 'b'); }
     const why = hereOf(key), many = key === 'hud:readouts' ? readouts(anchor) : null;
-    el.innerHTML = `<div class="rh-ph"><div class="rh-pt" id="${id}t">${esc(many ? many.map((k) => nameOf(k)).join(' · ') : nameOf(key))}</div><button type="button" class="rh-x" aria-label="${esc(H('ui.close'))}">✕</button></div>${many ? `<div id="${id}b">${many.map((k) => `<p class="rh-hl">${esc(helpOf(k))}</p>`).join('')}</div>` : `<p id="${id}b">${esc(helpOf(key))}</p>`}${key === 'goal' ? lightListHTML() : ''}${why ? `<p class="rh-why"><b>${esc(H('ui.whyHere'))}</b>${esc(why)}</p>` : ''}<div class="rh-pad" aria-hidden="true"><b class="rr-glyph gB">B</b> ${esc(H('ui.close'))}</div>`;
+    el.innerHTML = `<div class="rh-ph"><div class="rh-pt" id="${id}t">${esc(many ? many.map((k) => nameOf(k)).join(' · ') : nameOf(key))}</div><button type="button" class="rh-x" aria-label="${esc(H('ui.close'))}">✕</button></div>${many ? `<div id="${id}b">${many.map((k) => `<p class="rh-hl">${esc(helpOf(k))}</p>`).join('')}</div>` : `<p id="${id}b">${esc(helpOf(key))}</p>`}${key === 'goal' ? lightListHTML() : ''}${milesHTML(key)}${why ? `<p class="rh-why"><b>${esc(H('ui.whyHere'))}</b>${esc(why)}</p>` : ''}<div class="rh-pad" aria-hidden="true"><b class="rr-glyph gB">B</b> ${esc(H('ui.close'))}</div>`;
     (root || document.body).appendChild(el);
     el.addEventListener('pointerdown', (e) => e.stopPropagation());
     el.addEventListener('pointerenter', () => clearTimeout(leaveT));
@@ -55707,7 +56042,7 @@ h3 .rh-i,.rl-gh .rh-i{margin-top:-14px;margin-bottom:-14px;margin-left:2px} /* l
     if (!host || (before ? before.parentNode !== host : !/^(wide|duo)$/.test(lay))) { if (obj && obj.isConnected) obj.remove(); return; }
     if (!obj) {
       obj = document.createElement('div'); obj.className = 'rh-obj'; obj.setAttribute('role', 'button'); obj.tabIndex = 0; obj.dataset.rh = 'goal';
-      obj.innerHTML = `<img alt="" src="${spriteURL('icon_trophy', 2)}"><span class="k"></span><span class="t"></span><span class="bar" aria-hidden="true"><i></i><b class="nq" hidden><i></i><i></i><i></i></b></span><span class="n"></span><span class="tm"></span><span class="cv" hidden></span>`;
+      obj.innerHTML = `<img alt="" src="${spriteURL('icon_trophy', 2)}"><span class="k"></span><span class="t"></span><span class="bar" aria-hidden="true"><i></i><b class="nq" hidden><i></i><i></i><i></i></b></span><span class="n"></span><span class="tm"></span><span class="cv" hidden></span><span class="bb" aria-hidden="true"></span>`;
       obj.addEventListener('pointerdown', (e) => e.stopPropagation());
     }
     if (obj.parentNode !== host || (before && obj.nextSibling !== before)) { if (before) host.insertBefore(obj, before); else host.appendChild(obj); objSig = ''; }
@@ -55724,6 +56059,18 @@ h3 .rh-i,.rl-gh .rh-i{margin-top:-14px;margin-bottom:-14px;margin-left:2px} /* l
     const hide = !game || (rdy && !card);
     if (obj.hidden !== hide) obj.hidden = hide; if (hide) return;
     obj.classList.toggle('ready', rdy);
+    // DECISIONS 110 b (?screens2): the next gear's bar is full: the strip / card is its Buy button (the engine's own buy, R.buyNear)
+    const buyNow = !rdy && !!(o.near && !o.none && !o.first && s2('b') && o.target > 0 && (s.cash || 0) >= o.target);
+    if (obj.classList.contains('buy') !== buyNow) { obj.classList.toggle('buy', buyNow); objSig = ''; }
+    if (buyNow) {
+      const n = fmt(o.target), sig = ['buy', o.label, n, o.helper ? o.kicker : '', (W.DIALOG && W.DIALOG.locale), card].join('|'); if (sig === objSig) return; objSig = sig;
+      obj.classList.remove('no-k', 'no-t', 'wrap', 'none', 'nq-on', 'visit');
+      obj.querySelector('.k').textContent = o.helper && o.kicker ? o.kicker : dget('text.screens2.gearReady', 'Next gear: you can afford it');
+      obj.querySelector('.t').textContent = o.label;
+      obj.querySelector('.bb').textContent = fill(dget('text.screens2.buy', 'Buy {name} · {n}'), { name: o.label, n }).replace(/ · /g, '\u00a0·\u00a0'); // the price never wraps alone
+      obj.setAttribute('aria-label', fill(dget('text.screens2.buyAria', 'Buy {name} for {n} acorns'), { name: o.label, n }));
+      return;
+    }
     if (rdy) {
       const sig = ['ready', o.label, o.nums, o.carryNote, o.carryFull, (W.DIALOG && W.DIALOG.locale)].join('|'); if (sig === objSig) return; objSig = sig;
       { const cv = obj.querySelector('.cv'); const show = !!(o.carryNote && card); cv.hidden = !show; cv.textContent = show ? H(o.carryFull ? 'arriveLight.note' : 'carry.note') : ''; } // DECISIONS 47: in the card (the phone's sell row has its own)
@@ -56009,6 +56356,9 @@ h3 .rh-i,.rl-gh .rh-i{margin-top:-14px;margin-bottom:-14px;margin-left:2px} /* l
       const ib = t.closest('.rh-i');
       if (ib) { e.stopPropagation(); e.preventDefault(); if (e.detail === 0 && now() - keyOpenAt < 500) return; /* the key already did it */ if (pop && pop.anchor === ib && pop.mode !== 'hover') { closePop(); return; } tap(); openPop(ib, ib.dataset.rh, e.detail === 0 ? 'modal' : 'tap'); return; }
       const ro = t.closest('[data-rh-how="tap"], .rh-hud[data-rh-how=tap], .rh-obj');
+      if (ro && ro.classList.contains('rh-obj') && ro.classList.contains('buy')) { // DECISIONS 110 b: the full savings bar buys the gear (the engine's buy: its sound, beat, deny)
+        e.stopPropagation(); e.preventDefault(); closePop(); try { if (R.buyNear) R.buyNear(ro); } catch (er) { /* ignore */ } objSig = ''; updateObjective(); return;
+      }
       if (ro && ro.classList.contains('rh-obj') && ro.classList.contains('ready')) { // a Goals card (wide / duo), target reached: press the real Sell button (its confirm, its sale)
         const sb = [...root.querySelectorAll('.rr-sellbtn')].find((b) => b.getClientRects().length);
         if (sb) { e.stopPropagation(); e.preventDefault(); closePop(); sb.click(); return; }

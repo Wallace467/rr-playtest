@@ -14,12 +14,12 @@
   #game{top:env(safe-area-inset-top,0px) !important;bottom:env(safe-area-inset-bottom,0px) !important;left:env(safe-area-inset-left,0px) !important;right:env(safe-area-inset-right,0px) !important}
   #game>#rr-root{height:100% !important}
 }</style>
-<meta name="rr-pwa" content="2026-12-04-1c3e9620-020b3c8d">
-<meta name="rr-pwa-built" content="1796379569">
+<meta name="rr-pwa" content="2026-12-04-d26a98e2-f826f292">
+<meta name="rr-pwa-built" content="1796399053">
 
 <meta name="theme-color" content="#1c1410">
 <title>Range Rat</title>
-<meta name="range-rat-build" content="2026-12-04-1c3e9620">
+<meta name="range-rat-build" content="2026-12-04-d26a98e2">
 <meta name="range-rat-unlock" content="full">
 <style>/* Range Rat UI fonts - embedded (base64 woff2, latin subset) so the single-file build works offline.
  * BRIEF s14 (revised 2026-11-25, DECISIONS 95): Atkinson Hyperlegible 400/700 = body text and long readable copy.
@@ -44,10 +44,10 @@ html,body{margin:0;height:100%;background:#1c1410;color:#f3ead2}#game{position:f
 <body>
 <div id="game"></div>
 <script>/* ---- dev build config (build/build.py --dev) ---- */
-window.RR_BUILD = {"devLocked": true, "build": "2026-12-04-1c3e9620", "features": ["feedback", "dev"]};
+window.RR_BUILD = {"devLocked": true, "build": "2026-12-04-d26a98e2", "features": ["feedback", "dev"]};
 </script>
 <script>/* ---- feedback config (build/build.py) ---- */
-window.RR_FEEDBACK_CONFIG = {"endpoint": "https://discord.com/api/webhooks/1564911753525993622/5cSgECN_cza_5BLBWjD0GoB0j8h0n_JIy1CJzBs1miOLsxpP3s_9K9bPQ1prPiEKUhLc", "build": "2026-12-04-1c3e9620", "builtAt": "2026-12-04T10:19:29Z"};
+window.RR_FEEDBACK_CONFIG = {"endpoint": "https://discord.com/api/webhooks/1564911753525993622/5cSgECN_cza_5BLBWjD0GoB0j8h0n_JIy1CJzBs1miOLsxpP3s_9K9bPQ1prPiEKUhLc", "build": "2026-12-04-d26a98e2", "builtAt": "2026-12-04T15:44:13Z"};
 </script>
 <script>/* ---- ui/feedback.js ---- */
 /* Range Rat — ui/feedback.js — PLAYTEST-ONLY "Send feedback" (see PLAYTEST.md).
@@ -8733,7 +8733,36 @@ window.SPRITES = {
       }
       id = st.bag.shift() || list[0];
     }
+    if (st.last !== null && st.last !== id) { (st.hist || (st.hist = [])).push(st.last); if (st.hist.length > 24) st.hist.shift(); } // for "back" (Now playing)
     st.last = id; return id;
+  }
+  /** Now playing's skip (dir 1) and back (dir -1), Ben's 25 Nov notes 29: the next track in the range's shuffle, or the one
+   *  before (back puts this one at the front of the bag, so skip after back returns to it). Only for a rotating range track
+   *  (not a fixed theme, an album or the arranged songs). true when it switched */
+  function musicSkip(dir) {
+    if (!ready()) return false;
+    var c = M.cur; if (!c || c.dead || c.stopAt !== Infinity) return false;
+    var pend = c.prev && ctx.currentTime < c.t0; // the next track is set up but not playing yet
+    var theme = pend ? c.prev.theme : c.theme, night = !!(pend ? c.prev.night : c.night);
+    if (!RANGE_TRACKS[theme] || isFixedTheme(theme) || M.arranged) return false;
+    var key = theme + (night ? ':n' : ':d'), st = M.rot[key]; if (!st) return false;
+    var id;
+    if (dir < 0) {
+      var nowId = pend ? c.prev.trackId : c.trackId;
+      if (pend) { st.bag.unshift(c.trackId); st.last = nowId; } // the queued one goes back in the bag
+      var h = st.hist || []; while (h.length && h[h.length - 1] === nowId) h.pop();
+      id = h.pop(); if (!id) return false;
+      st.bag.unshift(nowId); st.last = id;
+    } else id = pend ? c.trackId : nextTrack(theme, night);
+    if (!id) return false;
+    // a button wants an answer now: everything playing (and a queued rotation) fades over 0.3 s, the new track starts at once
+    var now = ctx.currentTime, season = c.season;
+    for (var i = 0; i < M.seqs.length; i++) { var q = M.seqs[i]; if (!q.dead && q.stopAt > now + 0.3) q.fadeOut(now, 0.3); }
+    var seq = new Seq(theme, night, now + 0.06, 0.35, season, id);
+    M.cur = seq; M.seqs.push(seq);
+    keyPc = ((seq.cfg.sfxKey != null ? seq.cfg.sfxKey : seq.cfg.key) || 50) % 12;
+    ensureTick();
+    return true;
   }
   // at the end of a track's loops: the next one in the rotation starts on the loop's last downbeat, the old one fading
   // over its last bar (3 s at most) and just past it (so two keys never overlap for long, and there is no silent gap), the new one fading
@@ -8983,7 +9012,8 @@ window.SPRITES = {
     play: play,
     music: { start: musicStart, stop: musicStop, setNight: musicSetNight, setSeason: musicSetSeason, getSeason: function () { return M.season; },
       setArranged: musicSetArranged, playAlbum: musicPlayAlbum, isPlaying: function () { return !!(M.cur && !M.cur.dead && M.cur.stopAt === Infinity); },
-      current: function () { try { return musicCurrent(); } catch (e) { return null; } } },
+      current: function () { try { return musicCurrent(); } catch (e) { return null; } },
+      skip: function (dir) { try { return musicSkip(dir < 0 ? -1 : 1); } catch (e) { return false; } } },
     // the range tracks (more music per range): id, range, 'day' | 'night', English title (localised in DIALOG ranges.<range>.tracks.<id>)
     tracks: Object.keys(TRACKS).map(function (id) { var r = TRACKS[id]; return { id: id, range: r.range, part: r.part, title: r.title }; }),
     seasons: Object.keys(SEASONS),
@@ -9816,6 +9846,8 @@ window.DIALOG = {
     youAreHere: "you are here",
     sold: "Yours", // journal route chip for a sold range
     trackName: "{name} lo-fi",
+    trackPrev: "Previous track", // Now playing: back (Ben's 25 Nov notes 29)
+    trackNext: "Next track", // Now playing: skip
     sellProgress: "Buy {name}",
     readyToSell: "Ready to buy!",
     nextRange: "Next range",
@@ -10154,6 +10186,16 @@ window.DIALOG = {
           title: "Coming next",
           items: [
             "Written when the next build goes out."
+          ]
+        },
+        "2026-12-04-train20": {
+          title: "Skip a song, and a steadier rat",
+          items: [
+            "Now playing has back and skip buttons for the range's music.",
+            "The rat walks smoothly instead of pausing a pixel now and then.",
+            "Gullhaven's field has no more sand patches. The pot bunkers stay.",
+            "Each bay shows two ball buckets at most.",
+            "In town, pointing at a building with the mouse outlines it in gold."
           ]
         },
         "2026-12-04-train19": {
@@ -14024,6 +14066,8 @@ window.DIALOG = {
       youAreHere: "du bist hier",
       sold: "Deine", // journal route chip for a sold range
       trackName: "{name} Lo-Fi",
+      trackPrev: "Vorheriger Titel", // Now playing: back (Ben's 25 Nov notes 29)
+      trackNext: "Nächster Titel", // Now playing: skip
       sellProgress: "{name} kaufen",
       readyToSell: "Kaufbereit!",
       nextRange: "Nächste Range",
@@ -14329,6 +14373,16 @@ window.DIALOG = {
             title: "Demnächst",
             items: [
               "Wird geschrieben, wenn der nächste Build erscheint."
+            ]
+          },
+          "2026-12-04-train20": {
+            title: "Lieder überspringen und eine ruhigere Ratte",
+            items: [
+              "„Läuft gerade“ hat jetzt Knöpfe für zurück und weiter.",
+              "Die Ratte läuft gleichmäßig, statt ab und zu einen Pixel zu stocken.",
+              "Auf dem Feld von Gullhaven liegen keine Sandflecken mehr. Die Topfbunker bleiben.",
+              "Jede Box zeigt höchstens zwei Ballkörbe.",
+              "In der Stadt bekommt ein Gebäude unter dem Mauszeiger einen goldenen Rand."
             ]
           },
           "2026-12-04-train19": {
@@ -18233,6 +18287,8 @@ window.DIALOG = {
       youAreHere: "estás aquí",
       sold: "Tuyo", // journal route chip for a sold range
       trackName: "{name} lo-fi",
+      trackPrev: "Canción anterior", // Now playing: back (Ben's 25 Nov notes 29)
+      trackNext: "Siguiente canción", // Now playing: skip
       sellProgress: "Comprar {name}",
       readyToSell: "¡A comprar!",
       nextRange: "Próximo campo",
@@ -18551,6 +18607,16 @@ window.DIALOG = {
             title: "Próximamente",
             items: [
               "Se escribirá cuando salga la próxima versión."
+            ]
+          },
+          "2026-12-04-train20": {
+            title: "Salta canciones y una rata más estable",
+            items: [
+              "«Sonando» tiene botones para volver y saltar la música del campo.",
+              "La rata camina con fluidez en vez de pararse un píxel de vez en cuando.",
+              "El campo de Gullhaven ya no tiene manchas de arena. Los búnkeres se quedan.",
+              "Cada puesto muestra como mucho dos cubos de bolas.",
+              "En el pueblo, al pasar el ratón por un edificio se marca en dorado."
             ]
           },
           "2026-12-04-train19": {
@@ -22369,6 +22435,8 @@ window.DIALOG = {
       youAreHere: "você está aqui",
       sold: "Seu", // journal route chip for a sold range
       trackName: "{name} lo-fi",
+      trackPrev: "Faixa anterior", // Now playing: back (Ben's 25 Nov notes 29)
+      trackNext: "Próxima faixa", // Now playing: skip
       sellProgress: "Comprar {name}",
       readyToSell: "Pode comprar!",
       nextRange: "Próximo campo",
@@ -22673,6 +22741,16 @@ window.DIALOG = {
             title: "Em breve",
             items: [
               "Escrito quando a próxima versão sair."
+            ]
+          },
+          "2026-12-04-train20": {
+            title: "Pule músicas e um rato mais firme",
+            items: [
+              "«Tocando agora» tem botões para voltar e pular a música do campo.",
+              "O rato anda suave em vez de parar um pixel de vez em quando.",
+              "O campo de Gullhaven não tem mais manchas de areia. Os bunkers ficam.",
+              "Cada baia mostra no máximo dois baldes de bolas.",
+              "Na cidade, passar o mouse sobre um prédio o contorna em dourado."
             ]
           },
           "2026-12-04-train19": {
@@ -26581,6 +26659,8 @@ window.DIALOG = {
       youAreHere: "你在这里",
       sold: "已拥有", // journal route chip for a sold range
       trackName: "{name} Lo-fi",
+      trackPrev: "上一首", // Now playing: back (Ben's 25 Nov notes 29)
+      trackNext: "下一首", // Now playing: skip
       sellProgress: "买下{name}",
       readyToSell: "可以买了！",
       nextRange: "下个练习场",
@@ -26888,6 +26968,16 @@ window.DIALOG = {
             title: "即将推出",
             items: [
               "下个版本发布时再写。"
+            ]
+          },
+          "2026-12-04-train20": {
+            title: "可以切换曲目，小鼠走得更稳",
+            items: [
+              "“正在播放”有了上一首和下一首按钮。",
+              "小鼠走路更顺，不再时不时停一下。",
+              "鸥港林克斯的场地上不再有沙块，沙坑还在。",
+              "每个打位最多显示两个球桶。",
+              "在小镇里，鼠标指向的建筑会有金色边框。"
             ]
           },
           "2026-12-04-train19": {
@@ -42176,6 +42266,7 @@ a.rr-linkbtn{display:inline-flex;align-items:center;justify-content:center;box-s
    *  sides, a field-wide mottle that never repeats) + the tiles' clumps / accents / worn patches over it (the variant and
    *  worn tiles nudged off the grid, seeded: the same field every visit) + the rough tiles flush with the right edge */
   const MUDV = { on: QS.get('mudshapes') !== '0' }; // bug hunt 3 Dec item 10 (also the puddles' shapes, §I3)
+  const GULLTURF = { on: QS.get('gullturf') !== '0' }; // Ben's 25 Nov notes 27d: Gullhaven without the sandy scrapes (they read as litter); ?gullturf=0 brings them back
   function caFieldCanvas(A, rid, y0, y1) {
     const key = rid + ':' + y0 + ':' + y1; if (CODEART.fieldCv && CODEART.fieldCv._key === key) return CODEART.fieldCv;
     const t0 = nowMs(), T = A.TILE / 2, cols = Math.ceil(G.W / T), hh = Math.ceil(y1 - y0);
@@ -42187,7 +42278,8 @@ a.rr-linkbtn{display:inline-flex;align-items:center;justify-content:center;box-s
     for (let j = 0; j * T < hh; j++) {
       const s = j % 2 ? 'B' : 'A';
       for (let i = 0; i < cols; i++) {
-        let k = A.fieldPick(rid, i, j, cols); const jit = k === 'base' || k === 'edge' ? 0 : 1, h = (i * 73856093 ^ j * 19349663) >>> 0;
+        let k = A.fieldPick(rid, i, j, cols); if (k === 'worn' && rid === 'links' && GULLTURF.on) k = 'base'; // plain turf in the scrape's cell: every other tile stays put
+        const jit = k === 'base' || k === 'edge' ? 0 : 1, h = (i * 73856093 ^ j * 19349663) >>> 0;
         if (k === 'worn' && wk.length > 1) k = wk[(h >>> 9) % wk.length];
         const dx = i * T * 2 + jit * ((h % 13) - 6), dy = j * T * 2 + jit * (((h >> 4) % 9) - 4);
         if (k !== 'worn' && wk.indexOf(k) > 0 && (h >>> 13) & 1) { q.save(); q.translate(dx + T * 2, dy); q.scale(-1, 1); q.drawImage(ts[s][k], 0, 0); q.restore(); } // mirrored (the light still reads from above)
@@ -42680,6 +42772,7 @@ a.rr-linkbtn{display:inline-flex;align-items:center;justify-content:center;box-s
   }
   /** draws the rat with outfit/paint swap + hat; used in game and wardrobe preview */
   const RATBREATH = { on: QS.get('ratbreath') !== '0' }; // bug hunt 3 Dec item 13 (see the idle breath in the player's draw)
+  const RATSUB = { on: QS.get('ratsub') !== '0' };
   function drawRat(g, x, y, opts) {
     opts = opts || {};
     const name = opts.sprite || 'player_hands';
@@ -42705,13 +42798,18 @@ a.rr-linkbtn{display:inline-flex;align-items:center;justify-content:center;box-s
     // caged cart: the front mesh goes OVER the hat so the rat sits inside the cage (art meta.frontOverlay)
     if (m.frontOverlay && hasSprite(m.frontOverlay)) drawSprite(gc, m.frontOverlay, ax, ay, { frame, flip, swap: key });
     if (opts.overlay) try { opts.overlay(gc, headPt); } catch (er) { /* ignore */ }
+    // Ben's 25 Nov notes 17 ("the rat jumps around when he moves"): placed on whole field pixels, a walking rat (0.77 px a
+    // 60 Hz frame) moved 1, 1, 1, 0: a dead frame four times a second. The field canvas has renderScale pixels to each field
+    // pixel and his art is res-2, so the player (opts.sub) goes to the nearest canvas pixel: 2, 1, 2, 1, never a stop.
+    // ?ratsub=0: whole pixels as before
+    const q = opts.sub && RATSUB.on && g === ctx && renderScale >= 2 ? Math.min(renderScale, 2) : 1, rnd = q > 1 ? (v) => Math.round(v * q) / q : Math.round;
     if (sx === 1 && sy === 1) {
-      const X = Math.round(x - ax), Y = Math.round(y - ay); if (hcOn()) hcRing(g, sc, X, Y, cw, ch, '#fff2a6', true);
+      const X = rnd(x - ax), Y = rnd(y - ay); if (hcOn()) hcRing(g, sc, X, Y, cw, ch, '#fff2a6', true);
       const cut = opts.breathUp ? clamp(ay - Math.round(e.h * 0.42), 2, ch - 2) : 0; // the waist, in scratch rows
       if (!cut) g.drawImage(sc, 0, 0, sc.width, sc.height, X, Y, cw, ch);
       else { g.drawImage(sc, 0, 0, sc.width, cut * k, X, Y - 1, cw, cut); g.drawImage(sc, 0, (cut - 1) * k, sc.width, (ch - cut + 1) * k, X, Y + cut - 1, cw, ch - cut + 1); } // top half one pixel up, the waist row drawn twice
     }
-    else { const w = Math.max(1, Math.round(cw * sx)), h = Math.max(1, Math.round(ch * sy)); if (hcOn()) hcRing(g, sc, Math.round(x - ax * sx), Math.round(y - ay * sy), w, h, '#fff2a6', true); if (k === 1) blit1x(g, sc, cw, ch, Math.round(x - ax * sx), Math.round(y - ay * sy), w, h); else g.drawImage(sc, 0, 0, sc.width, sc.height, Math.round(x - ax * sx), Math.round(y - ay * sy), w, h); }
+    else { const w = Math.max(1, Math.round(cw * sx)), h = Math.max(1, Math.round(ch * sy)), X = rnd(x - ax * sx), Y = rnd(y - ay * sy); if (hcOn()) hcRing(g, sc, X, Y, w, h, '#fff2a6', true); if (k === 1) blit1x(g, sc, cw, ch, X, Y, w, h); else g.drawImage(sc, 0, 0, sc.width, sc.height, X, Y, w, h); }
     return e;
   }
   // §HF hats worn, not dropped on (Ben, 24 Nov): the hat sits a pixel lower, onto the skull; the head's own pixels are
@@ -43050,7 +43148,7 @@ a.rr-linkbtn{display:inline-flex;align-items:center;justify-content:center;box-s
         const sink = wadeSink(p), wy = Math.round(p.y); // wading: the rat sits lower, its feet under the surface
         if (mode === 'game' && !sink) drawYouMarker(g, p, name); // Ben, 2026-11-06: the rat gets hard to see later on (fast, a busy field)
         if (sink) { g.save(); g.beginPath(); g.rect(Math.round(p.x) - 40, wy - 80, 80, 80); g.clip(); }
-        drawRat(g, p.x, p.y + sink, { sprite: name, frame: rfr, flip: p.flip, sx: sqX(p.sq) * (1 - breath * 0.5) * rsx, sy: sqY(p.sq) * (1 + breath) * rsy, breathUp, overlay: (gc, hp) => { if (!p.roll) drawHopperPile(gc, p, hp); } });
+        drawRat(g, p.x, p.y + sink, { sub: true, sprite: name, frame: rfr, flip: p.flip, sx: sqX(p.sq) * (1 - breath * 0.5) * rsx, sy: sqY(p.sq) * (1 + breath) * rsy, breathUp, overlay: (gc, hp) => { if (!p.roll) drawHopperPile(gc, p, hp); } });
         if (sink) { g.restore(); const sh = RM_() ? 0 : ((renderMs / 160) | 0) & 1; g.globalAlpha = 0.85; g.fillStyle = '#e8f6f8'; g.fillRect(Math.round(p.x) - 4 + sh, wy - 1, 3, 1); g.fillRect(Math.round(p.x) + 1 + sh, wy - 1, 3, 1); g.fillStyle = '#2f7f86'; g.globalAlpha = 0.5; g.fillRect(Math.round(p.x) - 3, wy, 7, 1); g.globalAlpha = 1; } // the waterline round its middle
         if (spun) g.restore();
         drawDodgePips(g, p);
@@ -45241,6 +45339,7 @@ a.rr-linkbtn{display:inline-flex;align-items:center;justify-content:center;box-s
     g.fillStyle = '#c9473b'; g.fillRect(x, top + 3, 1, 1);
     g.fillStyle = '#5a3a0c'; g.fillRect(x - 2, top - 1, 2, 2); g.fillRect(x + 1, top - 1, 2, 2); // the gaps between the points
   }
+  const BKTFEW = { on: QS.get('bktfew') !== '0' }; // Ben's 25 Nov notes 19 ("no need to show this many baskets"): the front bucket and at most one full one; ?bktfew=0: up to three
   function drawGolfer(g, gf, atBay) {
     const name = golferSprite(gf), sw = golferSwap(gf);
     if (atBay) {
@@ -45253,7 +45352,7 @@ a.rr-linkbtn{display:inline-flex;align-items:center;justify-content:center;box-s
       const stuck = mode === 'game' && state.stock <= 0 && !(gf.anim >= 0) && (!gf.st || gf.st === 'play'); // no balls: impatient foot tap
       if (stuck && !reducedMotion()) y -= ((renderMs / 420 + (gf.bay | 0) * 0.37) | 0) % 2;
       { // the session as a little stack of buckets by the mat: the front one empties swing by swing
-        const N = BUCKET_N(), left = mode === 'game' ? (gf.golden > 0 ? N : gf.left | 0) : N * 2, cur = left > 0 ? ((left - 1) % N) + 1 : 0, extra = Math.min(2, left > 0 ? Math.floor((left - 1) / N) : 0), dir = flip ? 1 : -1, bx = gf.x + dir * 9;
+        const N = BUCKET_N(), left = mode === 'game' ? (gf.golden > 0 ? N : gf.left | 0) : N * 2, cur = left > 0 ? ((left - 1) % N) + 1 : 0, extra = Math.min(BKTFEW.on ? 1 : 2, left > 0 ? Math.floor((left - 1) / N) : 0), dir = flip ? 1 : -1, bx = gf.x + dir * 9;
         drawBucketStack(g, bx, gf.y, dir, extra, cur, N);
       }
       if (gold) drawGoldenGlow(g, name, sw, gf.x, y, frame, flip, sqX(gf.sq), sqY(gf.sq));
@@ -50415,6 +50514,7 @@ body.rr-body{margin:0;background:var(--rr-bg);height:100vh;height:100dvh;overflo
   // leave at null (null = this build). Then put a fresh { id: 'next', draft: true } on top. A draft never shows.
   const WN_LOG = [
     { id: 'next', at: null, draft: true },
+    { id: '2026-12-04-train20', at: null }, // train 20 (wip/train-20, 4 Dec): Ben's 25 Nov notes, the small fixes: skip / back, the rat's walk, Gullhaven's sand, two buckets, town hover (DECISIONS 114)
     { id: '2026-12-04-train19', at: null }, // train 19 (wip/train-19, 4 Dec): the Desk rebuild + the wide strip (DECISIONS 112), the 3 Dec bug hunt: Nine holes you can see, the part-paid beat, scenery variety, a calm idle rat, the Swap button (DECISIONS 113)
     { id: '2026-12-02-train18', at: null }, // train 18 (wip/train-18, 2 Dec): the Desk mode rework, crisp pixels, the field blends into its scenery (DECISIONS 111)
     { id: '2026-12-02-train17', at: null }, // train 17 (wip/train-17, 2 Dec): the big moments second pass (DECISIONS 108), tidier screens (DECISIONS 110)
@@ -54351,6 +54451,8 @@ body.rr-body{margin:0;background:var(--rr-bg);height:100vh;height:100dvh;overflo
   const sprRes = (sp) => (sp && sp.res > 1 ? sp.res | 0 : 1);
   const palIdx = (S, sp, ch) => { const i = (sp.pal || S.palette).length > 32 ? ALPHA64.indexOf(ch) : -1; return i < 0 ? ALPHA.indexOf(ch) : i; };
   const urlCache = {};
+  // Now playing: back and skip (Ben's 25 Nov notes 29), shown while a range's rotation is playing; ?skips=0 hides them
+  const SKIPS = !/[?&]skips=0(&|$)/.test(W.location ? W.location.search : '');
   /** perf (wide dock / rat corner, 2026-11-09): a sprite's pixels go into an ImageData and onto the canvas with ONE
    *  putImageData, the way ui/town.js pixG does. Drawn as one fillRect an art pixel, a new rat-portrait frame was ~1.4K
    *  canvas calls in one frame (each anim frame the first time it shows, again for every hat / outfit / look), Gus's dock
@@ -54859,6 +54961,15 @@ body.rr-body{margin:0;background:var(--rr-bg);height:100vh;height:100dvh;overflo
 .rl-music .eq{display:flex;gap:2px;align-items:flex-end;height:calc(18px*var(--rr-fs));margin-top:.3em}
 .rl-music .eq i{animation:none!important;width:calc(5px*var(--rr-fs));height:2px;border-radius:1px 1px 0 0;background:linear-gradient(to top,#7f9440,#a9bd5a 55%,#f2c641)}
 .rl-cd:not(.playing) .eq i{background:#5a4232}
+.rl-music .ctl{display:flex;align-items:flex-end;gap:8px;margin-top:.3em}
+.rl-music .ctl .eq{margin-top:0}
+.rl-skips{display:flex;gap:4px}
+.rl-skips[hidden]{display:none}
+.rl-skip{width:32px;height:26px;display:grid;place-items:center;border-radius:7px;border:2px solid var(--rr-line);background:#2a1c16;cursor:pointer;padding:0;position:relative}
+.rl-skip::after{content:'';position:absolute;inset:-6px 0}
+.rl-skip img{width:20px;height:16px;image-rendering:pixelated}
+.rl-skip:hover{border-color:var(--rr-gold)}
+.rl-skip:focus-visible{outline:2px solid #fff2a6;outline-offset:2px}
 .rl-mute{width:44px;height:44px;flex:0 0 auto;display:grid;place-items:center;border-radius:10px;border:2px solid var(--rr-line);background:#2a1c16;cursor:pointer;padding:0}
 .rl-mute img{width:24px;height:20px;image-rendering:pixelated}
 .rl-mute[aria-pressed=true]{background:#3b1f1a;border-color:#86292b}
@@ -55635,11 +55746,20 @@ body.rr-body{margin:0;background:var(--rr-bg);height:100vh;height:100dvh;overflo
       <div class="rl-music">
         <span class="rl-deck" aria-hidden="true">${hasSp ? `<canvas class="rl-cdp" data-rl="player" width="${W.SPRITES.sprites.cd_player.w}" height="${W.SPRITES.sprites.cd_player.h}"></canvas>` : '<span class="disc" data-rl="disc"></span>'}</span>
         <span class="info"><span class="t1">${esc(ui('nowPlaying', 'Now playing'))}</span><span class="trk" data-rl="track"></span><span class="sty" data-rl="style"></span>
-          <span class="eq" data-rl="eq" aria-hidden="true">${'<i></i>'.repeat(EQ_BARS)}</span></span>
+          <span class="ctl"><span class="eq" data-rl="eq" aria-hidden="true">${'<i></i>'.repeat(EQ_BARS)}</span>${SKIPS ? `<span class="rl-skips" data-rl="skips" hidden><button class="rl-skip" data-rl-act="trkprev" aria-label="${esc(ui('trackPrev', 'Previous track'))}" title="${esc(ui('trackPrev', 'Previous track'))}"><img alt="" src="${skipURL(-1)}"></button><button class="rl-skip" data-rl-act="trknext" aria-label="${esc(ui('trackNext', 'Next track'))}" title="${esc(ui('trackNext', 'Next track'))}"><img alt="" src="${skipURL(1)}"></button></span>` : ''}</span></span>
         <button class="rl-mute" data-rl-act="mute" aria-pressed="false" aria-label="${esc(ui('muted', 'Sound off'))}" title="${esc(ui('muted', 'Sound off'))}"><img alt="" data-rl="spk" src="${speakerURL(false)}"></button>
       </div>
       ${CD_SHOP_TEASER ? `<div class="rl-shop">${hasSprite('cd_shop_closed') ? img('cd_shop_closed', 2, 'rl-shopimg') : '<canvas width="20" height="14" data-rl="shopfront" aria-hidden="true"></canvas>'}<span><b>${esc(MS('name', 'CD shop'))}</b> · <span class="closed">${esc(MS('closed', 'Closed'))}</span></span>${img('badge_locked', 1)}</div>` : ''}
     </div>`;
+  }
+  /** pixel back / skip glyph (10x8): two triangles and a bar, pointing back (dir -1) or on (1) */
+  function skipURL(dir) {
+    const k = 'skip' + dir; if (urlCache[k]) return urlCache[k];
+    const c = document.createElement('canvas'); c.width = 10; c.height = 8; const g = c.getContext('2d'); g.fillStyle = '#efdfb6';
+    const col = (x, h) => g.fillRect(dir > 0 ? x : 9 - x, 4 - h, 1, h * 2);
+    for (const x0 of [0, 4]) for (let i = 0; i < 4; i++) col(x0 + i, 4 - i);
+    col(8, 4); col(9, 4);
+    return (urlCache[k] = c.toDataURL());
   }
   /** pixel speaker for the mute toggle: sound waves when on, a red cross when muted (12x10, drawn once each) */
   function speakerURL(muted) {
@@ -55683,6 +55803,10 @@ body.rr-body{margin:0;background:var(--rr-bg);height:100vh;height:100dvh;overflo
       st.muted = !st.muted; try { W.SFX && W.SFX.setMuted && W.SFX.setMuted(st.muted); } catch (er) { /* ignore */ }
       try { R.save(); } catch (er) { /* ignore */ } tap(); tick(true);
     });
+    for (const [k, dir] of [['trkprev', -1], ['trknext', 1]]) {
+      const b = scope.querySelector(`[data-rl-act=${k}]`);
+      if (b) b.addEventListener('click', (e) => { e.stopPropagation(); let ok = false; try { const m = W.SFX && W.SFX.music; ok = !!(m && m.skip && m.skip(dir)); } catch (er) { /* ignore */ } if (ok) { tap(); tick(true); } });
+    }
     const c = scope.querySelector('[data-rl=shopfront]'); if (!c) return;
     const P = (W.SPRITES && W.SPRITES.palette) || []; const g = c.getContext('2d');
     const r = (x, y, w, h, i) => { g.fillStyle = P[i] || '#888'; g.fillRect(x, y, w, h); };
@@ -55725,6 +55849,8 @@ body.rr-body{margin:0;background:var(--rr-bg);height:100vh;height:100dvh;overflo
     if (t && t.textContent !== txt) t.textContent = txt;
     const sy = card.querySelector('[data-rl=style]'), sv = dget('ranges.' + s.range + '.music', ''); // the range's musical identity
     if (sy && sy.textContent !== sv) sy.textContent = sv;
+    const sk = card.querySelector('[data-rl=skips]'), skOn = !muted && !!(np && np.id) && musicOn(); // only while a range's rotation plays
+    if (sk && sk.hidden === skOn) sk.hidden = !skOn;
     const mb = card.querySelector('[data-rl-act=mute]');
     if (mb && mb.getAttribute('aria-pressed') !== String(muted)) { mb.setAttribute('aria-pressed', String(muted)); const sp = mb.querySelector('[data-rl=spk]'); if (sp) sp.src = speakerURL(muted); }
   }
@@ -58966,6 +59092,7 @@ button>.rv-tag.rv-foot{top:auto;bottom:-10px;left:0;right:0;margin:0 auto;width:
    *  never the free defaults) outside the collection slots, which apply themselves (chest 'life' / 'regulars') */
   const COLL_SLOTS = ['life', 'regulars'];
   /** ?earlyshop=0: the town as before (the Pro Shop opens after the trial's sale); a save that has it open already keeps it */
+  const HOVER = (() => { try { return !/[?&]townhover=0(&|$)/.test(W.location.search); } catch (e) { return true; } })();
   const EARLY = (() => { try { return !/[?&]earlyshop=0(&|$)/.test(W.location.search); } catch (e) { return true; } })();
   function wearOwned(st) {
     const o = st && isObj(st.cos) && isObj(st.cos.owned) ? st.cos.owned : null, U = R && R.B && R.B.cosmeticUniverse;
@@ -59066,6 +59193,7 @@ button>.rv-tag.rv-foot{top:auto;bottom:-10px;left:0;right:0;margin:0 auto;width:
 #rr-town .rt-new{position:absolute;padding:0 4px;border-radius:3px;background:#c9473b;color:#fffaee;border:2px solid #2a1c16;font:700 calc(11px*var(--rr-fs))/1.3 var(--rr-font-label);transform:rotate(4deg);pointer-events:none}
 #rr-town .rt-bld:focus,#rr-town .rt-bld:focus-visible{outline:none!important;box-shadow:none!important}
 #rr-town .rt-bld:not(.dim):hover .rt-fac img{filter:brightness(1.07)}
+@media (hover:hover){#rr-town.rt-hov .rt-bld:not(.dim):hover .rt-fac img{filter:brightness(1.07) drop-shadow(2px 0 0 var(--rr-gold)) drop-shadow(-2px 0 0 var(--rr-gold)) drop-shadow(0 2px 0 var(--rr-gold)) drop-shadow(0 -2px 0 var(--rr-gold))}#rr-town.rt-hov .rt-bld:not(.dim):hover .rt-tag{outline:2px solid var(--rr-gold);outline-offset:1px}} /* Ben's 25 Nov notes 41: hover shows the gold outline, like a selected building (mouse only; ?townhover=0: the faint brightening) */
 #rr-town .rt-bld:focus-visible .rt-fac img,#rr-town .rt-bld.rt-kfocus .rt-fac img{filter:drop-shadow(2px 0 0 var(--rr-gold)) drop-shadow(-2px 0 0 var(--rr-gold)) drop-shadow(0 2px 0 var(--rr-gold)) drop-shadow(0 -2px 0 var(--rr-gold))}
 #rr-town .rt-bld:focus-visible .rt-tag{outline:3px solid var(--rr-gold);outline-offset:1px}
 #rr-town .rt-bld.hl .rt-fac img{filter:drop-shadow(2px 0 0 var(--rr-gold)) drop-shadow(-2px 0 0 var(--rr-gold)) drop-shadow(0 2px 0 var(--rr-gold)) drop-shadow(0 -2px 0 var(--rr-gold)) drop-shadow(0 0 8px rgba(242,198,65,.7))}
@@ -59272,7 +59400,7 @@ button>.rv-tag.rv-foot{top:auto;bottom:-10px;left:0;right:0;margin:0 auto;width:
   const layClass = () => (root.classList.contains('rl-wide') ? 'wide' : root.classList.contains('rl-duo') ? 'duo' : root.classList.contains('rl-desk') ? 'desk' : 'narrow');
   function build() {
     if (ov) return;
-    ov = D.createElement('div'); ov.id = 'rr-town'; ov.hidden = true; ov.setAttribute('role', 'dialog');
+    ov = D.createElement('div'); ov.id = 'rr-town'; ov.hidden = true; if (HOVER) ov.classList.add('rt-hov'); ov.setAttribute('role', 'dialog');
     ov.innerHTML = `<div class="rt-top">
         <div class="rt-cash" role="group"><img alt="" src="${spriteURL('coin', 2) || spriteURL('icon_acorn', 2)}"><div><b data-rt="cash">0</b><small data-rt="rate"></small></div></div>
         <div class="rt-where"><span class="k" data-rt="kicker"></span><span class="h" data-rt="name"></span></div>

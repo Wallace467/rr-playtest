@@ -14,12 +14,12 @@
   #game{top:env(safe-area-inset-top,0px) !important;bottom:env(safe-area-inset-bottom,0px) !important;left:env(safe-area-inset-left,0px) !important;right:env(safe-area-inset-right,0px) !important}
   #game>#rr-root{height:100% !important}
 }</style>
-<meta name="rr-pwa" content="2026-12-08-89aed9dd-f47e3ab9">
-<meta name="rr-pwa-built" content="1796692453">
+<meta name="rr-pwa" content="2026-12-09-4191dd33-526368db">
+<meta name="rr-pwa-built" content="1796825987">
 
 <meta name="theme-color" content="#1c1410">
 <title>Range Rat</title>
-<meta name="range-rat-build" content="2026-12-08-89aed9dd">
+<meta name="range-rat-build" content="2026-12-09-4191dd33">
 <meta name="range-rat-unlock" content="full">
 <style>/* Range Rat UI fonts - embedded (base64 woff2, latin subset) so the single-file build works offline.
  * BRIEF s14 (revised 2026-11-25, DECISIONS 95): Atkinson Hyperlegible 400/700 = body text and long readable copy.
@@ -44,10 +44,10 @@ html,body{margin:0;height:100%;background:#1c1410;color:#f3ead2}#game{position:f
 <body>
 <div id="game"></div>
 <script>/* ---- dev build config (build/build.py --dev) ---- */
-window.RR_BUILD = {"devLocked": true, "build": "2026-12-08-89aed9dd", "features": ["feedback", "dev"]};
+window.RR_BUILD = {"devLocked": true, "build": "2026-12-09-4191dd33", "features": ["feedback", "dev"]};
 </script>
 <script>/* ---- feedback config (build/build.py) ---- */
-window.RR_FEEDBACK_CONFIG = {"endpoint": "https://discord.com/api/webhooks/1564911753525993622/5cSgECN_cza_5BLBWjD0GoB0j8h0n_JIy1CJzBs1miOLsxpP3s_9K9bPQ1prPiEKUhLc", "build": "2026-12-08-89aed9dd", "builtAt": "2026-12-08T01:14:13Z"};
+window.RR_FEEDBACK_CONFIG = {"endpoint": "https://discord.com/api/webhooks/1564911753525993622/5cSgECN_cza_5BLBWjD0GoB0j8h0n_JIy1CJzBs1miOLsxpP3s_9K9bPQ1prPiEKUhLc", "build": "2026-12-09-4191dd33", "builtAt": "2026-12-09T14:19:46Z"};
 </script>
 <script>/* ---- ui/feedback.js ---- */
 /* Range Rat — ui/feedback.js — PLAYTEST-ONLY "Send feedback" (see PLAYTEST.md).
@@ -10893,6 +10893,13 @@ window.DIALOG = {
             "Written when the next build goes out."
           ]
         },
+        "2026-12-09-train25": {
+          title: "Small fixes",
+          items: [
+            "Loading a save no longer resets where “Your run” starts counting, or the School route you picked on each range.",
+            "With a light wood panel look, the range you're on in the Journal is easy to read again."
+          ]
+        },
         "2026-12-07-train24": {
           title: "Sharper art",
           items: [
@@ -15123,6 +15130,13 @@ window.DIALOG = {
             title: "Demnächst",
             items: [
               "Wird geschrieben, wenn der nächste Build erscheint."
+            ]
+          },
+          "2026-12-09-train25": {
+            title: "Kleine Korrekturen",
+            items: [
+              "Beim Laden eines Spielstands werden der Start von „Dein Durchgang“ und die gewählte Schulroute jeder Range nicht mehr zurückgesetzt.",
+              "Bei hellen Holz-Looks ist die aktuelle Range im Tagebuch wieder gut lesbar."
             ]
           },
           "2026-12-07-train24": {
@@ -19404,6 +19418,13 @@ window.DIALOG = {
               "Se escribirá cuando salga la próxima versión."
             ]
           },
+          "2026-12-09-train25": {
+            title: "Pequeños arreglos",
+            items: [
+              "Cargar una partida guardada ya no reinicia desde dónde cuenta «Tu partida» ni la ruta de la escuela elegida en cada campo.",
+              "Con los aspectos de madera clara, el campo en el que estás se lee bien otra vez en el Diario."
+            ]
+          },
           "2026-12-07-train24": {
             title: "Dibujos más nítidos",
             items: [
@@ -23581,6 +23602,13 @@ window.DIALOG = {
             title: "Em breve",
             items: [
               "Escrito quando a próxima versão sair."
+            ]
+          },
+          "2026-12-09-train25": {
+            title: "Pequenas correções",
+            items: [
+              "Carregar um jogo salvo não zera mais o início da contagem de “Sua partida” nem a rota da escola escolhida em cada campo.",
+              "Nos visuais de madeira clara, o campo em que você está volta a ser fácil de ler no Diário."
             ]
           },
           "2026-12-07-train24": {
@@ -27853,6 +27881,13 @@ window.DIALOG = {
             title: "即将推出",
             items: [
               "下个版本发布时再写。"
+            ]
+          },
+          "2026-12-09-train25": {
+            title: "小修正",
+            items: [
+              "读取存档时，不会再重置「你的这一局」的起点，也不会重置每个练习场选好的学校路线。",
+              "在浅色木纹外观下，手账里你所在的练习场又能看清了。"
             ]
           },
           "2026-12-07-train24": {
@@ -33902,8 +33937,8 @@ a.rr-linkbtn{display:inline-flex;align-items:center;justify-content:center;box-s
     for (const k of ['cash', 'allTimeCash', 'paidTotal']) o[k] = clamp(o[k], 0, BIG);
     o.stars = clamp(o.stars, 0, Math.max(0, Math.floor(+B.prestige.reputationFor(BIG)) || 0));
     o.tour = intIn(o.tour, 0, 1e4, 0); // a negative lap read an undefined golfer look (#4)
-    // stats/hopper from a hand-edited or damaged save: "10" would string-concatenate on the next `+=`
-    for (const k in o.stats) if (k !== 'rangesSold') { const v = +o.stats[k]; o.stats[k] = isNum(v) ? clamp(v, 0, BIG) : 0; }
+    // stats/hopper from a hand-edited or damaged save: "10" would string-concatenate on the next `+=` (rsFrom and routes are objects: rsSanitize owns them)
+    for (const k in o.stats) if (k !== 'rangesSold' && k !== 'rsFrom' && k !== 'routes') { const v = +o.stats[k]; o.stats[k] = isNum(v) ? clamp(v, 0, BIG) : 0; }
     for (const k of Object.keys(o.stats.rangesSold)) o.stats.rangesSold[k] = intIn(+o.stats.rangesSold[k], 0, 1e6, 0);
     // the per-range fields here and in every snapshot (#1, #2, #4, #5): levels clamped (robots -5 hung syncRobots for good),
     // cage within its level, goals well formed, numbers finite. A snapshot's own runCash "100" concatenated on a visit
@@ -52027,6 +52062,7 @@ body.rr-body{margin:0;background:var(--rr-bg);height:100vh;height:100dvh;overflo
   // leave at null (null = this build). Then put a fresh { id: 'next', draft: true } on top. A draft never shows.
   const WN_LOG = [
     { id: 'next', at: null, draft: true },
+    { id: '2026-12-09-train25', at: null }, // train 25 (wip/old-checks-1208, 9 Dec): a load no longer wipes Your run's start or the School routes; the Journal's here-name readable on the light wood looks; old red checks fixed
     { id: '2026-12-07-train24', at: null }, // train 24 (wip/art-fixes-1206, 7 Dec): the ChatGPT + Gemini + Fable art pass: beetles, rat gear, portraits, hats, club shafts, prop outlines, School icons and windows, Gullhaven's buried balls, Lily's net + heron, Desk stagger (DECISIONS 118)
     { id: '2026-12-06-train23', at: null }, // train 23 (wip/art-fixes-1206, 6 Dec): Ben's notes on the train 22 phone build: one-take swings, the rat's stride and marker, the drawn street, big card chests, the chest cosmetics redrawn, no golfer hats, clubs in their bay (DECISIONS 117)
     { id: '2026-12-06-train22', at: null }, // train 22 (wip/art-dec-ingame, 6 Dec): the December art (PixelLab golfers, regulars, gear, house, town fronts), four new golfers, the range 210 wide, real beetles, Lily's pond, Gullhaven's bunkers; the engine split into loop/NN_*.js (DECISIONS 116)
@@ -55865,6 +55901,8 @@ body.rr-body{margin:0;background:var(--rr-bg);height:100vh;height:100dvh;overflo
         `${L} .rl-pill{background:var(--rr-pill-bg)}`,
         `${L} .rl-rs.open{background:var(--rr-off-bg);box-shadow:inset 0 0 0 1px var(--rr-line)}`,
         `${L} .rl-rs[data-state=here] .rl-rst{color:#fffaee}`,
+        // the Journal road's "you are here" row is dark in every look (layout.js .rl-road2, train 23): its name keeps the bright gold
+        `${L} .rl-road2 .rl-rs[data-state=here] .rl-rn{color:#f2c641}`,
         `${L} :is(.rr-banner.rr-trophy .n,.rl-rcard .tw){color:var(--rr-text)}`,
         // the bright gold the engine paints UNDER ink text (the Journal's Visit, the last part's Sign, the School's lessons
         // badge and its learnable stops): the light woods' --rr-gold is a dark accent for text, so these keep the bright one

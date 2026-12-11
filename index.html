@@ -14,12 +14,12 @@
   #game{top:env(safe-area-inset-top,0px) !important;bottom:env(safe-area-inset-bottom,0px) !important;left:env(safe-area-inset-left,0px) !important;right:env(safe-area-inset-right,0px) !important}
   #game>#rr-root{height:100% !important}
 }</style>
-<meta name="rr-pwa" content="2026-12-09-642e10eb-943bfb58">
-<meta name="rr-pwa-built" content="1796836277">
+<meta name="rr-pwa" content="2026-12-11-c783e3e5-20ebbafd">
+<meta name="rr-pwa-built" content="1796977963">
 
 <meta name="theme-color" content="#1c1410">
 <title>Range Rat</title>
-<meta name="range-rat-build" content="2026-12-09-642e10eb">
+<meta name="range-rat-build" content="2026-12-11-c783e3e5">
 <meta name="range-rat-unlock" content="full">
 <style>/* Range Rat UI fonts - embedded (base64 woff2, latin subset) so the single-file build works offline.
  * BRIEF s14 (revised 2026-11-25, DECISIONS 95): Atkinson Hyperlegible 400/700 = body text and long readable copy.
@@ -44,10 +44,10 @@ html,body{margin:0;height:100%;background:#1c1410;color:#f3ead2}#game{position:f
 <body>
 <div id="game"></div>
 <script>/* ---- dev build config (build/build.py --dev) ---- */
-window.RR_BUILD = {"devLocked": true, "build": "2026-12-09-642e10eb", "features": ["feedback", "dev"]};
+window.RR_BUILD = {"devLocked": true, "build": "2026-12-11-c783e3e5", "features": ["feedback", "dev"]};
 </script>
 <script>/* ---- feedback config (build/build.py) ---- */
-window.RR_FEEDBACK_CONFIG = {"endpoint": "https://discord.com/api/webhooks/1564911753525993622/5cSgECN_cza_5BLBWjD0GoB0j8h0n_JIy1CJzBs1miOLsxpP3s_9K9bPQ1prPiEKUhLc", "build": "2026-12-09-642e10eb", "builtAt": "2026-12-09T17:11:17Z"};
+window.RR_FEEDBACK_CONFIG = {"endpoint": "https://discord.com/api/webhooks/1564911753525993622/5cSgECN_cza_5BLBWjD0GoB0j8h0n_JIy1CJzBs1miOLsxpP3s_9K9bPQ1prPiEKUhLc", "build": "2026-12-11-c783e3e5", "builtAt": "2026-12-11T08:32:43Z"};
 </script>
 <script>/* ---- ui/feedback.js ---- */
 /* Range Rat — ui/feedback.js — PLAYTEST-ONLY "Send feedback" (see PLAYTEST.md).
@@ -1226,7 +1226,7 @@ window.BALANCE = {
     // same total. A player who plays in sessions comes back to an away card that stops at the next part (the till), so a
     // smaller part means a little more play between visits: the session player's 4.77 h over 9.0 days -> 5.32 h over 10.6,
     // one long sitting unchanged (~8.9 h). partsBy: parts per range id (any other range: instalments).
-    partsBy: { resort: 6, neon: 6, links: 6 },
+    partsBy: { county: 6, resort: 6, neon: 6, links: 6 }, // county 4 -> 6: DECISIONS 120 (with the ramp)
     // the parts on a range that bring the part chest (DECISIONS 51) and the School lesson (and the toast's line): always
     // `rewards`, at the same fractions of the price as today's four. Part k of n brings one when it takes the price paid past
     // the next quarter: rewardsBy(k, n) = floor(rewards x k / n). 4 parts: every part. 6 parts: parts 2, 3, 5 and 6 (1 and 4
@@ -1237,16 +1237,27 @@ window.BALANCE = {
     /** the chests / lessons the first k of n parts bring */
     rewardsBy(k, n) { const N = Math.max(1, n | 0), R = Math.min(N, Math.max(1, this.rewards | 0 || N)); return Math.floor(R * Math.max(0, Math.min(N, k | 0)) / N); },
     /** part k (0-based) of n of price P: equal shares, the last takes the rounding (loop/game.js partCost, design/sim.js) */
-    partCost(k, P, n) { const N = Math.max(1, n | 0), sh = Math.round(P / N); return k >= N - 1 ? Math.max(0, Math.round(P) - sh * (N - 1)) : sh; },
+    // r: the ramp (DECISIONS 120, the game review 10 Dec: part 1 was a two-hour wall, then the rest went in minutes). Each part
+    // costs r x the one before, the same total price: weights r^k. r = 1: equal shares (every save that started its range
+    // before; the engine keeps the ramp a range started with in state.partRamp)
+    partRamp: 3, partRampSkip: ['links'], // DECISIONS 120 (Ben: "Tune the ramp first"). Gullhaven: the Light's stages set their own pace
+    // c: the cap, the most a part's weight can grow to (x part 1's): 1, 3, 9, 9, 9, 9 at r 3, c 9, so the last parts stay even
+    partCapAt: 27, // 0 = no cap. 27 at r 3: 1, 3, 9, 27, 27, 27 (uncapped, Firefly's last part was 2/3 of the price: 31 min with nothing to buy)
+    partW(i, r, c) { const w = Math.pow(r, i); return c > 0 ? Math.min(w, c) : w; },
+    partCost(k, P, n, r, c) { const N = Math.max(1, n | 0), R = r > 0 ? +r : 1;
+      if (R === 1) { const sh = Math.round(P / N); return k >= N - 1 ? Math.max(0, Math.round(P) - sh * (N - 1)) : sh; }
+      let W = 0; for (let i = 0; i < N; i++) W += this.partW(i, R, c);
+      if (k < N - 1) return Math.round(P * this.partW(Math.max(0, k | 0), R, c) / W);
+      let s = 0; for (let i = 0; i < N - 1; i++) s += Math.round(P * this.partW(i, R, c) / W); return Math.max(0, Math.round(P) - s); },
     /** acorns the first k of n parts take */
-    paidFor(k, P, n) { let s = 0; for (let i = 0; i < Math.min(k | 0, Math.max(1, n | 0)); i++) s += this.partCost(i, P, n); return s; },
+    paidFor(k, P, n, r, c) { let s = 0; for (let i = 0; i < Math.min(k | 0, Math.max(1, n | 0)); i++) s += this.partCost(i, P, n, r, c); return s; },
     /** a save's p parts paid on a track of n0 parts, moved onto n parts (the engine's partsConvert): the acorns they took
      *  in whole parts of the new track, never the last (that one you pay yourself); back = the rest, to the wallet; rw = the
      *  chests / lessons the old parts brought (kept: the new track's parts only bring one past it) */
-    moveParts(p, P, n0, n) {
-      const N0 = Math.max(1, n0 | 0), N = Math.max(1, n | 0), q = Math.max(0, Math.min(N0 - 1, p | 0)), ac = this.paidFor(q, P, N0);
-      let k = 0; while (k < N - 1 && this.paidFor(k + 1, P, N) <= ac) k++;
-      return { paid: k, back: ac - this.paidFor(k, P, N), rw: this.rewardsBy(q, N0) };
+    moveParts(p, P, n0, n, r, c) { // r, c: the ramp and cap the save's range started on (both tracks; r 1 = equal shares)
+      const N0 = Math.max(1, n0 | 0), N = Math.max(1, n | 0), q = Math.max(0, Math.min(N0 - 1, p | 0)), ac = this.paidFor(q, P, N0, r, c);
+      let k = 0; while (k < N - 1 && this.paidFor(k + 1, P, N, r, c) <= ac + N) k++; // + N: rounding (34M in sixths: 2/4 is 3/6, not 2/6 + a part back)
+      return { paid: k, back: Math.max(0, ac - this.paidFor(k, P, N, r, c)), rw: this.rewardsBy(q, N0) };
     },
     portfolioPerRange: 0.03,
     visitPayMult: 0.25,
@@ -1424,7 +1435,7 @@ window.BALANCE = {
   // Candidates: visible, unmaxed gear / upgrades / mechanic upgrades / helper types costing <= cash + reachSec of
   // steady income. Score = d(steady acorns/s) / cost, from rateModel. A "milestone" (gear, beetle, lanterns, a bay, a
   // helper type, or the first level of any line) wins if its score is >= milestoneBias x the best score.
-  shopHint: { reachSec: 120, milestoneBias: 0.5, sideBuyFrac: 0.05, varietyBand: 0.12 },  // sideBuyFrac: while saving, items costing <= 5% of the
+  shopHint: { reachSec: 120, milestoneBias: 0.5, arriveBias: 0.2, arriveSec: 600, /* DECISIONS 120: a new range's first 10 min, Gus rebuilds the field first */ sideBuyFrac: 0.05, varietyBand: 0.12 },  // sideBuyFrac: while saving, items costing <= 5% of the
                                                                     // pick show an "also good now" chip (cheap side buys barely delay the pick)
   // varietyBand: with no milestone in play, any item within 12% of the best score can be the pick; the one bought least
   // recently wins, so the badge moves between close calls and never lands on a clearly worse buy (DECISIONS 33)
@@ -2066,15 +2077,18 @@ window.BALANCE = {
     // The Journal shows that estimate smoothed as a projected finish (loop/game.js ttcLive: falls fast, rises slowly).
     // Then, after 2 x growthWindowSec of the visit, the range's part is the geometric mean of that and the time your own
     // income growth (last two windows) needs to reach the sell target. Measured with qa/rate_accuracy.py.
-    typicalMin: { muni: 44, county: 78, resort: 66, neon: 87, links: 133 },  // 2026-11-05: sim realistic seeds 1-12 medians, with Gus's float and goal rewards fixed when dealt (review r4 #4, #5; neon/links were 110/118 from before the float). Spread: neon 80-92, links 118-177
+    // 10 Dec (DECISIONS 120, the game review: the estimate said 7 h 30 at 0 h 55, 9 h 30 at 3 h 47): refitted on sim realistic seeds
+    // 1-12 with the part ramp (qa/fit/honest_fit.js). The old fit (Nov 5: county 78, neon 87) was 2.3 h short of today's run, so the
+    // figure started low and crept up for hours. (with the part ramp, 3 capped at 27)
+    typicalMin: { muni: 44, county: 166, resort: 80, neon: 140, links: 121 },
     logSpan:    { muni: 6.8, county: 7.3, resort: 9.5, neon: 9, links: 11.6 },
     curveQ: [0, 0.2, 0.4, 0.6, 0.7, 0.8, 0.9, 0.95, 1],
     curve: {
-      muni:   [0, 0.10, 0.23, 0.40, 0.53, 0.66, 0.81, 0.92, 1],
-      county: [0, 0.09, 0.20, 0.32, 0.42, 0.53, 0.74, 0.86, 1],
-      resort: [0, 0.07, 0.14, 0.27, 0.38, 0.52, 0.71, 0.84, 1],
-      neon:   [0, 0.05, 0.11, 0.23, 0.33, 0.45, 0.69, 0.82, 1],
-      links:  [0, 0.03, 0.06, 0.16, 0.25, 0.38, 0.61, 0.79, 1]
+      muni:   [0, 0.16, 0.28, 0.41, 0.49, 0.57, 0.70, 0.79, 1],
+      county: [0, 0.13, 0.25, 0.43, 0.58, 0.69, 0.79, 0.84, 1],
+      resort: [0, 0.08, 0.18, 0.35, 0.43, 0.55, 0.67, 0.74, 1],
+      neon:   [0, 0.04, 0.09, 0.20, 0.28, 0.42, 0.57, 0.66, 1],
+      links:  [0, 0.08, 0.11, 0.18, 0.28, 0.42, 0.62, 0.75, 1]
     },
     paceClamp: [0.5, 2], paceWeightMin: 8, paceMinF: 0.2, growthWindowSec: 600, roundMin: 30, showBelowMin: 30   // shown as "about 5 h 30 min of play"; under 30 min: "nearly there"
   },
@@ -10893,6 +10907,15 @@ window.DIALOG = {
             "Written when the next build goes out."
           ]
         },
+        "2026-12-11-train27": {
+          title: "Steadier ranges",
+          items: [
+            "A range's parts now start small and grow, so the first one comes sooner instead of after a long wait.",
+            "Oakridge is paid in six parts now, like the ranges after it.",
+            "On a new range, Gus first suggests things you can see on the field.",
+            "The Journal's time to the credits is closer, the School says when you're saving a lesson, and the away card waits for other windows."
+          ]
+        },
         "2026-12-09-train26": {
           title: "Clearer and calmer",
           items: [
@@ -11389,6 +11412,7 @@ window.DIALOG = {
     hud: {
       gusPick: "Gus's pick: {name}",
       gusPickReady: "Gus's pick: {name} · ready",
+      gusSave: "Gus would save: {name}",
       playfield: "Range Rat playing field",
       mute: "Mute sound",
       unmute: "Turn sound on",
@@ -12710,7 +12734,7 @@ window.DIALOG = {
         "owned": {
           "title": "It's yours now",
           "what": "Every range you own stays just as you left it, and adds +3% to all your income, everywhere.",
-          "how": "Tap it on the route map (Journal) to visit. It pays a quarter of its rate while you visit, so the new range is still where the acorns are.",
+          "how": "Visit it at the estate agent in town. It pays a quarter of its rate while you visit, so the new range is still where the acorns are.",
           "howPad": "Visit from the Journal's route map. It pays 1/4 rate there."
         },
         "crews": {
@@ -12832,7 +12856,7 @@ window.DIALOG = {
         "jars": "{n} jars",
         "chests": "Chests waiting",
         "capped": "Beetles stop after {n} h. Longer Shifts helps.",
-        "tillRow": "Not paid: the till was full",
+        "tillRow": "Over the till, not paid",
         "tillNote": "Away pay stops once you can pay part {k}/{n}.",
         "desktop": "The range kept running while the window was hidden.",
         "onscreen": "The range kept running while you were away.",
@@ -13641,14 +13665,14 @@ window.DIALOG = {
         "title": "School", "name": "Miss Bramble's", "who": "Miss Bramble",
         "lockPlate": "Opens at the next range", "plate": "Lessons and routes", "plate1": "1 lesson to spend", "plateN": "{n} lessons to spend",
         "badge1": "1 lesson to spend", "badgeN": "{n} lessons to spend",
-        "spend1": "lesson to spend", "spendN": "lessons to spend", "earned": "{n} earned",
+        "saved1": "lesson saved", "savedN": "lessons saved", "saveFor": "{name} needs {n}", "spend1": "lesson to spend", "spendN": "lessons to spend", "earned": "{n} earned",
         "how": "A lesson for each new range, four more as you pay it off.", "next": "Next lesson: pay part {n}/{m} at {name}.", "nextStage": "Next lesson: stage {n} of the Light.", "allEarned": "You've earned every lesson.",
         "retake": "Retake lessons", "retakeFree": "free", "retakeAsk": "Every lesson comes back. Your route's levels go with you.", "retakeYes": "Retake", "retakeNo": "Keep them",
         "yourRoute": "your route", "learn": "Learn", "learned": "Learned", "canLearn": "Can learn", "locked": "Not yet", "lessonOf": "lesson {n} of {m}",
         "cost1": "1 lesson", "costN": "{n} lessons", "needs": "needs {name}", "rootNote": "your route at this range", "rootPick": "Learn this and it is your route here", "offNote": "+1 off your route", "learnedA": "Learned: {name}",
         "doneOf": "{n} of {m} learned", "cheer": { "a": "Splendid! {name}, learned.", "b": "Top marks, dear. {name} is yours.", "c": "Well done! That's {name} learned." },
         "why": { "route": "You have a route. Retake to change it.", "needs": "Learn {name} first", "cost": "Next lesson: pay a part", "closed": "Opens at the next range" },
-        "say": { "first": "Welcome! Pick a route here. Its big row costs less.", "waiting": "You have {n} lessons to spend. Take your time.", "waiting1": "You have a lesson to spend. Take your time.", "spent": "All spent. Pay a part and come back for more.", "closed": "Lessons start at the next range, dear." },
+        "say": { "saving": "Keep that, dear. {name} takes {n}.", "first": "Welcome! Pick a route here. Its big row costs less.", "waiting": "You have {n} lessons to spend. Take your time.", "waiting1": "You have a lesson to spend. Take your time.", "spent": "All spent. Pay a part and come back for more.", "closed": "Lessons start at the next range, dear." },
         "br": { "hands": "Hands-on", "crew": "Crew", "club": "Clubhouse" },
         "brLine": { "hands": "You and Pip. Pays only while you play.", "crew": "The beetles. Pays while you are away too.", "club": "Golfers, tips and Posh Buckets." },
         "gus": "Miss Bramble's school is open. You've lessons to learn."
@@ -13664,7 +13688,7 @@ window.DIALOG = {
           "lateDone": "All {n} built"
         },
         "tag": { "route": "your route", "off": "×{n} off your route", "offNone": "×{n} until you pick a route" },
-        "toast": { "earned": "You earned a lesson. The School is in town.", "earnedN": "You earned {n} lessons. The School is in town.", "chute": "The Ball Chute is in the shop now." },
+        "toast": { "keep": "You earned a lesson. Keep it for a bigger one.", "earned": "You earned a lesson. The School is in town.", "earnedN": "You earned {n} lessons. The School is in town.", "chute": "The Ball Chute is in the shop now." },
         "golden": "Golden load!",
         "bell": "The clubhouse bell! Full bays and better pay for a minute.",
         "lessons": {
@@ -15141,6 +15165,15 @@ window.DIALOG = {
               "Wird geschrieben, wenn der nächste Build erscheint."
             ]
           },
+          "2026-12-11-train27": {
+            title: "Gleichmäßigere Plätze",
+            items: [
+              "Die Raten eines Platzes fangen klein an und wachsen, so kommt die erste früher statt nach langem Warten.",
+              "Oakridge zahlst du jetzt in sechs Raten, wie die Plätze danach.",
+              "Auf einem neuen Platz schlägt Gus zuerst Dinge vor, die du auf dem Feld siehst.",
+              "Die Zeit bis zum Abspann im Journal stimmt besser, die Schule sagt, wenn du eine Lektion sparst, und die Abwesenheitskarte wartet auf andere Fenster."
+            ]
+          },
           "2026-12-09-train26": {
             title: "Klarer und ruhiger",
             items: [
@@ -15641,6 +15674,7 @@ window.DIALOG = {
       hud: {
         gusPick: "Gus' Tipp: {name}",
         gusPickReady: "Gus' Tipp: {name} · bereit",
+        gusSave: "Gus würde sparen: {name}",
         playfield: "Range-Rat-Spielfeld",
         mute: "Ton aus",
         unmute: "Ton an",
@@ -16812,7 +16846,7 @@ window.DIALOG = {
         "owned": {
           "title": "Jetzt gehört sie dir",
           "what": "Jede Range in deinem Besitz bleibt genau, wie du sie verlässt, und bringt +3% auf dein ganzes Einkommen, überall.",
-          "how": "Tipp sie auf der Karte (Tagebuch) an, um sie zu besuchen. Beim Besuch bringt sie ein Viertel, die neue Range bleibt also die bessere.",
+          "how": "Besuche sie beim Makler in der Stadt. Beim Besuch bringt sie ein Viertel, die neue Range bleibt also die bessere.",
           "howPad": "Besuch sie über die Karte (Tagebuch). Dort bringt sie ein Viertel."
         },
         "crews": {
@@ -16999,7 +17033,7 @@ window.DIALOG = {
         "jars": "{n} Gläser",
         "chests": "Truhen warten",
         "capped": "Käfer stoppen nach {n} Std. Längere Schichten helfen.",
-        "tillRow": "Nicht gezahlt: die Kasse war voll",
+        "tillRow": "Über der Kasse, nicht gezahlt",
         "tillNote": "Weg-Lohn endet, sobald du Rate {k}/{n} zahlen kannst.",
         "desktop": "Die Range lief weiter, während das Fenster verborgen war.",
         "onscreen": "Die Range lief weiter, während du weg warst.",
@@ -17847,6 +17881,9 @@ window.DIALOG = {
       "plateN": "{n} Lektionen frei",
       "badge1": "1 Lektion frei",
       "badgeN": "{n} Lektionen frei",
+      "saved1": "Lektion gespart",
+      "savedN": "Lektionen gespart",
+      "saveFor": "{name} braucht {n}",
       "spend1": "Lektion frei",
       "spendN": "Lektionen frei",
       "earned": "{n} verdient",
@@ -17887,6 +17924,7 @@ window.DIALOG = {
       "say": {
         "first": "Willkommen! Wähl einen Weg: seine große Zeile ist billiger.",
         "waiting": "Du hast {n} Lektionen frei. Lass dir Zeit.",
+        "saving": "Behalt sie, Liebes. {name} braucht {n}.",
         "waiting1": "Du hast eine Lektion frei. Lass dir Zeit.",
         "spent": "Alles ausgegeben. Zahl eine Rate und komm wieder.",
         "closed": "Lektionen gibt es ab der nächsten Range."
@@ -17931,6 +17969,7 @@ window.DIALOG = {
       },
       "toast": {
         "earned": "Du hast eine Lektion verdient. Die Schule ist in der Stadt.",
+        "keep": "Du hast eine Lektion verdient. Heb sie für eine größere auf.",
         "earnedN": "Du hast {n} Lektionen verdient. Die Schule ist in der Stadt.",
         "chute": "Die Ballrutsche ist jetzt im Laden."
       },
@@ -19436,6 +19475,15 @@ window.DIALOG = {
               "Se escribirá cuando salga la próxima versión."
             ]
           },
+          "2026-12-11-train27": {
+            title: "Campos más parejos",
+            items: [
+              "Los pagos de un campo empiezan pequeños y crecen, así el primero llega antes y no tras una larga espera.",
+              "Oakridge se paga ahora en seis partes, como los campos siguientes.",
+              "En un campo nuevo, Gus sugiere primero cosas que ves en el campo.",
+              "El tiempo hasta los créditos del Diario es más exacto, la Escuela avisa cuando guardas una lección y la tarjeta de ausencia espera a otras ventanas."
+            ]
+          },
           "2026-12-09-train26": {
             title: "Más claro y tranquilo",
             items: [
@@ -19936,6 +19984,7 @@ window.DIALOG = {
       hud: {
         gusPick: "Gus elige: {name}",
         gusPickReady: "Gus elige: {name} · listo",
+        gusSave: "Gus ahorraría: {name}",
         playfield: "Campo de juego de Range Rat",
         mute: "Silenciar sonido",
         unmute: "Activar sonido",
@@ -21023,7 +21072,7 @@ window.DIALOG = {
         "owned": {
           "title": "Ahora es tuyo",
           "what": "Cada campo tuyo se queda tal como lo dejas y suma +3% a todos tus ingresos, en todas partes.",
-          "how": "Púlsalo en el mapa (Diario) para visitarlo. De visita paga una cuarta parte, así que el campo nuevo sigue siendo el bueno.",
+          "how": "Visítalo en la inmobiliaria del pueblo. De visita paga una cuarta parte, así que el campo nuevo sigue siendo el bueno.",
           "howPad": "Visítalo desde el mapa del Diario. Allí paga un cuarto."
         },
         "crews": {
@@ -21210,7 +21259,7 @@ window.DIALOG = {
         "jars": "{n} tarros",
         "chests": "Cofres esperando",
         "capped": "Los escarabajos paran a las {n} h. Mira Turnos largos.",
-        "tillRow": "Sin cobrar: la caja estaba llena",
+        "tillRow": "Por encima de la caja, sin cobrar",
         "tillNote": "Fuera dejas de ganar al poder pagar la parte {k}/{n}.",
         "desktop": "El campo siguió en marcha con la ventana oculta.",
         "onscreen": "El campo siguió en marcha mientras no estabas.",
@@ -22058,6 +22107,9 @@ window.DIALOG = {
       "plateN": "{n} lecciones por usar",
       "badge1": "1 lección por usar",
       "badgeN": "{n} lecciones por usar",
+      "saved1": "lección guardada",
+      "savedN": "lecciones guardadas",
+      "saveFor": "{name} necesita {n}",
       "spend1": "lección por usar",
       "spendN": "lecciones por usar",
       "earned": "{n} ganadas",
@@ -22098,6 +22150,7 @@ window.DIALOG = {
       "say": {
         "first": "¡Hola! Elige una ruta aquí: su gran fila cuesta menos.",
         "waiting": "Tienes {n} lecciones por usar. Sin prisa.",
+        "saving": "Guárdala, querida. {name} necesita {n}.",
         "waiting1": "Tienes una lección por usar. Sin prisa.",
         "spent": "Todo usado. Paga una parte y vuelve.",
         "closed": "Las lecciones empiezan en el próximo campo."
@@ -22142,6 +22195,7 @@ window.DIALOG = {
       },
       "toast": {
         "earned": "Has ganado una lección. La escuela está en el pueblo.",
+        "keep": "Has ganado una lección. Guárdala para una mayor.",
         "earnedN": "Has ganado {n} lecciones. La escuela está en el pueblo.",
         "chute": "El tobogán de bolas ya está en la tienda."
       },
@@ -23631,6 +23685,15 @@ window.DIALOG = {
               "Escrito quando a próxima versão sair."
             ]
           },
+          "2026-12-11-train27": {
+            title: "Campos mais equilibrados",
+            items: [
+              "As parcelas de um campo começam pequenas e crescem, então a primeira chega antes, sem longa espera.",
+              "Oakridge agora é pago em seis parcelas, como os campos seguintes.",
+              "Num campo novo, Gus sugere primeiro coisas que você vê no campo.",
+              "O tempo até os créditos no Diário está mais certo, a Escola avisa quando você guarda uma lição e o cartão de ausência espera outras janelas."
+            ]
+          },
           "2026-12-09-train26": {
             title: "Mais claro e calmo",
             items: [
@@ -24131,6 +24194,7 @@ window.DIALOG = {
       hud: {
         gusPick: "Dica do Gus: {name}",
         gusPickReady: "Dica do Gus: {name} · pronto",
+        gusSave: "Gus guardaria: {name}",
         playfield: "Gramado do Range Rat",
         mute: "Desligar som",
         unmute: "Ligar som",
@@ -25224,7 +25288,7 @@ window.DIALOG = {
         "owned": {
           "title": "Agora é seu",
           "what": "Cada campo seu fica do jeitinho que você deixou e soma +3% a toda a sua renda, em todo lugar.",
-          "how": "Toque nele no mapa (Diário) para visitar. Na visita rende um quarto, então o campo novo ainda é o melhor.",
+          "how": "Visite na imobiliária da cidade. Na visita rende um quarto, então o campo novo ainda é o melhor.",
           "howPad": "Visite pelo mapa do Diário. Na visita rende um quarto."
         },
         "crews": {
@@ -25411,7 +25475,7 @@ window.DIALOG = {
         "jars": "{n} potes",
         "chests": "Baús esperando",
         "capped": "Os besouros param após {n} h. Veja Turnos Longos.",
-        "tillRow": "Não pago: o caixa estava cheio",
+        "tillRow": "Acima do caixa, não pago",
         "tillNote": "O ganho fora para quando dá para pagar a parcela {k}/{n}.",
         "desktop": "O campo continuou rodando com a janela escondida.",
         "onscreen": "O campo continuou rodando enquanto você estava fora.",
@@ -26259,6 +26323,9 @@ window.DIALOG = {
       "plateN": "{n} lições para usar",
       "badge1": "1 lição para usar",
       "badgeN": "{n} lições para usar",
+      "saved1": "lição guardada",
+      "savedN": "lições guardadas",
+      "saveFor": "{name} precisa de {n}",
       "spend1": "lição para usar",
       "spendN": "lições para usar",
       "earned": "{n} ganhas",
@@ -26299,6 +26366,7 @@ window.DIALOG = {
       "say": {
         "first": "Olá! Escolha uma rota: a linha grande dela sai mais barata.",
         "waiting": "Você tem {n} lições para usar. Sem pressa.",
+        "saving": "Guarde, querida. {name} precisa de {n}.",
         "waiting1": "Você tem uma lição para usar. Sem pressa.",
         "spent": "Tudo usado. Pague uma parcela e volte.",
         "closed": "As lições começam no próximo campo."
@@ -26343,6 +26411,7 @@ window.DIALOG = {
       },
       "toast": {
         "earned": "Você ganhou uma lição. A escola fica na cidade.",
+        "keep": "Você ganhou uma lição. Guarde para uma maior.",
         "earnedN": "Você ganhou {n} lições. A escola fica na cidade.",
         "chute": "A Calha de Bolas está na loja agora."
       },
@@ -27919,6 +27988,15 @@ window.DIALOG = {
               "下个版本发布时再写。"
             ]
           },
+          "2026-12-11-train27": {
+            title: "更平稳的球场",
+            items: [
+              "每个球场的分期从小开始，一期比一期大，第一期来得更早，不用久等。",
+              "橡岭现在也分六期付清，和之后的球场一样。",
+              "到了新球场，古斯会先推荐你能在场上看到的东西。",
+              "日志里到片尾的时间更准了，学校会告诉你正在存课，离开卡片也会等其他窗口关上。"
+            ]
+          },
           "2026-12-09-train26": {
             title: "更清楚，更安静",
             items: [
@@ -28414,6 +28492,7 @@ window.DIALOG = {
       hud: {
         gusPick: "古斯推荐：{name}",
         gusPickReady: "古斯推荐：{name} · 可购买",
+        gusSave: "古斯会先攒钱：{name}",
         playfield: "Range Rat 游戏区域",
         mute: "静音",
         unmute: "打开声音",
@@ -29505,7 +29584,7 @@ window.DIALOG = {
         "owned": {
           "title": "现在归你了",
           "what": "你拥有的每个练习场都保持你离开时的样子，并让你在所有地方的全部收入 +3%。",
-          "how": "在路线图（手账）上点它就能去参观。参观时收入只有四分之一，所以新练习场还是赚得最多。",
+          "how": "去镇上的房产中介就能参观它。参观时收入只有四分之一，所以新练习场还是赚得最多。",
           "howPad": "在路线图（手账）上选它就能去参观。参观时收入只有四分之一。"
         },
         "crews": {
@@ -29692,7 +29771,7 @@ window.DIALOG = {
         "jars": "{n} 罐",
         "chests": "待开宝箱",
         "capped": "甲虫干满 {n} 小时就停。可买加长班次。",
-        "tillRow": "未入账：钱箱满了",
+        "tillRow": "超出钱箱，未入账",
         "tillNote": "钱够付第 {k}/{n} 期时，离开收入就停。",
         "desktop": "窗口隐藏时，练习场一直在运转。",
         "onscreen": "你离开时，练习场一直在运转。",
@@ -30540,6 +30619,9 @@ window.DIALOG = {
       "plateN": "{n} 节课可用",
       "badge1": "1 节课可用",
       "badgeN": "{n} 节课可用",
+      "saved1": "节课先留着",
+      "savedN": "节课先留着",
+      "saveFor": "{name}要 {n} 节",
       "spend1": "节课可用",
       "spendN": "节课可用",
       "earned": "已得 {n}",
@@ -30580,6 +30662,7 @@ window.DIALOG = {
       "say": {
         "first": "欢迎！在这里选一条路线。它的大项更便宜。",
         "waiting": "你有 {n} 节课可用。慢慢来。",
+        "saving": "先留着吧。{name}要 {n} 节课。",
         "waiting1": "你有 1 节课可用。慢慢来。",
         "spent": "都用完了。付一期再来。",
         "closed": "课程从下一个练习场开始。"
@@ -30624,6 +30707,7 @@ window.DIALOG = {
       },
       "toast": {
         "earned": "你得到 1 节课。学校在镇上。",
+        "keep": "你得到 1 节课。先留着，等一节更大的课。",
         "earnedN": "你得到 {n} 节课。学校在镇上。",
         "chute": "送球滑道现在在商店里了。"
       },
@@ -33512,14 +33596,32 @@ a.rr-linkbtn{display:inline-flex;align-items:center;justify-content:center;box-s
     const live = (o.rangeIdx | 0) === i, sn = !live && isObj(o.sites) && isObj(o.sites[r.id]) && isObj(o.sites[r.id].snap) ? o.sites[r.id].snap : null;
     const p = live ? o.paid | 0 : sn ? sn.paid | 0 : 0; if (!(p > 0)) return false;
     const E = B.escalation || {}, P = r.price || r.prestigeAt || 0; if (typeof E.moveParts !== 'function' || !(P > 0)) return false;
-    const m = E.moveParts(p, P, n0, n), c = isObj(o.partsRw) && o.partsRw.id === r.id ? Math.max(0, o.partsRw.n | 0) : 0;
+    const m = E.moveParts(p, P, n0, n, o.partRamp, o.partCap), c = isObj(o.partsRw) && o.partsRw.id === r.id ? Math.max(0, o.partsRw.n | 0) : 0;
     if (live) o.paid = m.paid; else sn.paid = m.paid;
     if (m.back > 0) { o.cash = (+o.cash || 0) + m.back; o.paidTotal = Math.max(0, (+o.paidTotal || 0) - m.back); }
     const rw = Math.max(m.rw, c); if (rw > rewardsBy(m.paid, n)) o.partsRw = { id: r.id, n: rw }; else delete o.partsRw;
     return true;
   }
-  /** part k (0-based) of the price: equal shares, the last one takes the rounding */
-  function partCost(k) { if (GULLEND.on && glFront()) return glStageCost(k, glPrice()); const P = sellTarget(), n = parts(), sh = Math.round(P / n); return k >= n - 1 ? Math.max(0, Math.round(P) - sh * (n - 1)) : sh; }
+  /** DECISIONS 120 (the game review, 10 Dec: each range's part 1 was a two-hour wall, then the rest went in minutes): each part
+   *  costs BALANCE.escalation.partRamp x the one before, the same total price. A range starts on today's ramp; the one it
+   *  started on is kept in state.partRamp once a part is paid (a save from before: 1, equal shares, until its next range).
+   *  The Light's stages and Gullhaven's parts (partRampSkip) keep their own. ?partramp=0: equal shares for a range you start */
+  const PARTRAMP = QS.get('partramp') !== '0';
+  function rampNew(id) { const E = B.escalation || {}; return PARTRAMP && !(E.partRampSkip || []).includes(id || rangeId()) ? Math.max(1, +E.partRamp || 1) : 1; }
+  /** paid, id: the parts paid on range id (default: the range you're on); the away till asks for the frontier's while you visit */
+  function rampNow(paid, id) { return ((paid == null ? state.paid : paid) | 0) === 0 ? rampNew(id) : isNum(state.partRamp) && state.partRamp >= 1 ? +state.partRamp : 1; }
+  /** the cap on a part's weight (x part 1's; 0 = none): today's for a range you start, else the one it started on (state.partCap) */
+  function capNow(paid) { return ((paid == null ? state.paid : paid) | 0) === 0 ? Math.max(0, +(B.escalation || {}).partCapAt || 0) : isNum(state.partCap) && state.partCap >= 0 ? +state.partCap : 0; }
+  /** part k of n of price P on range id with `paid` parts paid there (the away till's: no Light) */
+  function partCostOf(k, P, n, paid, id) { const E = B.escalation || {}; if (typeof E.partCost === 'function') return E.partCost(k, P, n, rampNow(paid, id), capNow(paid));
+    const sh = Math.round(P / n); return k >= n - 1 ? Math.max(0, Math.round(P) - sh * (n - 1)) : sh; }
+  /** part k (0-based) of the price: the ramp's share (equal shares at 1), the last one takes the rounding */
+  function partCost(k) {
+    if (GULLEND.on && glFront()) return glStageCost(k, glPrice());
+    const P = sellTarget(), n = parts(), E = B.escalation || {};
+    if (typeof E.partCost === 'function') return E.partCost(k, P, n, rampNow(), capNow());
+    const sh = Math.round(P / n); return k >= n - 1 ? Math.max(0, Math.round(P) - sh * (n - 1)) : sh;
+  }
   const nextPartCost = () => partCost(state.paid | 0);
   function paidSoFar() { let t = 0; for (let k = 0; k < (state.paid | 0); k++) t += partCost(k); return t; }
   const priceLeft = () => Math.max(0, Math.round(sellTarget()) - paidSoFar());
@@ -34012,6 +34114,8 @@ a.rr-linkbtn{display:inline-flex;align-items:center;justify-content:center;box-s
     if (!tourOn() && ((o.tour | 0) > 0 || (o.freePlay && o.creditsSeen))) { o.freeRoam = true; o.tourWas = Math.max(o.tourWas | 0, o.tour | 0); o.tour = 0; o.freePlay = null; o.potterTour = null; o.creditsSeen = true; }
     if (o.freeRoam) o.frontier = o.rangeIdx;
     if (o.partsRw != null && !(isObj(o.partsRw) && typeof o.partsRw.id === 'string' && isNum(o.partsRw.n))) delete o.partsRw; else if (o.partsRw) o.partsRw = { id: o.partsRw.id, n: clamp(o.partsRw.n | 0, 0, 99) };
+    o.partRamp = isNum(o.partRamp) && o.partRamp >= 1 ? clamp(+o.partRamp, 1, 10) : 1; // DECISIONS 120: a save from before is on equal shares (1)
+    o.partCap = isNum(o.partCap) && o.partCap >= 0 ? clamp(+o.partCap, 0, 1e6) : 0;
     const pn0 = partsN0(o); // the track the save's parts were counted on (partsConvert writes today's)
     partsConvert(o); // DECISIONS 65: parts counted on another track (4 -> 6 from Lily Lagoon on) move onto today's
     if (GULLEND.on || isObj(o.light)) glConvert(o, GULLEND.on, pn0); // §GL: parts -> stages (on, from the save's own track) or back (off)
@@ -40629,13 +40733,13 @@ a.rr-linkbtn{display:inline-flex;align-items:center;justify-content:center;box-s
   const schoolChute = () => treeHere() && !!M14C_().chute && (schSet().has('h4') || lvl('chute') > 0);
   const schoolOrders = () => schHas('c3') && !!M14C_().foreman;
   // ---- lessons earned: announced once (a toast, the town's bell; Gus's nudge is the first-time registry's 'town:school') ----
-  let schT = 0;
+  let schT = 0; const SCHSAVE = QS.get('schsave') !== '0';
   function schoolTick(dt) {
     if (!schoolOn() || mode !== 'game' || !state) return;
     if ((schT -= dt) > 0) return; schT = 1;
     const s = schSt(), e = schEarned(); if (!s) return;
     if (s.seen < 0) { s.seen = e; return; } // the first look at a save: what it has is not news (Gus's nudge says it)
-    if (e > s.seen) { const n = e - s.seen; s.seen = e; emit('lesson', { phase: 'earned', n, earned: e, free: schFree() }); if (schOpen()) toast(n > 1 ? tx('school.toast.earnedN', 'You earned {n} lessons. The School is in town.', { n }) : tx('school.toast.earned', 'You earned a lesson. The School is in town.')); }
+    if (e > s.seen) { const n = e - s.seen; s.seen = e; emit('lesson', { phase: 'earned', n, earned: e, free: schFree() }); if (schOpen()) toast(SCHSAVE && !(schReady() > 0) ? tx('school.toast.keep', 'You earned a lesson. Keep it for a bigger one.') : n > 1 ? tx('school.toast.earnedN', 'You earned {n} lessons. The School is in town.', { n }) : tx('school.toast.earned', 'You earned a lesson. The School is in town.')); }
     else if (e < s.seen) s.seen = e;
   }
   // The Bell (a part paid, not the last: that one moves you on); Sweeper (the balls the rat digs, fishes or rakes out)
@@ -40660,8 +40764,11 @@ a.rr-linkbtn{display:inline-flex;align-items:center;justify-content:center;box-s
       const c = schCanLearn(n.id), learned = s.learned.includes(n.id), above = schNodes().find((x) => x.br === n.br && x.tier === n.tier - 1);
       return { id: n.id, br: n.br, tier: n.tier, pts: n.pts, cost: schCost(n), learned, can: c.ok, why: c.why, needs: n.tier > 1 && !(n.tier === 2 && r && n.br !== r) && above ? above.id : null, locked: !learned && c.why === 'needs', offRoot: n.tier === 1 && !!r && n.br !== r, route: n.br === r };
     });
-    const sug = nodes.find((n) => n.can && (r ? n.br === r : n.tier === 1 && n.br === (s.carry || 'club'))) || nodes.find((n) => n.can) || null;
-    return { on: true, open: schOpen(), here: treeHere(), earned: schEarned(), earn: schNextEarn(), spent: schSpent(), free: schFree(), ready: schReady(), route: r, carry: s.carry || null, retake: { cost: schRetakeCost(), can: s.learned.length > 0 && schRetakeCost() != null && canAfford(schRetakeCost() || 0) }, learned: s.learned.slice(), nodes, suggest: sug ? sug.id : null, sig: S.sig, lateId: schLateId() };
+    // 10 Dec (the game review: "1 lesson to spend" on a sheet that opened on another route's greyed-out lesson): your route's next
+    // lesson, for the sheet to open on and name when the lessons you hold don't cover it yet (?schsave=0: as before)
+    const nxt = r ? nodes.filter((n) => n.br === r && !n.learned).sort((a, b) => a.tier - b.tier)[0] || null : null;
+    const sug = nodes.find((n) => n.can && (r ? n.br === r : n.tier === 1 && n.br === (s.carry || 'club'))) || nodes.find((n) => n.can) || (SCHSAVE ? nxt : null) || null;
+    return { next: SCHSAVE && nxt ? { id: nxt.id, cost: nxt.cost } : null, on: true, open: schOpen(), here: treeHere(), earned: schEarned(), earn: schNextEarn(), spent: schSpent(), free: schFree(), ready: schReady(), route: r, carry: s.carry || null, retake: { cost: schRetakeCost(), can: s.learned.length > 0 && schRetakeCost() != null && canAfford(schRetakeCost() || 0) }, learned: s.learned.slice(), nodes, suggest: sug ? sug.id : null, sig: S.sig, lateId: schLateId() };
   }
   /** the shop row's line for the tree's rows (null: not one of them). m levels; at(f): f() with the levels bought */
   function schRowText(id, m, at, r1) {
@@ -41432,6 +41539,7 @@ a.rr-linkbtn{display:inline-flex;align-items:center;justify-content:center;box-s
     if (mode !== 'game' || !prestigeAvailable()) { sfx('ui_deny'); return false; }
     if (!viaScene && yoursWanted(fromUi)) return yoursScene(); // §PO (DECISIONS 101): the deed ceremony first, then this pays (viaScene)
     const n = parts(), k = state.paid | 0, cost = nextPartCost();
+    if (k === 0) { state.partRamp = rampNow(); state.partCap = capNow(); } // DECISIONS 120: the ramp this range started on
     state.cash -= cost; state.paidTotal = (state.paidTotal || 0) + cost; state.prestigeReadyFired = false;
     const rw = n > 1 ? partReward(k + 1) : 0, pc = rw ? grantPartChest(k + 1, n) : null; // DECISIONS 51: a chest for every part paid (DECISIONS 65: four a range; on 6 parts, 1 and 4 are bare)
     if (k < n - 1) {
@@ -41452,7 +41560,7 @@ a.rr-linkbtn{display:inline-flex;align-items:center;justify-content:center;box-s
       while ((state.paid | 0) < parts() - 1) { const c = nextPartCost(); state.cash -= c; state.paidTotal = (state.paidTotal || 0) + c; state.paid++; L.paidAc = (+L.paidAc || 0) + c; L.stage = state.paid; if (glStageRw(state.paid)) grantPartChest(state.paid, parts()); emit('instalment', { range: rangeId(), part: state.paid, of: parts(), cost: c, light: true }); }
       GLF.force = true; try { return glPay(false); } finally { GLF.force = false; }
     }
-    while ((state.paid | 0) < parts() - 1) { const c = nextPartCost(); state.cash -= c; state.paidTotal = (state.paidTotal || 0) + c; state.paid++; const rw = partReward(state.paid); if (rw) grantPartChest(state.paid, parts()); emit('instalment', { range: rangeId(), part: state.paid, of: parts(), cost: c, reward: rw }); }
+    while ((state.paid | 0) < parts() - 1) { if ((state.paid | 0) === 0) { state.partRamp = rampNow(); state.partCap = capNow(); } const c = nextPartCost(); state.cash -= c; state.paidTotal = (state.paidTotal || 0) + c; state.paid++; const rw = partReward(state.paid); if (rw) grantPartChest(state.paid, parts()); emit('instalment', { range: rangeId(), part: state.paid, of: parts(), cost: c, reward: rw }); }
     return sellRange(false);
   }
   function buyComplete(fromUi) {
@@ -41661,7 +41769,7 @@ a.rr-linkbtn{display:inline-flex;align-items:center;justify-content:center;box-s
     const n = parts(), paid = vis ? (fs ? fs.paid | 0 : 0) : state.paid | 0; if (paid >= n) return null;
     const P = vis ? (fr.price || fr.prestigeAt || Infinity) : sellTarget();
     if (!isNum(P)) return null;
-    const gl = GULLEND.on && glFront(), sh = Math.round(P / n), cost = (k) => (gl ? glStageCost(k, P) : k >= n - 1 ? Math.max(0, Math.round(P) - sh * (n - 1)) : sh), have = Math.max(0, +state.cash || 0); // §GL: the stages
+    const gl = GULLEND.on && glFront(), cost = (k) => (gl ? glStageCost(k, P) : partCostOf(k, P, n, paid, vis ? fr.id : rangeId())), /* DECISIONS 120: the ramp's shares */ have = Math.max(0, +state.cash || 0); // §GL: the stages
     let need = 0, k = paid; for (; k < n; k++) { need += cost(k); if (need > have + 1e-9) break; }
     if (gl) { let left = 0; for (let j = paid; j < n; j++) left += cost(j); need = Math.max(need, Math.min(left, (GLC_().tillFloor || 0) * P)); } // §GL: never less than a sixth of the price (one of today's 6 parts: Ben 17 Nov)
     return { room: Math.max(0, need - have), part: Math.min(k, n - 1) + 1, n };
@@ -41741,13 +41849,16 @@ a.rr-linkbtn{display:inline-flex;align-items:center;justify-content:center;box-s
     rec.ranges = [{ id: rangeId(), here: true }].concat(own.filter((id) => id !== rangeId()).map((id) => ({ id, share: per, cash: Math.floor(rec.cash * per / pm) })));
     return rec;
   }
-  let pendingAway = null, awayCardOpen = false;
+  let pendingAway = null, awayCardOpen = false; const AWAYWAIT = QS.get('awaywait') !== '0';
   /** show (or queue) the card; it waits for the game screen and for no other modal */
   function showAwayCard(rec) {
     if (!rec) return false;
     if (rec.gift === undefined) rec.gift = rec.onscreen ? null : giftRoll(rec.sec); // §OG gifts on the doorstep: decided once a return (the card shows it; no popup of its own)
     if (!(rec.cash > 0 || rec.buys.length || rec.fireflies > 0 || rec.over > 0 || rec.gift)) return false;
     if (mode !== 'game' || modal || sheet || awayCardOpen) { pendingAway = rec; return false; }
+    // 10 Dec (the game review: a "New here" card drawn over this card; its OK hit the card below, only Collect cleared both): while a
+    // help card or any other window (the School, Town) is up, this one waits and tries again each second (?awaywait=0: as before)
+    if (AWAYWAIT && layout.root && (layout.root.querySelector('.rh-card') || [...layout.root.querySelectorAll('[aria-modal="true"]')].some((e) => e.getClientRects().length))) { pendingAway = rec; setTimeout(() => { if (pendingAway === rec) { pendingAway = null; showAwayCard(rec); } }, 1000); return false; }
     pendingAway = null; awayCardOpen = true;
     const T = (k, fb, v) => tx('away.' + k, fb, v), rm = reducedMotion() || prefersReduced();
     const timeTxt = awayTimeText(rec.sec), capNote = !rec.desktop && !rec.onscreen && rec.sec > rec.capH * 3600 + 1 ? T('capped', 'Beetles stop after {n} h. Longer shifts in the clubhouse.', { n: rec.capH }) : '';
@@ -41758,7 +41869,7 @@ a.rr-linkbtn{display:inline-flex;align-items:center;justify-content:center;box-s
     if (rec.chests > 0) rows.push(`<div class="rr-awayrow"><span>${esc(T('chests', 'Chests waiting'))}</span><b>${rec.chests}</b></div>`);
     // the till (DECISIONS 39): what the beetles made past the part you're saving for, shown and not paid
     const till = rec.over > 0 && rec.till ? rec.till : null;
-    if (till) rows.push(`<div class="rr-awayrow rr-tillrow" data-till><span>${esc(T('tillRow', 'Not paid: the till was full'))}</span><b>${esc(fmt(rec.over))}</b></div>`);
+    if (till) rows.push(`<div class="rr-awayrow rr-tillrow" data-till><span>${esc(T('tillRow', 'Over the till, not paid'))}</span><b>${esc(fmt(rec.over))}</b></div>`);
     const tillNote = till ? T('tillNote', 'Away pay stops once you can pay part {k}/{n}.', { k: till.part, n: till.n }) : '';
     const rangesTxt = rec.ranges.map((r) => r.here ? rangeShort(r.id) : tx('away.rangeShare', '{name} +{n}%', { name: rangeShort(r.id), n: Math.round((r.share || 0) * 100) })).join(' · ');
     const how = rec.onscreen ? T('onscreen', 'The range kept running while you were away.') : rec.desktop ? T('desktop', 'The range kept running while the window was hidden.') : rec.live ? T('mixed', 'Part of it at full pace, the rest at {n}% while the game slept.', { n: Math.round(rec.eff * 100) }) : T('rate', 'Your beetles worked at {n}% pace.', { n: Math.round(rec.eff * 100) });
@@ -41774,7 +41885,7 @@ a.rr-linkbtn{display:inline-flex;align-items:center;justify-content:center;box-s
     sfx('special_ball', { volume: 0.5, pitch: 2 });
     emit('awayCard', { gift: rec.gift ? rec.gift.id : null, cash: rec.cash, sec: Math.round(rec.sec), balls: rec.balls, fireflies: rec.fireflies, chests: rec.chests, buys: rec.buys.length, ranges: rec.ranges.map((r) => r.id), eff: rec.eff, capH: rec.capH, desktop: rec.desktop, onscreen: !!rec.onscreen, over: till ? rec.over : 0, tillPart: till ? till.part : 0 });
     const gd = rec.gift && giftDef(rec.gift.id); if (gd) ogSfx('chest_sparkle', null, { volume: 0.35 });
-    announce(T('title', 'While you were away') + '. ' + T('acorns', 'Acorns') + ' +' + fmt(rec.cash) + (till ? '. ' + T('tillRow', 'Not paid: the till was full') + ' ' + fmt(rec.over) + '. ' + tillNote : '') + (gd ? '. ' + tx('gifts.row', 'From {who}: {item}', { who: giftWho(gd), item: giftItem(gd) }) + '. ' + giftNote(gd) : ''));
+    announce(T('title', 'While you were away') + '. ' + T('acorns', 'Acorns') + ' +' + fmt(rec.cash) + (till ? '. ' + T('tillRow', 'Over the till, not paid') + ' ' + fmt(rec.over) + '. ' + tillNote : '') + (gd ? '. ' + tx('gifts.row', 'From {who}: {item}', { who: giftWho(gd), item: giftItem(gd) }) + '. ' + giftNote(gd) : ''));
     return true;
   }
   /** Collect: coins fly from the button to the wallet (a few DOM coins on the compositor; none under reduced motion) */
@@ -48140,7 +48251,7 @@ body.rr-body{margin:0;background:var(--rr-bg);height:100vh;height:100dvh;overflo
 .rr-gshelf .rr-og-cell{justify-content:center;align-items:flex-end;background:none;border-radius:0;border-bottom:5px solid #7d5636;box-shadow:0 2px 0 #4b3226;min-height:56px;padding:4px 2px 3px}
 .rr-gshelf .rr-og-cell[aria-pressed=true]{box-shadow:0 2px 0 #4b3226,inset 0 0 0 2px #f2c641}
 .rr-gshelf .rr-og-cell img{width:36px;max-height:44px}
-.rr-awayrow.rr-tillrow{background:transparent;border:2px dashed var(--rr-line)}.rr-awayrow.rr-tillrow b{color:var(--rr-text2);text-decoration:line-through}
+.rr-awayrow.rr-tillrow{background:transparent;border:2px dashed var(--rr-line)}.rr-awayrow.rr-tillrow b{color:var(--rr-text2);text-decoration:line-through}.rr-awayrow.rr-tillrow{padding:3px 10px;font-size:calc(13px*var(--rr-fs));opacity:.8}/* 10 Dec (the game review): what you didn't get reads smaller than what you did */
 .rr-modal .rr-awayhow.rr-awaytill{color:var(--rr-text)}
 .rr-awayrow.big b{font-family:var(--rr-font-head);font-weight:600;font-size:calc(26px*var(--rr-fs));color:var(--rr-gold)}
 .rr-modal .rr-awayhow,.rr-modal .rr-awayranges,.rr-modal .rr-awayledger{font-size:calc(14px*var(--rr-fs));color:var(--rr-text2);margin:4px 0}
@@ -48944,6 +49055,7 @@ body.rr-body{margin:0;background:var(--rr-bg);height:100vh;height:100dvh;overflo
     if (treeHere() && add > 0 && n0 > 0) for (const id of ['tb2', 'tb1']) { const m = Math.round(add * was[id] / n0); for (let j = 0; j < m; j++) { extra += upCost(id); setLvl(id, lvl(id) + 1); } }
     return { extra, undo: () => { setLvl('tb1', was.tb1); setLvl('tb2', was.tb2); } };
   }
+  const GUSARRIVE = QS.get('gusarrive') !== '0';
   function computeGusPick() {
     const G = B.shopHint || { reachSec: 120, milestoneBias: 0.5, sideBuyFrac: 0.05 };
     if (!B.rateModel || mode !== 'game') return { pick: null, side: [] };
@@ -48978,7 +49090,11 @@ body.rr-body{margin:0;background:var(--rr-bg);height:100vh;height:100dvh;overflo
     if (GUSNEAR) { const ng = goalNearGear(), g = ng && cands.find((c) => c.kind === 'gear' && c.id === ng.id); if (g && g.cost <= state.cash && !(owe > 0 && g.cost > spare)) return { pick: { kind: g.kind, id: g.id, cost: g.cost, name: g.name }, side: [], firm: true }; }
     if (!sc.length) return { pick: any || ((need > 0 || owe > 0) && cands.length) ? { kind: 'save', id: rangeId(), cost: nextPartCost(), name: buyBtnLabel() } : null, side: [] };
     const best = sc.reduce((a, b) => (b.s > a.s ? b : a));
-    const miles = sc.filter((x) => x.c.mile && x.s >= G.milestoneBias * best.s).sort((a, b) => a.c.cost - b.c.cost);
+    // DECISIONS 120 'gusarrive' (?gusarrive=0 = before; the game review, 10 Dec: at Oakridge his card spent the float on twenty
+    // number rows, 3 bays, 0 beetles): for the first arriveSec of a range you've just reached (not Mudbank), he rebuilds the
+    // field first: any milestone (beetles, bays, the next gear, a first level) within arriveBias of the best, cheapest first
+    const arriving = GUSARRIVE && (state.rangeIdx | 0) > 0 && (state.rangeIdx | 0) === (state.frontier | 0) && !visiting() && !(state.paid | 0) && !state.freeRoam && !(state.tour | 0) && (state.visitT || 0) < (G.arriveSec || 600);
+    const miles = sc.filter((x) => x.c.mile && x.s >= (arriving ? G.arriveBias || 0.2 : G.milestoneBias) * best.s).sort((a, b) => a.c.cost - b.c.cost);
     // variety (DECISIONS 33): among items within varietyBand of the best value per acorn, the one bought least recently
     const band = G.varietyBand || 0, seen = (c) => gusRecent[c.kind + ':' + c.id] || 0;
     const pick = miles[0] ? miles[0].c : sc.filter((x) => x.s >= (1 - band) * best.s).sort((a, b) => seen(a.c) - seen(b.c) || b.s - a.s)[0].c;
@@ -49726,6 +49842,7 @@ body.rr-body{margin:0;background:var(--rr-bg);height:100vh;height:100dvh;overflo
   // (at most every 8 s), with a soft chime when it turns ready from not ready (at most every 20 s). Less motion: the green
   // border only. Never on the first HUD pass of a visit (n < 0) or while a sheet covers the bar.
   const SPING = { ready: null, n: -1, t: -1e9, ts: -1e9 };
+  const SHOPSAVE = QS.get('shopsave') !== '0';
   function shopPing(sb, ready, n) {
     const was = SPING.ready, wn = SPING.n; SPING.ready = ready; SPING.n = ready ? n : 0;
     if (!ready || was === null || mode !== 'game' || sheet) return;
@@ -49897,6 +50014,13 @@ body.rr-body{margin:0;background:var(--rr-bg);height:100vh;height:100dvh;overflo
       sb.classList.remove('rr-gus');
       const frac = cb ? clamp(state.cash / Math.max(1, cb.cost), 0, 1) : 0;
       setW(sb.querySelector('.fill'), Math.round(frac * 100) + '%');
+      // 10 Dec (the game review, Oakridge: the button said "12 upgrades ready" with a red 14 while Gus's card inside said "save up"):
+      // while Gus would save for the next part, the button says so, isn't "ready" and has no count (?shopsave=0: as before)
+      const gsv = SHOPSAVE && !state.freePlay && !state.freeRoam && !visiting() && gusCardOn() && (() => { const g = gusPick().pick; return !!(g && g.kind === 'save'); })();
+      if (sb.classList.contains('rr-gussave') !== gsv) sb.classList.toggle('rr-gussave', gsv);
+      if (gsv) { sb.classList.remove('ready'); setW(sb.querySelector('.fill'), Math.round(clamp(state.cash / Math.max(1, nextPartCost()), 0, 1) * 100) + '%'); shopPing(sb, false, 0);
+        const nx = tx('hud.gusSave', 'Gus would save: {name}', { name: buyBtnLabel() }), ne0 = sb.querySelector('[data-b=next]'); if (ne0 && ne0.textContent !== nx) ne0.textContent = nx; }
+      else {
       const ready = cb && frac >= 1; sb.classList.toggle('ready', !!ready);
       // subtitle explains itself (owner: "why does it say Posh Buckets?"): how many are ready, or what's next and when
       let nReady = 0;
@@ -49909,6 +50033,7 @@ body.rr-body{margin:0;background:var(--rr-bg);height:100vh;height:100dvh;overflo
       else if (nReady === 1 && cb) nxt = tx('hud.readyOne', 'Ready: {name}', { name: cbName });
       else if (cb) nxt = tx('hud.nextBuy', 'Next: {name}', { name: cbName }) + ' · ' + fmt(cb.cost); // no countdown (owner: never accurate)
       const ne = sb.querySelector('[data-b=next]'); if (ne && ne.textContent !== nxt) ne.textContent = nxt;
+      }
     }
     // the request note: who asked, what to do next, time left (playtest 2026-11-06)
     { const rp = els().req; if (rp) { const rq = mode === 'game' ? world.req : null, gf = rq && world.golfers[rq.bay];
@@ -52115,6 +52240,7 @@ body.rr-body{margin:0;background:var(--rr-bg);height:100vh;height:100dvh;overflo
   // leave at null (null = this build). Then put a fresh { id: 'next', draft: true } on top. A draft never shows.
   const WN_LOG = [
     { id: 'next', at: null, draft: true },
+    { id: '2026-12-11-train27', at: null }, // train 27 (wip/review2-1210, 11 Dec): game review 2: the part ramp (3x, capped 27x; Oakridge 6 parts), Gus on arrival, the credits estimate refit, the six review fixes (DECISIONS 120)
     { id: '2026-12-09-train26', at: null }, // train 26 (wip/fable-polish-1209 + wip/review-fixes-1209, 9 Dec): Fable art polish (Moth & Button front, School crew beetle, gear icon, gold card, lily pads); the game review fixes (goal bar spent stretch, one goal cheer, Gus's shop line, School counts + wording + no jump)
     { id: '2026-12-09-train25', at: null }, // train 25 (wip/old-checks-1208, 9 Dec): a load no longer wipes Your run's start or the School routes; the Journal's here-name readable on the light wood looks; old red checks fixed
     { id: '2026-12-07-train24', at: null }, // train 24 (wip/art-fixes-1206, 7 Dec): the ChatGPT + Gemini + Fable art pass: beetles, rat gear, portraits, hats, club shafts, prop outlines, School icons and windows, Gullhaven's buried balls, Lily's net + heron, Desk stagger (DECISIONS 118)
@@ -54101,7 +54227,15 @@ body.rr-body{margin:0;background:var(--rr-bg);height:100vh;height:100dvh;overflo
   }
   function bindAnnouncer() {
     on('toast', (p) => announce(p && p.text));
-    on('buy', (p) => { if (!p || p.kind === 'gear') return; announce(tx('sr.bought', 'Bought {name}.', { name: p.kind === 'upgrade' ? upName(p.id) + ' ' + tpl(ui('level', 'Lv {n}'), { n: p.level }) : cosName(...String(p.id).split(':')) })); });
+    // 10 Dec (the game review: buying Pip read "Bought Undefined."): every kind of buy has its own name; one without a name says nothing
+    const buyName = (p) => { try {
+      if (p.kind === 'upgrade') return upName(p.id) + ' ' + tpl(ui('level', 'Lv {n}'), { n: p.level });
+      if (p.kind === 'cosmetic') return cosName(...String(p.id).split(':'));
+      if (p.kind === 'helper') return helperName(p.id);
+      if (p.kind === 'asst') { const [a, l] = String(p.id).split(':'); return asstName(a) + (l ? ' · ' + asstLineName(l) + ' ' + tpl(ui('level', 'Lv {n}'), { n: p.level }) : ''); }
+      if (p.kind === 'dodge') return p.id === 'roll' ? ui('dodge', 'Dodge Roll') : dodgeUpName(p.id) + ' ' + tpl(ui('level', 'Lv {n}'), { n: p.level });
+    } catch (e) { /* ignore */ } return ''; };
+    on('buy', (p) => { if (!p || p.kind === 'gear') return; const n = buyName(p); if (n && !/undefined/i.test(n)) announce(tx('sr.bought', 'Bought {name}.', { name: n })); });
     on('gearUp', (p) => announce(tx('sr.gearUp', 'New gear: {name}.', { name: gearName(state.gear) })));
     on('stockEmpty', () => { const n = nowMs(); if (n - (sr.emptyAt || -1e9) > 120000) { sr.emptyAt = n; announce(tx('sr.stockEmpty', 'Ball house is empty. Fetch some balls!')); } }); // 9 Dec (the game review: 29 in 15 min): at most once every 2 min, like Gus's nag
     on('prestigeReady', () => announce(tx('sr.prestigeReady', 'You can sell the range now.')));
@@ -57345,7 +57479,19 @@ body.rr-body{margin:0;background:var(--rr-bg);height:100vh;height:100dvh;overflo
       if (nxt) { e.preventDefault(); e.stopPropagation(); nxt.focus(); setTab(nxt.dataset.rlTab, true); }
     });
     mount('sell', 'sell', els.side.querySelector('[data-rl=sell]'));
+    keepBodyPlace();
     setTab(pickTab(lay), false);
+  }
+  // The Pay part bar and the ticker sit above the list, outside it: when one comes or goes (the ramp's cheap part 1 shows the
+  // bar as your acorns cross its price, and a buy hides it again), the list's box moves and every row with it. Move the
+  // list's scroll by the same amount, so the row under your finger stays put (train 27 gate, test_shop_keeps_place_wide).
+  function keepBodyPlace() {
+    if (typeof ResizeObserver !== 'function') return;
+    const above = [els.side.querySelector('[data-rl=sell]'), els.side.querySelector('[data-rl=ticker]')].filter(Boolean);
+    const body = els.side.querySelector('[data-rl=body]'); if (!body || !above.length) return;
+    const tall = () => above.reduce((n, e) => n + e.getBoundingClientRect().height, 0);
+    let h0 = tall();
+    try { const ro = new ResizeObserver(() => { const h = tall(), d = h - h0; h0 = h; if (Math.abs(d) >= 0.5 && body.scrollTop > 0) body.scrollTop += d; }); for (const e of above) ro.observe(e); } catch (e) { /* ignore */ }
   }
   function setTab(name, user) {
     sideTab = name;
@@ -57812,7 +57958,7 @@ body.rr-body{margin:0;background:var(--rr-bg);height:100vh;height:100dvh;overflo
     if (cur === 'narrow' && E.bar) {
       const sb = E.bar.querySelector('[data-b=shop]');
       if (sb) { let d = sb.querySelector('.rl-shopdot'); if (!d) { d = document.createElement('span'); d.className = 'rl-shopdot'; sb.appendChild(d); }
-        let n = 0; if (root.classList.contains('rl-tight')) { try { n = R.getShop(true).filter((i) => i.kind !== 'cosmetic' && i.affordable).length; } catch (e) { /* ignore */ } }
+        let n = 0; if (root.classList.contains('rl-tight') && !sb.classList.contains('rr-gussave')) { try { n = R.getShop(true).filter((i) => i.kind !== 'cosmetic' && i.affordable).length; } catch (e) { /* ignore */ } }
         const t = n ? String(n) : ''; if (d.textContent !== t) d.textContent = t; }
     }
     timed('goals', renderGoalHosts)(s, false);
@@ -62542,7 +62688,7 @@ button>.rv-tag.rv-foot{top:auto;bottom:-10px;left:0;right:0;margin:0 auto;width:
   /** what Miss Bramble says: a word on the lesson just learned (for a few seconds), else where you stand */
   function schSay(v) {
     if (schCheer && Date.now() - schCheer.at < 6000) return ST('cheer.' + 'abc'[schCheer.k % 3], { a: 'Splendid! {name}, learned.', b: 'Top marks, dear. {name} is yours.', c: 'Well done! That is {name} learned.' }['abc'[schCheer.k % 3]], { name: lessonName(schCheer.id) });
-    return !v.open ? ST('say.closed', 'Lessons start at the next range, dear.') : !v.learned.length && !v.route ? ST('say.first', 'Welcome! Pick a route for this range: its big row costs less.') : v.free > 0 ? (v.free === 1 ? ST('say.waiting1', 'You have a lesson to spend. Take your time.') : ST('say.waiting', 'You have {n} lessons to spend. Take your time.', { n: v.free })) : ST('say.spent', 'All spent. Pay a part and come back for more.');
+    return !v.open ? ST('say.closed', 'Lessons start at the next range, dear.') : !v.learned.length && !v.route ? ST('say.first', 'Welcome! Pick a route for this range: its big row costs less.') : v.free > 0 && v.ready === 0 && v.next ? ST('say.saving', 'Keep that, dear. {name} takes {n}.', { name: lessonName(v.next.id), n: v.next.cost }) : v.free > 0 ? (v.free === 1 ? ST('say.waiting1', 'You have a lesson to spend. Take your time.') : ST('say.waiting', 'You have {n} lessons to spend. Take your time.', { n: v.free })) : ST('say.spent', 'All spent. Pay a part and come back for more.');
   }
   function renderSchool(force) {
     if (!sheet || panel !== 'school') return;
@@ -62589,7 +62735,8 @@ button>.rv-tag.rv-foot{top:auto;bottom:-10px;left:0;right:0;margin:0 auto;width:
   function schoolHTML(v) {
     const sel = v.nodes.find((n) => n.id === schSel) || v.nodes[0], rc = v.retake || {};
     const rLbl = ST('retake', 'Retake lessons') + ' · ' + (rc.cost === 0 ? ST('retakeFree', 'free') : rc.cost == null ? '—' : fmt(rc.cost));
-    let h = `<div class="rt-schtop"><span class="rt-schn"><b class="${v.free ? '' : 'zero'}">${v.free}</b><span class="rt-schst"><span>${esc(v.free === 1 ? ST('spend1', 'lesson to spend') : ST('spendN', 'lessons to spend'))}</span><small>${esc(ST('earned', '{n} earned', { n: v.earned }))}</small></span></span>
+    const saving = !!(v.next && v.free > 0 && v.ready === 0 && !v.next.learned); // 10 Dec: held, but your route's next lesson needs more
+    let h = `<div class="rt-schtop"><span class="rt-schn"><b class="${v.free ? '' : 'zero'}">${v.free}</b><span class="rt-schst"><span>${esc(saving ? (v.free === 1 ? ST('saved1', 'lesson saved') : ST('savedN', 'lessons saved')) : v.free === 1 ? ST('spend1', 'lesson to spend') : ST('spendN', 'lessons to spend'))}</span><small>${esc(saving ? ST('saveFor', '{name} needs {n}', { name: lessonName(v.next.id), n: v.next.cost }) : ST('earned', '{n} earned', { n: v.earned }))}</small></span></span>
       <button type="button" class="rt-btn rt-retake" data-rt-act="retake" aria-disabled="${!rc.can}">${esc(rLbl)}<kbd class="rt-kb" aria-hidden="true">Y</kbd><b class="rr-glyph gY rt-pad" aria-hidden="true">Y</b></button></div>`;
     const just = schJust && Date.now() - schJust.at < 1500 ? schJust.id : null;
     h += '<div class="rt-tree">';

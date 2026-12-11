@@ -14,12 +14,12 @@
   #game{top:env(safe-area-inset-top,0px) !important;bottom:env(safe-area-inset-bottom,0px) !important;left:env(safe-area-inset-left,0px) !important;right:env(safe-area-inset-right,0px) !important}
   #game>#rr-root{height:100% !important}
 }</style>
-<meta name="rr-pwa" content="2026-12-11-c783e3e5-20ebbafd">
-<meta name="rr-pwa-built" content="1796977963">
+<meta name="rr-pwa" content="2026-12-11-b7abfd79-29143575">
+<meta name="rr-pwa-built" content="1797006244">
 
 <meta name="theme-color" content="#1c1410">
 <title>Range Rat</title>
-<meta name="range-rat-build" content="2026-12-11-c783e3e5">
+<meta name="range-rat-build" content="2026-12-11-b7abfd79">
 <meta name="range-rat-unlock" content="full">
 <style>/* Range Rat UI fonts - embedded (base64 woff2, latin subset) so the single-file build works offline.
  * BRIEF s14 (revised 2026-11-25, DECISIONS 95): Atkinson Hyperlegible 400/700 = body text and long readable copy.
@@ -44,10 +44,10 @@ html,body{margin:0;height:100%;background:#1c1410;color:#f3ead2}#game{position:f
 <body>
 <div id="game"></div>
 <script>/* ---- dev build config (build/build.py --dev) ---- */
-window.RR_BUILD = {"devLocked": true, "build": "2026-12-11-c783e3e5", "features": ["feedback", "dev"]};
+window.RR_BUILD = {"devLocked": true, "build": "2026-12-11-b7abfd79", "features": ["feedback", "dev"]};
 </script>
 <script>/* ---- feedback config (build/build.py) ---- */
-window.RR_FEEDBACK_CONFIG = {"endpoint": "https://discord.com/api/webhooks/1564911753525993622/5cSgECN_cza_5BLBWjD0GoB0j8h0n_JIy1CJzBs1miOLsxpP3s_9K9bPQ1prPiEKUhLc", "build": "2026-12-11-c783e3e5", "builtAt": "2026-12-11T08:32:43Z"};
+window.RR_FEEDBACK_CONFIG = {"endpoint": "https://discord.com/api/webhooks/1564911753525993622/5cSgECN_cza_5BLBWjD0GoB0j8h0n_JIy1CJzBs1miOLsxpP3s_9K9bPQ1prPiEKUhLc", "build": "2026-12-11-b7abfd79", "builtAt": "2026-12-11T16:24:04Z"};
 </script>
 <script>/* ---- ui/feedback.js ---- */
 /* Range Rat — ui/feedback.js — PLAYTEST-ONLY "Send feedback" (see PLAYTEST.md).
@@ -10907,6 +10907,14 @@ window.DIALOG = {
             "Written when the next build goes out."
           ]
         },
+        "2026-12-11-train28": {
+          title: "Clearer deposits",
+          items: [
+            "A deposit now says how many balls go back in play, with the Ball Washer's acorns on their own small tag.",
+            "The Pro Shop's window glows warm at night, and you can still see the outfits.",
+            "In town, only one shop is pointed at on your first visit, and a tap no longer leaves a gold ring on a shop."
+          ]
+        },
         "2026-12-11-train27": {
           title: "Steadier ranges",
           items: [
@@ -11467,6 +11475,7 @@ window.DIALOG = {
       tips: "Tips ×{n} +{v}",
       tipMark: "Tip!",
       thisLoad: "+{n} this load",
+      washerPay: "Washer +{n}",
       special: { premium: "Premium!", tour: "Tour ball!", gold: "Gold!", glow: "Glow ball!" }
     },
     toast: {
@@ -11969,8 +11978,9 @@ window.DIALOG = {
       sr: "{name} settings"
     },
     sr: {
-      deposit: "Deposited {n} balls. +{c} acorns.",
-      depositNone: "Deposited {n} balls.",
+      deposit: "{n} balls back in play. +{c} acorns.",
+      depositWash: "{n} balls back in play. Washer +{c} acorns.",
+      depositNone: "{n} balls back in play.",
       bought: "Bought {name}.",
       gearUp: "New gear: {name}.",
       goalDone: "Goal done. Plus {n} acorns.",
@@ -15165,6 +15175,14 @@ window.DIALOG = {
               "Wird geschrieben, wenn der nächste Build erscheint."
             ]
           },
+          "2026-12-11-train28": {
+            title: "Klarere Ablieferungen",
+            items: [
+              "Beim Abliefern siehst du jetzt, wie viele Bälle wieder ins Spiel gehen; die Eicheln vom Ballwascher stehen extra darunter.",
+              "Das Schaufenster des Pro Shops leuchtet nachts warm, und die Kleidung bleibt zu sehen.",
+              "In der Stadt zeigt beim ersten Besuch nur ein Pfeil auf einen Laden, und ein Tippen lässt keinen goldenen Rahmen mehr zurück."
+            ]
+          },
           "2026-12-11-train27": {
             title: "Gleichmäßigere Plätze",
             items: [
@@ -15729,6 +15747,7 @@ window.DIALOG = {
         tips: "Trinkgeld ×{n} +{v}",
         tipMark: "Trinkgeld!",
         thisLoad: "+{n} diese Ladung",
+        washerPay: "Wascher +{n}",
         special: { premium: "Premium!", tour: "Tourball!", gold: "Gold!", glow: "Leuchtball!" }
       },
       toast: {
@@ -16225,8 +16244,9 @@ window.DIALOG = {
         sr: "Optionen: {name}"
       },
       sr: {
-        deposit: "{n} Bälle abgeliefert. +{c} Eicheln.",
-        depositNone: "{n} Bälle abgeliefert.",
+        deposit: "{n} Bälle wieder im Spiel. +{c} Eicheln.",
+        depositWash: "{n} Bälle wieder im Spiel. Wascher +{c} Eicheln.",
+        depositNone: "{n} Bälle wieder im Spiel.",
         bought: "{name} gekauft.",
         gearUp: "Neue Ausrüstung: {name}.",
         goalDone: "Ziel geschafft. Plus {n} Eicheln.",
@@ -19475,6 +19495,14 @@ window.DIALOG = {
               "Se escribirá cuando salga la próxima versión."
             ]
           },
+          "2026-12-11-train28": {
+            title: "Entregas más claras",
+            items: [
+              "Al entregar ves cuántas bolas vuelven al juego, con las bellotas del Lavabolas en su propia etiqueta.",
+              "El escaparate de la Pro Shop brilla cálido de noche y la ropa se sigue viendo.",
+              "En el pueblo, en tu primera visita solo se señala una tienda, y un toque ya no deja un marco dorado."
+            ]
+          },
           "2026-12-11-train27": {
             title: "Campos más parejos",
             items: [
@@ -20039,6 +20067,7 @@ window.DIALOG = {
         tips: "Propinas ×{n} +{v}",
         tipMark: "¡Propina!",
         thisLoad: "+{n} esta carga",
+        washerPay: "Lavabolas +{n}",
         special: { premium: "¡Premium!", tour: "¡Bola de tour!", gold: "¡Oro!", glow: "¡Bola brillante!" }
       },
       toast: {
@@ -20535,8 +20564,9 @@ window.DIALOG = {
         sr: "Ajustes de {name}"
       },
       sr: {
-        deposit: "Entregaste {n} bolas. +{c} bellotas.",
-        depositNone: "Entregaste {n} bolas.",
+        deposit: "{n} bolas de vuelta en juego. +{c} bellotas.",
+        depositWash: "{n} bolas de vuelta en juego. Lavabolas +{c} bellotas.",
+        depositNone: "{n} bolas de vuelta en juego.",
         bought: "Compraste {name}.",
         gearUp: "Equipo nuevo: {name}.",
         goalDone: "Meta cumplida. Más {n} bellotas.",
@@ -23685,6 +23715,14 @@ window.DIALOG = {
               "Escrito quando a próxima versão sair."
             ]
           },
+          "2026-12-11-train28": {
+            title: "Entregas mais claras",
+            items: [
+              "Ao entregar, você vê quantas bolas voltam ao jogo, com as bolotas do Lava-bolinhas numa etiqueta própria.",
+              "A vitrine da Pro Shop brilha quente à noite, e as roupas continuam à vista.",
+              "Na cidade, a primeira visita aponta só para uma loja, e um toque não deixa mais um contorno dourado."
+            ]
+          },
           "2026-12-11-train27": {
             title: "Campos mais equilibrados",
             items: [
@@ -24249,6 +24287,7 @@ window.DIALOG = {
         tips: "Gorjetas ×{n} +{v}",
         tipMark: "Gorjeta!",
         thisLoad: "+{n} nesta carga",
+        washerPay: "Lava-bolinhas +{n}",
         special: { premium: "Premium!", tour: "Torneio!", gold: "Ouro!", glow: "Brilhante!" }
       },
       toast: {
@@ -24745,8 +24784,9 @@ window.DIALOG = {
         sr: "Configurações: {name}"
       },
       sr: {
-        deposit: "Você entregou {n} bolas. +{c} bolotas.",
-        depositNone: "Você entregou {n} bolas.",
+        deposit: "{n} bolas de volta ao jogo. +{c} bolotas.",
+        depositWash: "{n} bolas de volta ao jogo. Lava-bolinhas +{c} bolotas.",
+        depositNone: "{n} bolas de volta ao jogo.",
         bought: "Comprou {name}.",
         gearUp: "Equipamento novo: {name}.",
         goalDone: "Meta cumprida. Mais {n} bolotas.",
@@ -27988,6 +28028,14 @@ window.DIALOG = {
               "下个版本发布时再写。"
             ]
           },
+          "2026-12-11-train28": {
+            title: "存球更清楚",
+            items: [
+              "存球时会显示有多少个球回到球场，洗球器的橡果单独标出。",
+              "专卖店的橱窗夜里亮着暖光，衣服也还看得见。",
+              "第一次进镇时只指向一家店，点一下也不会再留下金色边框。"
+            ]
+          },
           "2026-12-11-train27": {
             title: "更平稳的球场",
             items: [
@@ -28547,6 +28595,7 @@ window.DIALOG = {
         tips: "小费 ×{n} +{v}",
         tipMark: "小费！",
         thisLoad: "这一篓 +{n}",
+        washerPay: "洗球器 +{n}",
         special: { premium: "高级球！", tour: "巡回赛球！", gold: "金球！", glow: "荧光球！" }
       },
       toast: {
@@ -29043,8 +29092,9 @@ window.DIALOG = {
         sr: "{name}设置"
       },
       sr: {
-        deposit: "存球{n}个。加{c}橡果。",
-        depositNone: "存球{n}个。",
+        deposit: "{n}个球回到球场。加{c}橡果。",
+        depositWash: "{n}个球回到球场。洗球器加{c}橡果。",
+        depositNone: "{n}个球回到球场。",
         bought: "已购买{name}。",
         gearUp: "新工具：{name}。",
         goalDone: "目标达成。加{n}橡果。",
@@ -31838,6 +31888,7 @@ window.DIALOG = {
   const dc3On = (k) => !!(feel.declutter3 && feel.declutter3[k]);
   { const q = QS.get('juice'); if (q === '0' || q === '1') feel.juice.on = q === '1'; } // §JU: ?juice=0 the feel before
   const juiceOn = () => !!(feel.juice && feel.juice.on);
+  const DEPCHIP = QS.get('depchip') !== '0'; // the deposit's acorns on their own chip, named (the game review, 9 Dec); ?depchip=0: "+26 balls +7.8" as before
   { const q = QS.get('mix'); if (q === '0' || q === '1') feel.mix.on = q === '1'; } // §MX: ?mix=0 the sound before
   const mixOn = () => !!(feel.mix && feel.mix.on);
   { const q = QS.get('beetlethin'); if (q === '0' || q === '1') feel.mix.dropThin = q === '1'; } // §MX: beetle drops thinned (on; ?beetlethin=0 before)
@@ -32760,9 +32811,16 @@ a.rr-linkbtn{display:inline-flex;align-items:center;justify-content:center;box-s
         // §JU: the number a beat after the house lets go and a little higher, so the gulp and its dust read first (on a phone the
         // load's number sat right over the house)
         const ly = J ? hy - 10 : hy + 6, sayLoad = () => {
-        if (p.cash > 0 && dc3On('load')) { // the calm late game (DECISIONS 67): the rat's load is the one big number, "+X this load"
+        if (p.cash > 0 && dc3On('load') && !DEPCHIP) { // the calm late game (DECISIONS 67): the rat's load is the one big number, "+X this load"
           const [pre, suf] = (tx('fx.thisLoad', '+{n} this load').split('{n}').concat(['']));
           fx.popup(pre + fmt(p.cash) + suf, hx + 44, ly, { chip: !p.full, color: '#f2c641', big: true, huge: p.full, roll: { to: p.cash, prefix: pre, suffix: suf } });
+        } else if (p.cash > 0 && DEPCHIP) { // the game review (9 Dec): "+7.8 this load" ("+26 balls +7.8" before DECISIONS 67) read as the whole load being worth
+          // 7.8 acorns. The load is its balls, back in play (that's what keeps the golfers paying): the one big line. The acorns are
+          // the Washer's share (or a lost ball's), named on a small acorn chip under it
+          { const [bp, bs] = tx('fx.balls', '+{n} balls').split('{n}').concat(['']); // the balls count up, as the load's number always has (the feel gate's roll)
+            fx.popup(txt, hx + 44, ly, { chip: !p.full, color: '#fffaee', big: true, huge: p.full, roll: p.count > 1 ? { to: p.count, prefix: bp, suffix: bs } : null }); }
+          const [pre, suf] = (p.wash > 0 && !(p.bonus > 0) ? tx('fx.washerPay', 'Washer +{n}') : '+{n}').split('{n}').concat(['']);
+          if (fmt(p.cash) !== '0') fx.popup(pre + fmt(p.cash) + suf, hx + 44, ly + (p.full ? 24 : 17), { chip: true, small: true, color: '#f2c641', money: true }); // the acorn icon says what it is (a roll would drop it); never a "+0" (DECISIONS 99)
         } else fx.popup(p.cash > 0 ? txt + '  +' + fmt(p.cash) : txt, hx + 44, ly, { chip: !p.full, color: p.cash > 0 ? '#f2c641' : '#fffaee', big: true, huge: p.full, roll: p.cash > 0 ? { to: p.cash, prefix: txt + '  +' } : null });
         }; if (J) setTimeout(sayLoad, 160); else sayLoad();
         if (feel.shake.deposit) fx.shake((p.full ? feel.shake.depositFull : feel.shake.deposit) * (0.6 + big * 0.4));
@@ -35602,11 +35660,11 @@ a.rr-linkbtn{display:inline-flex;align-items:center;justify-content:center;box-s
     else { state.stats.deposits++; if (wasFull) state.stats.fullHopperDeposits++; if (count > (state.stats.bestLoad | 0)) state.stats.bestLoad = count; } // §RS: the biggest load in one trip
     const h = world.house, dp = at || dropoffXY();
     const asst = !!(robot && robot.asst); // Pip (DECISIONS 48): no popups, his card counts it
-    emit('deposit', { count, cash, by: asst ? robot.asst : robot ? 'robot' : 'player', full: wasFull, crate: !!at });
+    emit('deposit', { count, cash, wash, bonus, by: asst ? robot.asst : robot ? 'robot' : 'player', full: wasFull, crate: !!at });
     if (!robot) { sfx('whiff', { pitch: -6, volume: 0.5 }); if (!hooks.onDeposit) depositPayoffSfx(count, cash, false, wasFull); } // DECISIONS 42: a soft whoosh now; the thud + coins land with the payoff (hooks.onDeposit's tEnd)
     else if (asst) sfx('pickup', { pitch: -2, volume: 0.3 });
     else if (dropHeard()) { sfx('robot_beep', mixO({ volume: 0.5 })); if (cash > 0) { if (juiceOn() && sfxHas('coin_tink')) sfx('coin_tink', { pitch: 2, volume: 0.3 }); else sfx('cash', { volume: 0.35 }); } } // §JU: a beetle's drop whispers (the rat's own deposit keeps the ding)
-    fire('onDeposit', { x: dp.x, y: dp.y, count, cash, byPlayer: !robot, asst, full: wasFull, house: h, player: world.player, types: types.sort(() => Math.random() - 0.5) });
+    fire('onDeposit', { x: dp.x, y: dp.y, count, cash, wash, bonus, byPlayer: !robot, asst, full: wasFull, house: h, player: world.player, types: types.sort(() => Math.random() - 0.5) });
     if (!robot) { trigger('firstDeposit'); goalProgress('deposit'); }
     if (state.stock > 0 && world.stockEmpty) { world.stockEmpty = false; emit('stockRestored', { stock: state.stock }); }
   }
@@ -36401,11 +36459,15 @@ a.rr-linkbtn{display:inline-flex;align-items:center;justify-content:center;box-s
    *  while it's up (ui/firsts.js: a town: id, the Tailor's, or a pointer at the town / one of its buildings); the rest wait */
   const FR_TOWN_DOM = { town: 1, agent: 1, tailor: 1, club: 1 };
   const frTownOk = (e) => !!e && (String(e.id).startsWith('town:') || e.id === 'tailor' || e.town === true || !!(e.point && FR_TOWN_DOM[e.point.dom]));
+  /** the game review (9 Dec): the agent glowed with its arrow (the first visit, ui/town.js litKey) while Gus pointed at the Pro
+   *  Shop, two ways at once. While the street lights a building, a line pointing at another one waits */
+  const frLitElse = (e) => { const T = W.RANGE_RAT_TOWN, d = e.point && e.point.dom; if (!d || d === 'town' || !FR_TOWN_DOM[d] || !T) return false; const l = T.lit || ''; return !!l && l !== d; };
   function frNext(F, c) {
     let best = null, be = null; const town = !!(W.RANGE_RAT_TOWN && W.RANGE_RAT_TOWN.showing);
     for (const q of F.q) {
       const e = FR_().byId[q.id]; if (!e || (frOff() && !e.core) || (e.range && e.range !== c.range)) continue;
       if (town && !frTownOk(e)) continue;
+      if (town && frLitElse(e)) continue; // the street lights one building on a first visit: a pointer at another one waits
       if (e.live && !frTry(e.live, c, frCtx[q.id])) continue; // dormant: waits for the next occurrence
       if (e.on === 'shopRow' && (!frShopSideOpen() || !frShopHere(e))) continue; // Ben (2026-11-06): a new shop item is explained in the Shop, not on the range
       if (!best || frPrio(e) > frPrio(be)) { best = q; be = e; }
@@ -52240,6 +52302,7 @@ body.rr-body{margin:0;background:var(--rr-bg);height:100vh;height:100dvh;overflo
   // leave at null (null = this build). Then put a fresh { id: 'next', draft: true } on top. A draft never shows.
   const WN_LOG = [
     { id: 'next', at: null, draft: true },
+    { id: '2026-12-11-train28', at: null }, // train 28 (wip/review-left, 11 Dec): game review 1's leftovers: the deposit's balls + the Washer's chip, the Pro Shop's lit window, one pointer in town, no tap ring (DECISIONS 121)
     { id: '2026-12-11-train27', at: null }, // train 27 (wip/review2-1210, 11 Dec): game review 2: the part ramp (3x, capped 27x; Oakridge 6 parts), Gus on arrival, the credits estimate refit, the six review fixes (DECISIONS 120)
     { id: '2026-12-09-train26', at: null }, // train 26 (wip/fable-polish-1209 + wip/review-fixes-1209, 9 Dec): Fable art polish (Moth & Button front, School crew beetle, gear icon, gold card, lily pads); the game review fixes (goal bar spent stretch, one goal cheer, Gus's shop line, School counts + wording + no jump)
     { id: '2026-12-09-train25', at: null }, // train 25 (wip/old-checks-1208, 9 Dec): a load no longer wipes Your run's start or the School routes; the Journal's here-name readable on the light wood looks; old red checks fixed
@@ -54242,7 +54305,7 @@ body.rr-body{margin:0;background:var(--rr-bg);height:100vh;height:100dvh;overflo
     on('stun', () => announce(tx('sr.stunned', 'Bonked by a ball!')));
     // a11y 2026-11-14: your own drop-off at the ball house said what it paid (a sighted player sees "+10 balls +45"; a screen
     // reader heard nothing). Yours only (beetles / Pip deposit all the time), at most one every SR_DEPOSIT_MS
-    on('deposit', (p) => { if (!p || p.by !== 'player' || !(p.count > 0)) return; const n = nowMs(); if (n - sr.depAt < SR_DEPOSIT_MS) return; sr.depAt = n; announce(fmt(p.cash || 0) === '0' ? tx('sr.depositNone', 'Deposited {n} balls.', { n: fmt(p.count) }) : tx('sr.deposit', 'Deposited {n} balls. +{c} acorns.', { n: fmt(p.count), c: fmt(p.cash || 0) })); }); // never a "+0 acorns" (the Fable review; DECISIONS 99)
+    on('deposit', (p) => { if (!p || p.by !== 'player' || !(p.count > 0)) return; const n = nowMs(); if (n - sr.depAt < SR_DEPOSIT_MS) return; sr.depAt = n; announce(fmt(p.cash || 0) === '0' ? tx('sr.depositNone', '{n} balls back in play.', { n: fmt(p.count) }) : p.wash > 0 && !(p.bonus > 0) ? tx('sr.depositWash', '{n} balls back in play. Washer +{c} acorns.', { n: fmt(p.count), c: fmt(p.cash || 0) }) : tx('sr.deposit', '{n} balls back in play. +{c} acorns.', { n: fmt(p.count), c: fmt(p.cash || 0) })); }); // the game review (9 Dec): the small figure is the Washer's share, said so // never a "+0 acorns" (the Fable review; DECISIONS 99)
     on('hopperFull', () => { const n = nowMs(); if (n - sr.hopAt > 30000) { sr.hopAt = n; announce(tx('sr.hopperFull', 'Hopper full. Head to the ball house.')); } });
     on('dialog', (p) => { if (p && p.kind === 'bubble' && p.text) announce(tx('sr.says', '{name}: {n}', { name: tx('dialog.gus', 'Gus'), n: p.text })); });
   }
@@ -60572,7 +60635,7 @@ button>.rv-tag.rv-foot{top:auto;bottom:-10px;left:0;right:0;margin:0 auto;width:
  * hidden tab or under a building's sheet). Desk mode: no town (a toast). All the town's pixel art (the street, shop fronts,
  * sprites, life's stamps) is drawn through a pixel buffer, one canvas call a picture (pixG), and a backdrop once drawn is
  * kept per look (bgMemo): a grade change or a new passer-by costs a few hundred canvas calls at most, not thousands.
- * API: window.RANGE_RAT_TOWN = { open(at), close(), toggle(), openAgent(), showing, panel, isOpen(k), iconURL(s), hooks,
+ * API: window.RANGE_RAT_TOWN = { open(at), close(), toggle(), openAgent(), showing, panel, lit (the building the first visit lights), isOpen(k), iconURL(s), hooks,
  *   signs(), state(), sync(), residents() (the assistants who'll have houses: DECISIONS 48, later phase), name(), passBy() }.
  */
 (function () {
@@ -60931,6 +60994,8 @@ button>.rv-tag.rv-foot{top:auto;bottom:-10px;left:0;right:0;margin:0 auto;width:
   }
   /** §TD a drawn front at scale s: its glass lit (litW 1 warm, 2 a candle's glow) or dark at night, the shop window
    *  shuttered when closed, the rest graded to the hour (outline and lights left alone, as painter() does) */
+  const SHOW_LIT = ['#a0703f', '#7d5636', '#4b3226'], SHOW_CANDLE = ['#7d5636', '#4b3226', '#4b3226']; // a lit display window's back, top to bottom
+  const SHOWLIT = (() => { try { return new URLSearchParams(location.search).get('showlit') !== '0'; } catch (e) { return true; } })(); // ?showlit=0: the flat lit display as before
   function drawnFacade(kind, s, open, mode, litW) {
     const sp = drawnSpr(kind), src = sp && sprCanvas('townfront_' + kind); if (!src) return null;
     const F = FAC[kind], k = Math.max(1, sp.res | 0), w = src.width, h = src.height, t = D.createElement('canvas'); t.width = w; t.height = h;
@@ -60940,12 +61005,19 @@ button>.rv-tag.rv-foot{top:auto;bottom:-10px;left:0;right:0;margin:0 auto;width:
     const L = (i) => d[i * 4] * 0.3 + d[i * 4 + 1] * 0.59 + d[i * 4 + 2] * 0.11;
     for (const wn of WINS[kind] || []) {
       const lightUp = litW === 1 || litW === 2, dark = mode === 'night' && !lightUp;
-      const shut = !open && wn.shop && wn.id === 'shop';
+      const shut = !open && wn.shop && wn.id === 'shop', showcase = wn.dark && wn.id === 'shop' && SHOWLIT;
       const x0 = wn.x * k, y0 = wn.y * k, x1 = Math.min(w, (wn.x + wn.w) * k), y1 = Math.min(h, (wn.y + wn.h) * k), cx = (x0 + x1 - 1) >> 1, cy = (y0 + y1 - 1) >> 1;
       for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) {
         const i = y * w + x; if (d[i * 4 + 3] < 128) continue;
         if (shut) { put(i, ((y - wn.y * k) >> 1) % 2 ? '#a6968b' : '#80848e'); keep[i] = 0; continue; }
         const l = L(i), glass = wn.dark ? l < (wn.glassL || 70) : l > 120;
+        if (lightUp && showcase) { // the game review (9 Dec): lit, the display went one flat pale block and the outfits vanished
+          if (x === x0 || x === x1 - 1 || y === y0 || y === y1 - 1) continue; // the frame
+          const back = glass && d[i * 4] >= d[i * 4 + 2]; // the window's own dark brown (a navy or grey item stays a dark shape)
+          if (back) { const f = (y - y0 - 1) / Math.max(1, y1 - y0 - 3), R3 = litW === 1 ? SHOW_LIT : SHOW_CANDLE; put(i, R3[f < 0.2 ? 0 : f < 0.55 ? 1 : 2]); } // a warm room behind the goods, its lamp up top
+          else { const c = hex(litW === 1 ? '#f2c641' : '#e8892c'); for (let j = 0; j < 3; j++) d[i * 4 + j] = Math.min(255, Math.round(d[i * 4 + j] * 0.85 + c[j] * 0.25)); keep[i] = 1; } // the goods keep their own colours, warmed and lit
+          continue;
+        }
         if (lightUp && wn.shop && !glass) { const c = hex(litW === 1 ? '#f2c641' : '#e8892c'); for (let j = 0; j < 3; j++) d[i * 4 + j] = Math.round(d[i * 4 + j] * 0.6 + c[j] * 0.4); keep[i] = 1; continue; } // Fable 5 Dec: the display reads as things in a lit window, not holes
         if (!glass) continue;
         if (lightUp && (x === x0 || x === x1 - 1 || y === y0 || y === y1 - 1)) continue; // keep the frame
@@ -60955,7 +61027,7 @@ button>.rv-tag.rv-foot{top:auto;bottom:-10px;left:0;right:0;margin:0 auto;width:
       }
     }
     const G = GRADE[mode];
-    if (G) { const gc = hex(G[0]); for (let i = 0; i < w * h; i++) { if (keep[i] || d[i * 4 + 3] < 128 || L(i) < 24) continue; const a = Math.min(0.85, G[1] + (mode === 'night' && L(i) > 190 ? 0.15 : 0)); for (let j = 0; j < 3; j++) d[i * 4 + j] = Math.round(d[i * 4 + j] * (1 - a) + gc[j] * a); } } // a white wall darkens more at night (Fable 5 Dec)
+    if (G) { const gc = hex(G[0]); for (let i = 0; i < w * h; i++) { if (keep[i] || d[i * 4 + 3] < 128 || L(i) < 24) continue; const a = Math.min(0.85, G[1] + (mode === 'night' && L(i) > 190 ? (SHOWLIT ? 0.27 : 0.15) : 0)); for (let j = 0; j < 3; j++) d[i * 4 + j] = Math.round(d[i * 4 + j] * (1 - a) + gc[j] * a); } } // a white wall darkens more at night (Fable 5 Dec; the game review 9 Dec: the Pro Shop's upstairs still stood pale by its neighbours)
     q.putImageData(im, 0, 0);
     const c = D.createElement('canvas'); c.width = F.w * s; c.height = F.h * s; const g = c.getContext('2d'); g.imageSmoothingEnabled = false;
     g.drawImage(t, 0, 0, w, h, 0, 0, F.w * s, F.h * s); return c;
@@ -61027,6 +61099,10 @@ button>.rv-tag.rv-foot{top:auto;bottom:-10px;left:0;right:0;margin:0 auto;width:
   }
   /** the Pro Shop came before the agent (opened early): the first visit lights it, and Gus points at it */
   const earlyShop = () => isOpen('tailor') && !isOpen('agent');
+  /** the building the street lights (a glow + an arrow) on a first visit: the agent (the trial's last part), or the Pro Shop when
+   *  it opened early (nothing else lit). Gus's first-time pointers wait while it's another building's turn (ui/firsts.js: the
+   *  game review, 9 Dec: the agent glowed while Gus pointed at the Pro Shop, two ways at once) */
+  function litKey() { const st = R && R.state, t = TS(); if (!st || !t) return ''; return isOpen('agent') ? (!t.seen.agent && !st.freeRoam ? 'agent' : '') : earlyShop() && !t.seen.tailor ? 'tailor' : ''; }
   /** parts paid on the range you're buying (a visit keeps that range's parts in its stash) */
   function frontierPaid(st) {
     const f = st.frontier | 0; if ((st.rangeIdx | 0) === f) return st.paid | 0;
@@ -61121,6 +61197,7 @@ button>.rv-tag.rv-foot{top:auto;bottom:-10px;left:0;right:0;margin:0 auto;width:
 @media (hover:hover){#rr-town.rt-hov .rt-bld:not(.dim):hover .rt-fac img{filter:brightness(1.07) drop-shadow(2px 0 0 var(--rr-gold)) drop-shadow(-2px 0 0 var(--rr-gold)) drop-shadow(0 2px 0 var(--rr-gold)) drop-shadow(0 -2px 0 var(--rr-gold))}#rr-town.rt-hov .rt-bld:not(.dim):hover .rt-tag{outline:2px solid var(--rr-gold);outline-offset:1px}} /* Ben's 25 Nov notes 41: hover shows the gold outline, like a selected building (mouse only; ?townhover=0: the faint brightening) */
 #rr-town .rt-bld:focus-visible .rt-fac img,#rr-town .rt-bld.rt-kfocus .rt-fac img{filter:drop-shadow(2px 0 0 var(--rr-gold)) drop-shadow(-2px 0 0 var(--rr-gold)) drop-shadow(0 2px 0 var(--rr-gold)) drop-shadow(0 -2px 0 var(--rr-gold))}
 #rr-town .rt-bld:focus-visible .rt-tag{outline:3px solid var(--rr-gold);outline-offset:1px}
+#rr-root.rr-tin:not(.rt-kn) #rr-town .rt-bld:not(.hl):not(.rt-kfocus):focus-visible .rt-fac img{filter:none}#rr-root.rr-tin:not(.rt-kn) #rr-town .rt-bld:focus-visible .rt-tag{outline:none} /* a touch screen: the street opens with focus on its first shop, and no ring on it until a key (rt-kn: keyNav) (the game review, 9 Dec: the agent looked picked, like a pad's focus; WebKit ignores focusVisible) */
 #rr-town .rt-bld.hl .rt-fac img{filter:drop-shadow(2px 0 0 var(--rr-gold)) drop-shadow(-2px 0 0 var(--rr-gold)) drop-shadow(0 2px 0 var(--rr-gold)) drop-shadow(0 -2px 0 var(--rr-gold)) drop-shadow(0 0 8px rgba(242,198,65,.7))}
 #rr-town .rt-arrow{position:absolute;left:50%;top:-26px;width:0;height:0;margin-left:-14px;border-left:14px solid transparent;border-right:14px solid transparent;border-top:18px solid var(--rr-gold);filter:drop-shadow(0 2px 0 #2a1c16);animation:rt-bob 1s ease-in-out infinite;pointer-events:none}
 @keyframes rt-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
@@ -61823,8 +61900,8 @@ button>.rv-tag.rv-foot{top:auto;bottom:-10px;left:0;right:0;margin:0 auto;width:
     const s = stats(), t = TS(), st = R.state, rs = RANGES(), clk = clockNow(), mode = clk.mode, night = mode === 'night';
     const sv = schV(), allK = sv ? BLD.concat('school') : BLD; // §S: the School, while it's on
     const plates = allK.map((k) => { const p = plate(k, s); return k + (p.lock ? 'L' : 'O') + p.d + (t.fresh[k] ? 'N' : ''); }).join('|');
-    // the first visit's glow + arrow: the agent (the trial's last part), or the Pro Shop when it opened early (nothing else lit)
-    const hl = isOpen('agent') ? (!t.seen.agent && !st.freeRoam ? 'agent' : '') : earlyShop() && !t.seen.tailor ? 'tailor' : '', rid = (rs[st.rangeIdx | 0] || {}).id || 'muni';
+    // the first visit's glow + arrow (litKey)
+    const hl = litKey(), rid = (rs[st.rangeIdx | 0] || {}).id || 'muni';
     const sig = [w, h, layClass(), plates, hl, rid, mode, ratSwap(), (W.DIALOG && W.DIALOG.locale) || '', rm() ? 1 : 0, root.classList.contains('rr-large') ? 1 : 0].join('#');
     if (!force && sig === sceneSig) return; sceneSig = sig; hookFonts();
     const street = sc.querySelector('[data-rt=street]'), road = sc.querySelector('[data-rt=road]'), bl = sc.querySelector('[data-rt=blds]');
@@ -61878,7 +61955,7 @@ button>.rv-tag.rv-foot{top:auto;bottom:-10px;left:0;right:0;margin:0 auto;width:
     drawStreet(road.querySelector('.rt-bg'), S, rid, mode);
     placeRat(false);
     try { lifeSetup(S, rid, mode, clk); } catch (e) { /* the street stands without its life */ }
-    if (focusK) { const f = bl.querySelector(`[data-bld="${focusK}"]`); if (f) try { f.focus({ preventScroll: true }); } catch (e) { /* ignore */ } }
+    if (focusK) { const f = bl.querySelector(`[data-bld="${focusK}"]`); if (f) try { f.focus({ preventScroll: true, focusVisible: ring() }); } catch (e) { /* ignore */ } }
     if (sv) bellCheck();
   }
   /** the rat on the pavement under the shop you last went into (walks there: transform only, then nothing runs) */
@@ -62431,7 +62508,7 @@ button>.rv-tag.rv-foot{top:auto;bottom:-10px;left:0;right:0;margin:0 auto;width:
     sceneSig = ''; renderChrome(true); renderScene(true); // the header and footer first: the street fits what's left
     try { R.syncInert && R.syncInert(); } catch (e) { /* ignore */ }
     const first = at && at !== 'street' ? null : ov.querySelector('.rt-bld:not(.dim)') || ov.querySelector('.rt-bld');
-    if (first) try { first.focus({ preventScroll: true }); } catch (e) { /* ignore */ }
+    if (first) try { first.focus({ preventScroll: true, focusVisible: ring() }); } catch (e) { /* ignore */ } // no gold ring on a tap's visit (the game review, 9 Dec)
     startTick(); ambSchedule(true);
     if (at && at !== 'street') enter(at);
     try { R.announce && R.announce(T('kicker', 'Town') + ': ' + townName()); } catch (e) { /* ignore */ }
@@ -62860,7 +62937,7 @@ button>.rv-tag.rv-foot{top:auto;bottom:-10px;left:0;right:0;margin:0 auto;width:
   }
   function onKey(e) {
     if (!e.__rrPad && !keyNav && !/^(Shift|Control|Alt|Meta)/.test(e.key || '')) { // a real key: script focus shows its ring (ring()), and so does the button a click left focused
-      keyNav = true; const a = D.activeElement;
+      keyNav = true; if (root) root.classList.add('rt-kn'); const a = D.activeElement;
       if (a && sheet && sheet.contains(a) && a.matches && !a.matches(':focus-visible')) try { a.focus({ preventScroll: true, focusVisible: true }); } catch (er) { /* ignore */ }
     }
     if (!inited || !R || R.mode !== 'game' || e.ctrlKey || e.metaKey || e.altKey) return;
@@ -62934,7 +63011,7 @@ button>.rv-tag.rv-foot{top:auto;bottom:-10px;left:0;right:0;margin:0 auto;width:
     const prevClose = L.closePanels && L.closePanels.bind(L);
     if (prevClose) L.closePanels = function () { closePanel(true); return prevClose.apply(L, arguments); };
     W.addEventListener('keydown', onKey, true);
-    W.addEventListener('pointerdown', () => { keyNav = false; }, true); // a click or a tap: no focus ring until the next key (ring())
+    W.addEventListener('pointerdown', () => { keyNav = false; if (root) root.classList.remove('rt-kn'); }, true); // a click or a tap: no focus ring until the next key (ring())
     D.addEventListener('visibilitychange', () => { if (D.hidden) lifeStop(); else lifeKick(); }); // town life: no frames in a hidden tab
     try { new MutationObserver(() => ensureHudBtn()).observe(E.hud, { childList: true }); } catch (e) { /* ignore */ }
     try { if (E.bar) new MutationObserver(() => { if (schV()) badgeSync(); }).observe(E.bar, { childList: true }); } catch (e) { /* ignore */ } // §S: the bar rebuilt, its badge back
@@ -62954,7 +63031,7 @@ button>.rv-tag.rv-foot{top:auto;bottom:-10px;left:0;right:0;margin:0 auto;width:
     /** the town hides the whole field (phone / duo; wide keeps the rat corner): the engine skips drawing it (perf) */
     covers: () => showing && lastLay !== 'wide',
     open: (at) => open(at || 'street'), close: () => close(), toggle, openAgent: () => (showing ? (openPanel('agent'), true) : open('agent')),
-    get showing() { return showing; }, get panel() { return panel; }, isOpen, iconURL, signs, name: townName,
+    get showing() { return showing; }, get panel() { return panel; }, get lit() { return showing ? litKey() : ''; }, isOpen, iconURL, signs, name: townName,
     state() { const t = TS(); return t ? JSON.parse(JSON.stringify(t)) : null; },
     /** what's open, now (the engine's events do this: a part paid, a chest opened, a load...; tests, QA) */
     sync() { sync(); return isOpen('tailor') || isOpen('agent'); },

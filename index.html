@@ -14,12 +14,12 @@
   #game{top:env(safe-area-inset-top,0px) !important;bottom:env(safe-area-inset-bottom,0px) !important;left:env(safe-area-inset-left,0px) !important;right:env(safe-area-inset-right,0px) !important}
   #game>#rr-root{height:100% !important}
 }</style>
-<meta name="rr-pwa" content="2026-12-12-16d98cac-0e9d7723">
-<meta name="rr-pwa-built" content="1797074031">
+<meta name="rr-pwa" content="2026-12-13-d5af484f-0ccfdaa7">
+<meta name="rr-pwa-built" content="1797184659">
 
 <meta name="theme-color" content="#1c1410">
 <title>Range Rat</title>
-<meta name="range-rat-build" content="2026-12-12-16d98cac">
+<meta name="range-rat-build" content="2026-12-13-d5af484f">
 <meta name="range-rat-unlock" content="full">
 <style>/* Range Rat UI fonts - embedded (base64 woff2, latin subset) so the single-file build works offline.
  * BRIEF s14 (revised 2026-11-25, DECISIONS 95): Atkinson Hyperlegible 400/700 = body text and long readable copy.
@@ -44,10 +44,10 @@ html,body{margin:0;height:100%;background:#1c1410;color:#f3ead2}#game{position:f
 <body>
 <div id="game"></div>
 <script>/* ---- dev build config (build/build.py --dev) ---- */
-window.RR_BUILD = {"devLocked": true, "build": "2026-12-12-16d98cac", "features": ["feedback", "dev"]};
+window.RR_BUILD = {"devLocked": true, "build": "2026-12-13-d5af484f", "features": ["feedback", "dev"]};
 </script>
 <script>/* ---- feedback config (build/build.py) ---- */
-window.RR_FEEDBACK_CONFIG = {"endpoint": "https://discord.com/api/webhooks/1564911753525993622/5cSgECN_cza_5BLBWjD0GoB0j8h0n_JIy1CJzBs1miOLsxpP3s_9K9bPQ1prPiEKUhLc", "build": "2026-12-12-16d98cac", "builtAt": "2026-12-12T11:13:51Z"};
+window.RR_FEEDBACK_CONFIG = {"endpoint": "https://discord.com/api/webhooks/1564911753525993622/5cSgECN_cza_5BLBWjD0GoB0j8h0n_JIy1CJzBs1miOLsxpP3s_9K9bPQ1prPiEKUhLc", "build": "2026-12-13-d5af484f", "builtAt": "2026-12-13T17:57:39Z"};
 </script>
 <script>/* ---- ui/feedback.js ---- */
 /* Range Rat — ui/feedback.js — PLAYTEST-ONLY "Send feedback" (see PLAYTEST.md).
@@ -7439,6 +7439,24 @@ window.SPRITES = {
     tune: { B: [[[0, 4, 6], [6, 2, 2], [8, 0, 8]], [[0, 5, 4], [4, 9, 4], [8, 12, 8]], [[0, 16, 6], [6, 14, 2], [8, 12, 8]], [[0, 10, 4], [4, 7, 4], [8, 2, 8]]] },
     progs: { A: [C(0, '69'), C(10, '69'), C(7, 'm7'), C(5, 'maj9')], B: [C(9, 'm9'), C(2, 'm7'), C(5, 'maj7'), C(7, 'm7')],
       C: [C(5, 'm6'), C(0, 'add9'), C(8, 'maj9'), C(10, 'sus2')] } }));
+  // Last Bucket Home. A 12-bar D-major conversation between vibraphone and clarinet.
+  // The borrowed minor fourth in bar 8 leads to the last walk back to the house.
+  track('last_bucket_home', 'muni', 'night', 'Last Bucket Home', sib('muni', {
+    key: 50, bpm: 68, swing: 0.54, nightSong: true, drums: 'drag', lead: 'vibes', leadOct: 12,
+    lead2: 'clarinet', lead2Level: 0.68, level: 1.12, form: ['A', 'B', 'C'], hook: null,
+    progs: {
+      A: [C(5, 'maj9'), C(4, 'm7'), C(2, 'm9'), [C(7, '7sus'), C(7, '13')]],
+      B: [C(0, 'maj9'), C(9, 'm9'), C(5, 'maj9'), C(5, 'm6')],
+      C: [C(4, 'm7'), [C(9, 'm7'), C(2, '9')], [C(2, 'm7'), C(7, '13')], C(0, '69')]
+    },
+    tune: {
+      A: [[[2, 7, 2], [4, 11, 4], [10, 9, 2], [12, 7, 4]], [[0, 4, 8], [12, 2, 3]],
+          [[2, 5, 2], [4, 9, 5], [10, 7, 2], [12, 5, 4]], [[0, 2, 6], [8, 4, 6]]],
+      B: [[[0, 7, 2], [2, 11, 4], [6, 14, 2], [8, 16, 6]], [[0, 14, 4], [6, 11, 2], [8, 9, 6]],
+          [[2, 7, 2], [4, 11, 4], [10, 9, 2], [12, 7, 4]], [[0, 10, 6], [8, 9, 3], [12, 7, 3]]],
+      C: [[[0, 4, 5], [6, 7, 2], [8, 9, 6]], [[0, 7, 4], [6, 4, 2], [8, 6, 6]],
+          [[0, 5, 4], [4, 2, 4], [8, 4, 3], [12, 2, 2], [14, -1, 2]], [[0, 0, 10], [10, 7, 2], [12, 9, 3]]]
+    } }));
   // Oakridge County Club: brushed jazz (ride, brushes, the hat foot, a feathered kick), felt piano, upright, clarinet, the oak
   track('oakridge_tea_break', 'county', 'day', 'Oakridge Tea Break');
   track('acorns_at_eleven', 'county', 'day', 'Acorns at Eleven', sib('county', { // Bb major, a bouncy two-beat at 116
@@ -7592,6 +7610,14 @@ window.SPRITES = {
     this.sd = 60 / this.bpm / 4;
     this.spb = (!song && cfg.spb) || 16; // 16th steps per bar (12 = 6/8)
     this.form = song ? null : (night && !cfg.nightForm && !cfg.nightSong ? NIGHT_FORM : cfg.form);
+    // A normal night lasts 50 s. Keep complete four-bar phrases, with a turnaround
+    // before dawn even at winter tempo. Firefly Bays and the album keep their full forms.
+    if (tr && night && !cfg.nightForm && !RANGE_TRACKS[theme].allNight) {
+      var phraseSec = 4 * this.spb * this.sd;
+      if (this.form.length * phraseSec > 47) {
+        this.form = phraseSec * 3 <= 47 ? ['A', 'B', 'C'] : ['A', 'B'];
+      }
+    }
     this.bars = song ? song.intro.length + song.loop.length : this.form.length * 4;
     this.step = 0; this.next = t0; this.stopAt = Infinity; this.dead = false;
     this.phr = {};
@@ -8425,7 +8451,7 @@ window.SPRITES = {
   }
 
   // ---- range ambience one-shots (quiet, low-passed, randomised; levels sit well under the music)
-  function brookBubble(t, dest) { var f = rnd(420, 1150); blip(t, 'sine', f, 0.004, rnd(0.005, 0.012), rnd(0.025, 0.05), dest, f * rnd(1.25, 1.6), 0.035); }
+  function brookBubble(t, dest) { var f = rnd(420, 1150); blip(t, 'sine', f, 0.004, rnd(0.002, 0.0048), rnd(0.025, 0.05), dest, f * rnd(1.25, 1.6), 0.035); }
   function sparrow(t, dest) {
     var n = 2 + Math.floor(Math.random() * 3), f0 = rnd(3000, 3700), lp = filt('lowpass', 4600, 0.6, dest);
     for (var i = 0; i < n; i++) { var tt = t + i * rnd(0.09, 0.14), f = f0 * rnd(0.92, 1.1); blip(tt, 'sine', f, 0.004, 0.006, 0.045, lp, f * (i === n - 1 ? 0.78 : 1.18), 0.04); }
@@ -8455,7 +8481,7 @@ window.SPRITES = {
     }
   }
   function plip(t, dest) { var f = rnd(650, 1000); blip(t, 'sine', f, 0.002, 0.009, 0.06, dest, f * 2, 0.03); }
-  function cricket(t, f, dest) { for (var i = 0; i < 3; i++) blip(t + i * 0.032, 'sine', f * rnd(0.99, 1.01), 0.003, 0.0055, 0.016, dest); }
+  function cricket(t, f, dest) { for (var i = 0; i < 3; i++) blip(t + i * 0.032, 'sine', f * rnd(0.99, 1.01), 0.003, 0.00275, 0.016, dest); }
   function teacup(t, dest) { var f = rnd(2700, 3100); blip(t, 'sine', f, 0.001, 0.006, 0.18, dest); blip(t, 'sine', f * 1.62, 0.001, 0.003, 0.09, dest); blip(t + rnd(0.12, 0.2), 'sine', f * 1.04, 0.001, 0.003, 0.12, dest); }
   function shipBell(t, dest) { var f = rnd(520, 560); bell(t, f, 0.05, dest, 2.2); bell(t + 1.15, f, 0.035, dest, 2.2); } // a buoy bell far out in the bay
 
@@ -10113,13 +10139,13 @@ window.DIALOG = {
     { speaker: 'gus', trigger: 'hopperFull', text: "Hopper's full. Can't carry any more, can you?" },
     { speaker: 'gus', trigger: 'hopperFull', text: "Take 'em to the ball house, top left. Go on, scamper." },
 
-    { speaker: 'gus', trigger: 'firstDeposit', text: "Lovely. Balls in the house means golfers keep paying." },
+    { speaker: 'gus', trigger: 'firstDeposit', text: "First pay! Keep filling the house and you could own it all." },
 
     { speaker: 'gus', trigger: 'stockLow', text: "Stock's running dry. No balls, no swings, no acorns." },
 
     { speaker: 'gus', trigger: 'canAffordUpgrade', text: "You've a few acorns. Open the shop and treat yourself." },
 
-    { speaker: 'gus', trigger: 'shopIntro', text: "You've enough for a bigger hopper. Have a look in the shop.", textPad: "You've enough for a bigger hopper. Y opens the shop." }, // the shop introduction (playtest round 3 notes 16 + 17)
+    { speaker: 'gus', trigger: 'shopIntro', text: "Fancy a Retriever Tube? You can save for it in the shop.", textPad: "Save for a Retriever Tube? Y opens the shop." }, // the shop introduction (playtest round 3 notes 16 + 17)
 
     { speaker: 'gus', trigger: 'shopIntroLate', text: "That's the shop. Spend your acorns in there." },
 
@@ -10380,6 +10406,7 @@ window.DIALOG = {
         washboard_wellies: "Washboard Wellies",
         tea_chest_waltz: "Tea-Chest Waltz",
         muddy_midnight: "Muddy Paws at Midnight",
+        last_bucket_home: "Last Bucket Home",
         mud_flats_moon: "Moon over the Mud Flats"
       },
       intro: [
@@ -10392,7 +10419,7 @@ window.DIALOG = {
     county: {
       name: "Oakridge County Club",
       short: "Oakridge",
-      tease: "Somewhere with a very big tree…",
+      tease: "One gust and your balls are in the hedge.",
       music: "Brushed jazz swing",
       tracks: {
         oakridge_tea_break: "Oakridge Tea Break",
@@ -11211,6 +11238,16 @@ window.DIALOG = {
             "Written when the next build goes out."
           ]
         },
+        "2026-12-13-train30": {
+          "title": "From hired paw to owner",
+          "items": [
+            "Meet the beetles and collect range deeds in Journal.",
+            "Look for the red seam on Ball No. 1. Its trips count in the Journal.",
+            "Watch Night Shift on your return, or collect straight away.",
+            "Your rat scoops and unloads. Ordinary balls stay white, and the tractor pulls from a little closer.",
+            "The field draws less often while idle. Earnings keep ticking."
+          ]
+        },
         "2026-12-12-train29": {
           title: "Golfers on the move",
           items: [
@@ -11822,6 +11859,7 @@ window.DIALOG = {
       gusPick: "Gus's pick",
       nextRangeLock: "Opens at the next range.",
       stagedLock: "Opens later this visit.",
+      resume: "Resume spending",
       gearSaved: "Saved toward it",
       gearHopper: "Hopper {n}",
       gearSpeed: "speed {n}",
@@ -11894,6 +11932,8 @@ window.DIALOG = {
         lights: "Golfers play on at night, and pay more",
         robotspeed: "Beetles scuttle {p}% faster",
         robotspeedTop: "Beetles already run at top speed here",
+        basketAt: "{n} balls per beetle at level {l}",
+        basketSame: "This crew still carries {n} balls",
         robotcap: "Beetles carry {b} balls instead of {a}",
         robotmagnet: "Beetles spot balls {p}% further off",
         tips: "A tip ball every {b} pickups, not {a}",
@@ -12068,7 +12108,7 @@ window.DIALOG = {
       }
     },
     dialog: {
-      giftBeetle: "Found this clockwork beetle in the shed. It fetches balls.", giftBeetle2: "It works while you work. More of them in the shop.", gus: "Gus", next: "tap ▸", nextClick: "click ▸", nextKey: "Enter ▸" },
+      giftBeetle: "Meet Nutmeg. This clockwork beetle fetches balls.", giftBeetle2: "It works while you work. More of them in the shop.", gus: "Gus", next: "tap ▸", nextClick: "click ▸", nextKey: "Enter ▸" },
     // launch intro (ui/intro.js): under the Wallace Labs logo. The studio name itself is never translated.
     intro: { presents: "presents" },
     title: {
@@ -13181,6 +13221,8 @@ window.DIALOG = {
         "jars": "{n} jars",
         "chests": "Chests waiting",
         "capped": "Beetles stop after {n} h. Longer Shifts helps.",
+        ready: "Ready · {part}",
+        details: "Earnings and limits",
         "tillRow": "Over the till, not paid",
         "tillNote": "Away pay stops once you can pay part {k}/{n}.",
         "desktop": "The range kept running while the window was hidden.",
@@ -14335,6 +14377,32 @@ window.DIALOG = {
   merge(D, {
     "text": {
       "moments2": { "on": "On to {name}" }, // the trial stays at Mudbank after the ceremony (DECISIONS 108 s)
+      "crew": {
+        "title": "Deeds & crew",
+        "owned": "{n} of {m} ranges owned",
+        "goal": "{range} · {n}/{m} paid",
+        "solo": "One rat. One job. Save up to buy the place.",
+        "night": "Night Shift",
+        "replay": "Replay",
+        "forSale": "For sale",
+        "one": "Ball No. 1",
+        "find": "Bring an ordinary ball home to mark it.",
+        "record": "{n} returns · Last home with {who}",
+        "first": "First trip back with {who}",
+        "toast_muni": "I hired you to pick up balls. Now you own the mud.",
+        "toast_county": "Even the oak’s yours. The squirrel pays no rent.",
+        "toast_resort": "You own the pond. The frogs want a meeting.",
+        "toast_neon": "All those lights. I remember your first bucket.",
+        "toast_links": "I hired one rat. You lit the whole coast.",
+        "sketch0": "{name} sends a little love back with the ball.",
+        "sketch1": "{name} hums all the way home.",
+        "sketch2": "{name} takes the bouncy route.",
+        "sketch3": "{name} almost drops it. Almost.",
+        "bio0": "Blows a kiss after a good delivery.",
+        "bio1": "Hums a little tune on the way out.",
+        "bio2": "Celebrates with a hop and a star.",
+        "bio3": "Nearly loses the last ball. Every time."
+      },
       "first2": {
         "collect": "Collect {n} balls, then bring them back",
         "bring": "Bring them to the ball house",
@@ -14518,10 +14586,10 @@ window.DIALOG = {
       { speaker: 'gus', trigger: 'firstPickup', text: "Na bitte. Lauf über einen Ball, schon ist er im Korb." },
       { speaker: 'gus', trigger: 'hopperFull', text: "Korb voll. Mehr passt nicht rein, was?" },
       { speaker: 'gus', trigger: 'hopperFull', text: "Bring sie zum Ballhaus, oben links. Na los, flitz." },
-      { speaker: 'gus', trigger: 'firstDeposit', text: "Schön. Bälle im Haus heißt: Die Golfer zahlen weiter." },
+      { speaker: 'gus', trigger: 'firstDeposit', text: "Erster Lohn! Füll das Haus, dann kaufst du den Platz." },
       { speaker: 'gus', trigger: 'stockLow', text: "Der Vorrat wird knapp. Keine Bälle, keine Eicheln." },
       { speaker: 'gus', trigger: 'canAffordUpgrade', text: "Ein paar Eicheln hast du. Ab in den Laden, gönn dir was." },
-      { speaker: 'gus', trigger: 'shopIntro', text: "Reicht für einen größeren Korb. Schau mal in den Laden.", textPad: "Reicht für einen größeren Korb. Y: Laden." }, // the shop introduction (playtest round 3 notes 16 + 17)
+      { speaker: 'gus', trigger: 'shopIntro', text: "Lust auf ein Ballsammelrohr? Im Laden kannst du dafür sparen.", textPad: "Auf ein Ballsammelrohr sparen? Y öffnet den Laden." }, // the shop introduction (playtest round 3 notes 16 + 17)
       { speaker: 'gus', trigger: 'shopIntroLate', text: "Das ist der Laden. Da gibst du deine Eicheln aus." },
       { speaker: 'gus', trigger: 'menuPause', text: "Lass dir Zeit. Ich halt die Uhr an, nur dieses eine Mal." }, // the first open of a big panel (round 4 tester T4)
       { speaker: 'gus', trigger: 'menuPause', text: "Sonst läuft's weiter. Nichts geht verloren: Bälle warten." },
@@ -14753,6 +14821,7 @@ window.DIALOG = {
           washboard_wellies: "Waschbrett und Gummistiefel",
           tea_chest_waltz: "Teekisten-Walzer",
           muddy_midnight: "Matschpfoten um Mitternacht",
+          last_bucket_home: "Der letzte Eimer",
           mud_flats_moon: "Mond über dem Watt"
         },
         intro: [
@@ -14763,7 +14832,7 @@ window.DIALOG = {
         sellLine: "Mudbank kaufen? Bisschen traurig. Eher erleichtert."
       },
       county: {
-        tease: "Irgendwo mit einem sehr großen Baum…",
+        tease: "Ein Windstoß und die Bälle landen in der Hecke.",
         music: "Jazz-Swing mit Besen",
         tracks: {
           oakridge_tea_break: "Teepause in Oakridge",
@@ -15490,7 +15559,17 @@ window.DIALOG = {
               "Wird geschrieben, wenn der nächste Build erscheint."
             ]
           },
-          "2026-12-12-train29": {
+          "2026-12-13-train30": {
+          "title": "Ein eigener Platz",
+          "items": [
+            "Im Journal findest du Käfer und Urkunden.",
+            "Ball Nr. 1 hat eine rote Naht. Seine Reisen stehen im Journal.",
+            "Schau die Nachtschicht an oder kassiere gleich.",
+            "Die Ratte sammelt und lädt ab. Normale Bälle bleiben weiß. Der Traktor zieht etwas kürzer.",
+            "Im Leerlauf sinkt die Bildrate. Du verdienst weiter."
+          ]
+        },
+        "2026-12-12-train29": {
             title: "Golfer unterwegs",
             items: [
               "Golfer gehen jetzt zu ihrem Abschlagplatz und warten in der Schlange, jeder mit seiner eigenen Golftasche.",
@@ -16105,6 +16184,7 @@ window.DIALOG = {
         gusPick: "Gus' Tipp",
         nextRangeLock: "Öffnet auf der nächsten Range.",
         stagedLock: "Öffnet später bei diesem Besuch.",
+        resume: "Wieder ausgeben",
         gearSaved: "Dafür gespart",
         gearHopper: "Korb {n}",
         gearSpeed: "Tempo {n}",
@@ -16177,6 +16257,8 @@ window.DIALOG = {
           lights: "Golfer spielen nachts weiter und zahlen mehr",
           robotspeed: "Käfer krabbeln {p}% schneller",
           robotspeedTop: "Käfer laufen hier schon Höchsttempo",
+          basketAt: "Ab Stufe {l} trägt jeder Käfer {n} Bälle",
+          basketSame: "Dieses Team trägt weiter {n} Bälle",
           robotcap: "Käfer tragen {b} Bälle statt {a}",
           robotmagnet: "Käfer finden Bälle {p}% weiter weg",
           tips: "Ein Trinkgeldball alle {b} Bälle statt {a}",
@@ -16350,7 +16432,7 @@ window.DIALOG = {
         }
       },
       dialog: {
-        giftBeetle: "Hab den Aufziehkäfer im Schuppen gefunden. Er holt Bälle.", giftBeetle2: "Er schuftet, während du schuftest. Mehr davon im Laden.", gus: "Gus", next: "weiter ▸", nextClick: "weiter ▸", nextKey: "Enter ▸" },
+        giftBeetle: "Das ist Nutmeg. Der Aufziehkäfer holt Bälle.", giftBeetle2: "Er schuftet, während du schuftest. Mehr davon im Laden.", gus: "Gus", next: "weiter ▸", nextClick: "weiter ▸", nextKey: "Enter ▸" },
       intro: { presents: "präsentiert" },
       title: {
         play: "Spielen",
@@ -17379,6 +17461,8 @@ window.DIALOG = {
         "jars": "{n} Gläser",
         "chests": "Truhen warten",
         "capped": "Käfer stoppen nach {n} Std. Längere Schichten helfen.",
+        ready: "Bereit · {part}",
+        details: "Einnahmen und Grenzen",
         "tillRow": "Über der Kasse, nicht gezahlt",
         "tillNote": "Weg-Lohn endet, sobald du Rate {k}/{n} zahlen kannst.",
         "desktop": "Die Range lief weiter, während das Fenster verborgen war.",
@@ -18690,6 +18774,32 @@ window.DIALOG = {
   merge(D.locales["de"], {
     "text": {
       "moments2": { "on": "Weiter nach {name}" }, // the trial stays at Mudbank after the ceremony (DECISIONS 108 s)
+      "crew": {
+        "title": "Urkunden & Team",
+        "owned": "{n} von {m} Plätzen gehören dir",
+        "goal": "{range} · {n}/{m} bezahlt",
+        "solo": "Eine Ratte, ein Job. Spar für den Platz.",
+        "night": "Nachtschicht",
+        "replay": "Nochmal",
+        "forSale": "Zu verkaufen",
+        "one": "Ball Nr. 1",
+        "find": "Bring einen normalen Ball heim, um ihn zu markieren.",
+        "record": "{n} Rückgaben · Zuletzt mit {who}",
+        "first": "Erste Rückkehr mit {who}",
+        "toast_muni": "Eben noch Bälle gesammelt. Jetzt gehört dir der Matsch.",
+        "toast_county": "Auch die Eiche gehört dir. Das Eichhörnchen zahlt nichts.",
+        "toast_resort": "Dein Teich. Die Frösche wollen reden.",
+        "toast_neon": "All die Lichter. Weißt du noch, dein erster Eimer?",
+        "toast_links": "Eine Ratte erhellt die ganze Küste.",
+        "sketch0": "{name} schickt einen Kuss mit.",
+        "sketch1": "{name} summt bis nach Hause.",
+        "sketch2": "{name} hüpft zurück.",
+        "sketch3": "{name} verliert ihn fast. Fast.",
+        "bio0": "Wirft dir ein Küsschen zu.",
+        "bio1": "Summt auf dem Rückweg.",
+        "bio2": "Hüpft vor Freude.",
+        "bio3": "Verliert fast den letzten Ball. Jedes Mal."
+      },
       "first2": {
         "collect": "Sammle {n} Bälle und bring sie zurück",
         "bring": "Bring sie zum Ballhaus",
@@ -18812,10 +18922,10 @@ window.DIALOG = {
       { speaker: 'gus', trigger: 'firstPickup', text: "Eso es. Pasa por encima de una bola y va directa al cesto." },
       { speaker: 'gus', trigger: 'hopperFull', text: "Cesto lleno. No te cabe ni una más, ¿eh?" },
       { speaker: 'gus', trigger: 'hopperFull', text: "A la caseta de bolas, arriba a la izquierda. Anda, corre." },
-      { speaker: 'gus', trigger: 'firstDeposit', text: "Estupendo. Si hay bolas en la caseta, los golfistas pagan." },
+      { speaker: 'gus', trigger: 'firstDeposit', text: "¡Tu primer sueldo! Llena la caseta y podrás comprar el campo." },
       { speaker: 'gus', trigger: 'stockLow', text: "Se agotan las existencias. Sin bolas, ni golpes ni bellotas." },
       { speaker: 'gus', trigger: 'canAffordUpgrade', text: "Ya tienes unas bellotas. Abre la tienda y date un gusto." },
-      { speaker: 'gus', trigger: 'shopIntro', text: "Te llega para un cesto más grande. Echa un ojo a la tienda.", textPad: "Te llega para un cesto más grande. Pulsa Y: tienda." }, // the shop introduction (playtest round 3 notes 16 + 17)
+      { speaker: 'gus', trigger: 'shopIntro', text: "¿Quieres un tubo recogebolas? Puedes ahorrar para él en la tienda.", textPad: "¿Ahorramos para el tubo? Pulsa Y para abrir la tienda." }, // the shop introduction (playtest round 3 notes 16 + 17)
       { speaker: 'gus', trigger: 'shopIntroLate', text: "Esa es la tienda. Ahí gastas tus bellotas." },
       { speaker: 'gus', trigger: 'menuPause', text: "Tómate tu tiempo. Paro el reloj, solo esta vez." }, // the first open of a big panel (round 4 tester T4)
       { speaker: 'gus', trigger: 'menuPause', text: "Normalmente sigue. No se pierde nada: las bolas esperan." },
@@ -19063,6 +19173,7 @@ window.DIALOG = {
           washboard_wellies: "Tabla de lavar y botas de agua",
           tea_chest_waltz: "Vals del baúl de té",
           muddy_midnight: "Patas de barro a medianoche",
+          last_bucket_home: "El último cubo",
           mud_flats_moon: "Luna sobre el lodazal"
         },
         intro: [
@@ -19075,7 +19186,7 @@ window.DIALOG = {
       county: {
         name: "Club de Campo El Robledal",
         short: "El Robledal",
-        tease: "En algún lugar con un árbol muy grande…",
+        tease: "Una ráfaga y las bolas acaban en el seto.",
         music: "Swing de jazz con escobillas",
         tracks: {
           oakridge_tea_break: "Hora del té en El Robledal",
@@ -19821,7 +19932,17 @@ window.DIALOG = {
               "Se escribirá cuando salga la próxima versión."
             ]
           },
-          "2026-12-12-train29": {
+          "2026-12-13-train30": {
+          "title": "Tu propio campo",
+          "items": [
+            "Conoce a los escarabajos y reúne escrituras en el diario.",
+            "Busca la costura roja de la bola n.º 1. El diario cuenta sus viajes.",
+            "Mira el turno de noche o cobra al instante.",
+            "La rata recoge y descarga. Las bolas normales siguen blancas. El tractor atrae desde algo más cerca.",
+            "En reposo se dibujan menos cuadros. Sigues ganando."
+          ]
+        },
+        "2026-12-12-train29": {
             title: "Golfistas en marcha",
             items: [
               "Los golfistas ahora caminan hasta su puesto y esperan en la cola, cada uno con su propia bolsa de golf.",
@@ -20436,6 +20557,7 @@ window.DIALOG = {
         gusPick: "La elección de Gus",
         nextRangeLock: "Se abre en el próximo campo.",
         stagedLock: "Se abre más adelante en esta visita.",
+        resume: "Volver a gastar",
         gearSaved: "Ahorrado para ello",
         gearHopper: "Cesto {n}",
         gearSpeed: "velocidad {n}",
@@ -20508,6 +20630,8 @@ window.DIALOG = {
           lights: "Siguen jugando de noche, y pagan más",
           robotspeed: "Escarabajos un {p}% más rápidos",
           robotspeedTop: "Los escarabajos ya van a tope aquí",
+          basketAt: "{n} bolas por escarabajo en el nivel {l}",
+          basketSame: "Este equipo sigue llevando {n} bolas",
           robotcap: "Los escarabajos llevan {b} bolas en vez de {a}",
           robotmagnet: "Ven las bolas un {p}% más lejos",
           tips: "Una bola de propina cada {b} bolas, no {a}",
@@ -20681,7 +20805,7 @@ window.DIALOG = {
         }
       },
       dialog: {
-        giftBeetle: "Encontré este escarabajo de cuerda. ¡Te trae bolas!", giftBeetle2: "Trabaja mientras tú trabajas. Hay más en la tienda.", gus: "Gus", next: "pulsa ▸", nextClick: "haz clic ▸", nextKey: "Enter ▸" },
+        giftBeetle: "Este es Nutmeg, el escarabajo que te trae bolas.", giftBeetle2: "Trabaja mientras tú trabajas. Hay más en la tienda.", gus: "Gus", next: "pulsa ▸", nextClick: "haz clic ▸", nextKey: "Enter ▸" },
       intro: { presents: "presenta" },
       title: {
         play: "Jugar",
@@ -21626,6 +21750,8 @@ window.DIALOG = {
         "jars": "{n} tarros",
         "chests": "Cofres esperando",
         "capped": "Los escarabajos paran a las {n} h. Mira Turnos largos.",
+        ready: "Ya puedes pagar · {part}",
+        details: "Ganancias y límites",
         "tillRow": "Por encima de la caja, sin cobrar",
         "tillNote": "Fuera dejas de ganar al poder pagar la parte {k}/{n}.",
         "desktop": "El campo siguió en marcha con la ventana oculta.",
@@ -22937,6 +23063,32 @@ window.DIALOG = {
   merge(D.locales["es"], {
     "text": {
       "moments2": { "on": "Rumbo a {name}" }, // the trial stays at Mudbank after the ceremony (DECISIONS 108 s)
+      "crew": {
+        "title": "Escrituras y equipo",
+        "owned": "Tienes {n} de {m} campos",
+        "goal": "{range} · {n}/{m} pagados",
+        "solo": "Una rata y un trabajo. Ahorra para comprar el campo.",
+        "night": "Turno de noche",
+        "replay": "Repetir",
+        "forSale": "Se vende",
+        "one": "Bola n.º 1",
+        "find": "Devuelve una bola normal para marcarla.",
+        "record": "{n} regresos · Último con {who}",
+        "first": "Primer regreso con {who}",
+        "toast_muni": "Te contraté para recoger bolas. Ya eres dueño del barro.",
+        "toast_county": "El roble es tuyo. La ardilla no paga alquiler.",
+        "toast_resort": "El estanque es tuyo. Las ranas quieren hablar.",
+        "toast_neon": "Cuántas luces. Aún recuerdo tu primer cubo.",
+        "toast_links": "Contraté a una rata y alumbraste toda la costa.",
+        "sketch0": "{name} te manda un beso con la bola.",
+        "sketch1": "{name} vuelve tarareando.",
+        "sketch2": "{name} vuelve a saltitos.",
+        "sketch3": "A {name} casi se le cae. Casi.",
+        "bio0": "Lanza un beso tras la entrega.",
+        "bio1": "Tararea al volver.",
+        "bio2": "Celebra con un salto y una estrella.",
+        "bio3": "Casi pierde la última bola. Siempre."
+      },
       "first2": {
         "collect": "Recoge {n} bolas y tráelas de vuelta",
         "bring": "Llévalas a la caseta de bolas",
@@ -23058,10 +23210,10 @@ window.DIALOG = {
       { speaker: 'gus', trigger: 'firstPickup', text: "Isso aí. Passou por cima da bola, ela vai pro cesto." },
       { speaker: 'gus', trigger: 'hopperFull', text: "Cesto cheio. Não cabe mais nada, né?" },
       { speaker: 'gus', trigger: 'hopperFull', text: "Leva pro depósito de bolas, lá no alto à esquerda. Corre!" },
-      { speaker: 'gus', trigger: 'firstDeposit', text: "Beleza. Bola no depósito é golfista pagando." },
+      { speaker: 'gus', trigger: 'firstDeposit', text: "Seu primeiro salário! Encha o depósito para comprar o campo." },
       { speaker: 'gus', trigger: 'stockLow', text: "O estoque tá acabando. Sem bola, sem tacada, sem bolota." },
       { speaker: 'gus', trigger: 'canAffordUpgrade', text: "Juntou umas bolotas. Abre a loja e se dá um agrado." },
-      { speaker: 'gus', trigger: 'shopIntro', text: "Já dá pra um cesto maior. Dá uma olhada na loja.", textPad: "Já dá pra um cesto maior. Y: loja." }, // the shop introduction (playtest round 3 notes 16 + 17)
+      { speaker: 'gus', trigger: 'shopIntro', text: "Quer um tubo coletor? Dá pra juntar bolotas na loja.", textPad: "Vamos juntar bolotas pro tubo? Y abre a loja." }, // the shop introduction (playtest round 3 notes 16 + 17)
       { speaker: 'gus', trigger: 'shopIntroLate', text: "Essa é a loja. É lá que você gasta as bolotas." },
       { speaker: 'gus', trigger: 'menuPause', text: "Com calma. Parei o relógio, só desta vez." }, // the first open of a big panel (round 4 tester T4)
       { speaker: 'gus', trigger: 'menuPause', text: "Em geral segue. Nada se perde: as bolas esperam na grama." },
@@ -23308,6 +23460,7 @@ window.DIALOG = {
           washboard_wellies: "Tábua de lavar e galochas",
           tea_chest_waltz: "Valsa do caixote de chá",
           muddy_midnight: "Patinhas de lama à meia-noite",
+          last_bucket_home: "O último balde",
           mud_flats_moon: "Lua sobre o lodaçal"
         },
         intro: [
@@ -23320,7 +23473,7 @@ window.DIALOG = {
       county: {
         name: "Clube Campestre Carvalhal",
         short: "Carvalhal",
-        tease: "Um lugar com uma árvore muito, muito grande…",
+        tease: "Uma rajada e as bolas vão parar na cerca viva.",
         music: "Swing de jazz com vassourinha",
         tracks: {
           oakridge_tea_break: "Hora do chá no Carvalhal",
@@ -24052,7 +24205,17 @@ window.DIALOG = {
               "Escrito quando a próxima versão sair."
             ]
           },
-          "2026-12-12-train29": {
+          "2026-12-13-train30": {
+          "title": "Seu próprio campo",
+          "items": [
+            "Conheça os besouros e veja as escrituras no diário.",
+            "A bola nº 1 tem uma costura vermelha. Veja as viagens no diário.",
+            "Veja o turno da noite ou receba na hora.",
+            "O rato recolhe e descarrega. Bolas comuns ficam brancas. O trator atrai de um pouco mais perto.",
+            "Em repouso, o jogo desenha menos quadros. Você continua ganhando."
+          ]
+        },
+        "2026-12-12-train29": {
             title: "Golfistas em movimento",
             items: [
               "Os golfistas agora caminham até a baia e esperam na fila, cada um com sua própria bolsa de golfe.",
@@ -24667,6 +24830,7 @@ window.DIALOG = {
         gusPick: "Dica do Gus",
         nextRangeLock: "Abre no próximo campo.",
         stagedLock: "Abre mais adiante nesta visita.",
+        resume: "Voltar a gastar",
         gearSaved: "Guardado para ele",
         gearHopper: "Cesto {n}",
         gearSpeed: "velocidade {n}",
@@ -24739,6 +24903,8 @@ window.DIALOG = {
           lights: "Os golfistas jogam de noite, e pagam mais",
           robotspeed: "Os besouros correm {p}% mais rápido",
           robotspeedTop: "Os besouros já correm no máximo aqui",
+          basketAt: "{n} bolas por besouro no nível {l}",
+          basketSame: "Esta equipe ainda leva {n} bolas",
           robotcap: "Os besouros levam {b} bolas em vez de {a}",
           robotmagnet: "Os besouros acham bola {p}% mais longe",
           tips: "Uma bola de gorjeta a cada {b} bolas, não {a}",
@@ -24912,7 +25078,7 @@ window.DIALOG = {
         }
       },
       dialog: {
-        giftBeetle: "Achei este besouro de corda no galpão. Ele busca bolas.", giftBeetle2: "Trabalha enquanto você trabalha. Tem mais na loja.", gus: "Gus", next: "toque ▸", nextClick: "clique ▸", nextKey: "Enter ▸" },
+        giftBeetle: "Este é Nutmeg. O besouro de corda busca bolas.", giftBeetle2: "Trabalha enquanto você trabalha. Tem mais na loja.", gus: "Gus", next: "toque ▸", nextClick: "clique ▸", nextKey: "Enter ▸" },
       intro: { presents: "apresenta" },
       title: {
         play: "Jogar",
@@ -25863,6 +26029,8 @@ window.DIALOG = {
         "jars": "{n} potes",
         "chests": "Baús esperando",
         "capped": "Os besouros param após {n} h. Veja Turnos Longos.",
+        ready: "Já dá para pagar · {part}",
+        details: "Ganhos e limites",
         "tillRow": "Acima do caixa, não pago",
         "tillNote": "O ganho fora para quando dá para pagar a parcela {k}/{n}.",
         "desktop": "O campo continuou rodando com a janela escondida.",
@@ -27174,6 +27342,32 @@ window.DIALOG = {
   merge(D.locales["pt-BR"], {
     "text": {
       "moments2": { "on": "Rumo a {name}" }, // the trial stays at Mudbank after the ceremony (DECISIONS 108 s)
+      "crew": {
+        "title": "Escrituras e equipe",
+        "owned": "Você tem {n} de {m} campos",
+        "goal": "{range} · {n}/{m} pagos",
+        "solo": "Um rato e um emprego. Junte para comprar o campo.",
+        "night": "Turno da noite",
+        "replay": "Rever",
+        "forSale": "À venda",
+        "one": "Bola nº 1",
+        "find": "Traga uma bola comum para marcar.",
+        "record": "{n} voltas · Última com {who}",
+        "first": "Primeira volta com {who}",
+        "toast_muni": "Te contratei para catar bolas. Agora a lama é sua.",
+        "toast_county": "O carvalho é seu. O esquilo não paga aluguel.",
+        "toast_resort": "O lago é seu. Os sapos querem conversar.",
+        "toast_neon": "Quantas luzes. Ainda lembro do seu primeiro balde.",
+        "toast_links": "Contratei um rato. Você iluminou a costa toda.",
+        "sketch0": "{name} manda um beijo com a bola.",
+        "sketch1": "{name} volta cantarolando.",
+        "sketch2": "{name} volta aos pulos.",
+        "sketch3": "{name} quase deixa cair. Quase.",
+        "bio0": "Manda um beijo a cada entrega.",
+        "bio1": "Cantarola na volta.",
+        "bio2": "Comemora com um pulo e uma estrela.",
+        "bio3": "Quase perde a última bola. Sempre."
+      },
       "first2": {
         "collect": "Pegue {n} bolas e traga de volta",
         "bring": "Leve até o depósito",
@@ -27327,13 +27521,13 @@ window.DIALOG = {
       { speaker: 'gus', trigger: 'hopperFull', text: "球篓满了。一个都装不下了，是吧？" },
       { speaker: 'gus', trigger: 'hopperFull', text: "送到储球屋去，就在左上角。去吧，麻溜点。" },
 
-      { speaker: 'gus', trigger: 'firstDeposit', text: "漂亮。储球屋里有球，球友就会一直掏钱。" },
+      { speaker: 'gus', trigger: 'firstDeposit', text: "第一份工钱！把球带回储球屋，存钱买下这里吧。" },
 
       { speaker: 'gus', trigger: 'stockLow', text: "库存快见底了。没球就没人挥杆，也就没橡果。" },
 
       { speaker: 'gus', trigger: 'canAffordUpgrade', text: "攒了点橡果了。打开商店，犒劳一下自己。" },
 
-      { speaker: 'gus', trigger: 'shopIntro', text: "够买个大号球篓了。去商店看看吧。", textPad: "够买个大号球篓了。Y 键开商店。" }, // the shop introduction (playtest round 3 notes 16 + 17)
+      { speaker: 'gus', trigger: 'shopIntro', text: "想要捡球筒吗？去商店存橡果吧。", textPad: "想存橡果买捡球筒吗？Y 键开商店。" }, // the shop introduction (playtest round 3 notes 16 + 17)
 
       { speaker: 'gus', trigger: 'shopIntroLate', text: "那就是商店。橡果就在那儿花。" },
 
@@ -27587,6 +27781,7 @@ window.DIALOG = {
           washboard_wellies: "洗衣板与雨靴",
           tea_chest_waltz: "茶箱华尔兹",
           muddy_midnight: "午夜的泥爪印",
+          last_bucket_home: "最后一桶球",
           mud_flats_moon: "泥滩月色"
         },
         intro: [
@@ -27599,7 +27794,7 @@ window.DIALOG = {
       county: {
         name: "橡岭乡村俱乐部",
         short: "橡岭",
-        tease: "某个有一棵超级大树的地方……",
+        tease: "风一吹，球就进了树篱。",
         music: "刷子鼓爵士摇摆",
         tracks: {
           oakridge_tea_break: "橡岭下午茶",
@@ -28376,7 +28571,17 @@ window.DIALOG = {
               "下个版本发布时再写。"
             ]
           },
-          "2026-12-12-train29": {
+          "2026-12-13-train30": {
+          "title": "买下自己的球场",
+          "items": [
+            "在日记里看甲虫和自己的球场。",
+            "一号球有红色标记。日记会记录它的行程。",
+            "回来时可以看夜班，也可以直接收钱。",
+            "小鼠捡球再交球，普通球保持白色，拖拉机的吸球范围变小了。",
+            "空闲时减少画面更新，收入不变。"
+          ]
+        },
+        "2026-12-12-train29": {
             title: "球友动起来了",
             items: [
               "球友现在会走到打位，也会排队等候，每人背着自己的球包。",
@@ -28986,6 +29191,7 @@ window.DIALOG = {
         gusPick: "古斯推荐",
         nextRangeLock: "到下一个练习场开放。",
         stagedLock: "在这个练习场稍后开放。",
+        resume: "继续消费",
         gearSaved: "已攒下",
         gearHopper: "球篓{n}",
         gearSpeed: "速度{n}",
@@ -29058,6 +29264,8 @@ window.DIALOG = {
           lights: "晚上球友照打，还付得更多",
           robotspeed: "甲虫跑快{p}%",
           robotspeedTop: "甲虫在这里已经最快了",
+          basketAt: "到{l}级每只甲虫可运{n}个球",
+          basketSame: "本队仍运{n}个球",
           robotcap: "甲虫每趟运{b}个球，原来{a}个",
           robotmagnet: "甲虫找球的范围远{p}%",
           tips: "每{b}个球出一个小费球，原来{a}个",
@@ -29231,7 +29439,7 @@ window.DIALOG = {
         }
       },
       dialog: {
-        giftBeetle: "在小屋里找到这只发条甲虫。它会帮你捡球。", giftBeetle2: "你干活，它也干活。商店里还有更多。", gus: "古斯", next: "点击 ▸", nextClick: "点击 ▸", nextKey: "Enter ▸" },
+        giftBeetle: "这只发条甲虫叫 Nutmeg。它会帮你捡球。", giftBeetle2: "你干活，它也干活。商店里还有更多。", gus: "古斯", next: "点击 ▸", nextClick: "点击 ▸", nextKey: "Enter ▸" },
       intro: { presents: "出品" },
       title: {
         play: "开始",
@@ -30180,6 +30388,8 @@ window.DIALOG = {
         "jars": "{n} 罐",
         "chests": "待开宝箱",
         "capped": "甲虫干满 {n} 小时就停。可买加长班次。",
+        ready: "已备好 · {part}",
+        details: "收入和上限",
         "tillRow": "超出钱箱，未入账",
         "tillNote": "钱够付第 {k}/{n} 期时，离开收入就停。",
         "desktop": "窗口隐藏时，练习场一直在运转。",
@@ -31491,6 +31701,32 @@ window.DIALOG = {
   merge(D.locales["zh-CN"], {
     "text": {
       "moments2": { "on": "前往{name}" }, // the trial stays at Mudbank after the ceremony (DECISIONS 108 s)
+      "crew": {
+        "title": "球场和助手",
+        "owned": "已买下 {n}/{m} 个球场",
+        "goal": "{range} · 已付 {n}/{m}",
+        "solo": "一只小鼠，打一份工。存钱买下球场。",
+        "night": "夜班",
+        "replay": "重看",
+        "forSale": "出售",
+        "one": "一号球",
+        "find": "带回一个普通球就能做上标记。",
+        "record": "已回家 {n} 次 · 上次由 {who} 带回",
+        "first": "第一次由 {who} 带回",
+        "toast_muni": "我请你来捡球。现在这片地是你的了。",
+        "toast_county": "这棵树也是你的了。",
+        "toast_resort": "池塘是你的了。青蛙有话要说。",
+        "toast_neon": "这么多灯。还记得第一桶球吗？",
+        "toast_links": "一只小鼠，点亮了整片海岸。",
+        "sketch0": "{name} 送球也送心。",
+        "sketch1": "{name} 一路唱着回家。",
+        "sketch2": "{name} 一路跳回家。",
+        "sketch3": "{name} 差点让球掉了。",
+        "bio0": "交球时会送上一颗心。",
+        "bio1": "回去时爱唱上两句。",
+        "bio2": "开心得跳起来。",
+        "bio3": "每次都差点掉球。"
+      },
       "first2": {
         "collect": "捡{n}个球，送回储球屋",
         "bring": "把球送到储球屋",
@@ -31750,7 +31986,7 @@ window.DIALOG = {
   const ROBOT_UPS = ['robotspeed', 'robotcap', 'robotmagnet'];
   const BALL_IDS = ['range', 'premium', 'tour', 'gold', 'glow'];
   const BALL_SPR = { range: 'ball_range', premium: 'ball_premium', tour: 'ball_tour', gold: 'ball_gold', glow: 'ball_glow' }; // perf: no string build per ball per frame
-  const LOOKB = { name: null }; // §LOOKS (DECISIONS 67): plain range balls wear your route's colour tier (lookTick sets it each frame)
+  const LOOKB = { name: null }; // §LOOKS (DECISIONS 67): legacy ?ballcolours=1 only. The standard range ball stays white.
   const ballSpr = (t) => (t === 'range' && LOOKB.name) || BALL_SPR[t] || 'ball_range';
   const SPECIAL_IDS = ['premium', 'tour', 'gold'];
   const SLOTS = ['hat', 'outfit', 'paint', 'trail', 'decor'];
@@ -33091,7 +33327,13 @@ a.rr-linkbtn{display:inline-flex;align-items:center;justify-content:center;box-s
       // §JU pickup: the first ball of a sweep squashes full size, the next ones less (x comboEase each, down to comboMin)
       fx.squash(p.player, feel.squash.pickup * (juiceOn() ? Math.max(feel.juice.comboMin, 1 - feel.juice.comboEase * Math.max(0, (PK.run | 0) - 1)) : 1));
       fx.sprite('pickup_pop', p.x, p.y - 2);
-      if (Math.random() * tempo() < 1) fx.particles('pickup', p.x, p.y - 2, feel.particles.pickup, { colors: p.special ? ['#f2c641', '#fff2a6', '#fffaee'] : ['#fffaee', '#efdfb6'], speed: 35, up: 20, g: 90, life: 0.35 });
+      // A brief grass flick for ordinary balls. Keep the larger gold burst for special pickups.
+      if (Math.random() * tempo() < 1 && !RM_()) {
+        const bright = p.special;
+        fx.particles('pickup', p.x, p.y - 2, bright ? feel.particles.pickup : Math.min(3, feel.particles.pickup), {
+          colors: bright ? ['#f2c641', '#fff2a6', '#fffaee'] : ['#d3d982', '#a9bd5a'],
+          speed: bright ? 35 : 22, up: bright ? 20 : 13, g: 90, life: bright ? 0.35 : 0.21 });
+      }
       haptic(p.special ? 'special' : 'pickup'); // note 8: a tiny tick per ball (rate-limited), a little more for a special one
     },
     /** a tip ball scooped (DECISIONS 31): one clear "Tip! +X" pop, a gold sparkle ring, a coin flight and a bump */
@@ -33769,6 +34011,9 @@ a.rr-linkbtn{display:inline-flex;align-items:center;justify-content:center;box-s
   /** the hopper already holds every ball in play: Bigger Hopper adds nothing until More Balls does (DECISIONS 70) */
   const hopperAtBalls = () => HOPCAP.on && playerCapRaw() >= circulation();
   const playerRadius = () => gearDef().pickupRadius;
+  // Only the rat's tractor gets a shorter pull. Pip uses the original gear radius.
+  const tractorPull = QS.get('pull') !== '0' && W.RR_SHORT_PULL !== false;
+  const ratMagnet = () => feel.magnet.mult * (tractorPull && gearDef().id === 'tractor' ? 0.9 : 1);
   const playerReach = (x, y) => playerRadius() * (capOn() ? Math.pow(moveK(), MOVECAP.reach) : 1) * (world.mech && world.mech.playerMult && !schHas('h5') ? world.mech.playerMult(x, y) : 1); // §S Night Eyes: daylight in the dark and the haar
   // §CB (Drop B, DECISIONS 69): at most calmB.beetleMax beetles on the field from calmB.from on; each Clockwork Beetle
   // level past it upgrades one beetle in turn (beetleGrade: 2 brass, 3 gilded): basket x (1 + grade.cap (g - 1)), legs x (1 +
@@ -33956,7 +34201,7 @@ a.rr-linkbtn{display:inline-flex;align-items:center;justify-content:center;box-s
   const introOn = () => !!(state && isObj(state.shopIntro) && !state.shopIntro.done && SI_() && (state.rangeIdx | 0) === 0 && (state.frontier | 0) === 0 && !(state.tour | 0) && !state.freeRoam && !state.freePlay);
   /** is this shop row still held back by the introduction? ('gear' = the Next gear row, 'locked' = the ??? teasers) */
   const introHides = (id) => introOn() && SI_().hides(state.shopIntro, id) && !(id === 'gear' ? state.gear > 0 : id !== 'locked' && lvl(id) > 0);
-  const gearShown = () => !introHides('gear');
+  const gearShown = () => !introHides('gear') || !!(tubeGoal() && canAfford(gearCost(1)));
   const upVisible = (id) => GULLEND.on && GL_ROWS.includes(id) ? glRowOpen(id) : (id === 'speed' && !bootsSold()) || introHides(id) ? false : ESC_UP_IDS.includes(id) ? escVisible(id) : id === 'bays' && litBays() ? false : (ROBOT_UPS.includes(id) ? robotCount() >= 1 : id === 'tips' ? tipsSeen() : id === 'lights' ? !RM().alwaysNight : id === 'robots' ? !(giftAt() && state.rangeIdx === 0 && !state.tour && !state.giftedBeetle) : !(up(id) && up(id).unlockAt && lvl(id) < 1 && paceNow() < up(id).unlockAt)); // staged rows: visit pace (DECISIONS 37); a row you've bought never hides
   const tipsSeen = () => (state.stats.tipBalls | 0) > 0 || state.rangeIdx > 0 || (state.tour | 0) > 0; // Friendly Wave shows after the first tip
   // ---- the first tip ball and the first chests (Ben, playtest 2026-11-05 evening; BALANCE.retention.firsts, the rule
@@ -34202,7 +34447,19 @@ a.rr-linkbtn{display:inline-flex;align-items:center;justify-content:center;box-s
         return m > 1 ? W('robotsMany', '{n} more beetles picking up for you', { n: m }) : W('robots', 'Another beetle picking up balls for you');
       case 'lights': return W('lights', 'Golfers play on at night, and pay more');
       case 'robotspeed': return springsTop() ? (at(() => robotStats().cap) > robotStats().cap ? ab('robotcap', 'Beetles carry {b} balls instead of {a}', () => robotStats().cap, String) : W('robotspeedTop', 'Beetles already run at top speed here')) : W('robotspeed', 'Beetles scuttle {p}% faster', { p: pc(robotStats().v, at(() => robotStats().v)) }); // DECISIONS 105
-      case 'robotcap': return ab('robotcap', 'Beetles carry {b} balls instead of {a}', () => robotStats().cap, String);
+      case 'robotcap': {
+        const cap = robotStats().cap;
+        if (at(() => robotStats().cap) > cap) return ab('robotcap', 'Beetles carry {b} balls instead of {a}', () => robotStats().cap, String);
+        // Crew multipliers round to whole balls. Find the first real increase for this crew.
+        try {
+          for (let l = to + 1; l <= maxL; l++) {
+            setLvl(id, l);
+            const next = robotStats().cap;
+            if (next > cap) return W('basketAt', '{n} balls per beetle at level {l}', { n: next, l });
+          }
+          return W('basketSame', 'This crew still carries {n} balls', { n: cap });
+        } finally { setLvl(id, L); }
+      }
       case 'robotmagnet': return W('robotmagnet', 'Beetles spot balls {p}% further off', { p: pc(robotStats().r, at(() => robotStats().r)) });
       case 'tips': if (!tipsRare()) return ab('tips', 'A tip ball every {b} pickups, not {a}', tipChance, (v) => String(Math.max(1, Math.round(1 / Math.max(1e-6, v)))), (v, d) => fmtFine(1 / Math.max(1e-6, v), d - 1)); // Mudbank: more tips
         return ab('tipValue', 'A tip pays {b} swings, not {a}', tipMultNow, r1); // DECISIONS 67: where tips are rare, Friendly Wave lifts what a tip pays
@@ -34422,7 +34679,7 @@ a.rr-linkbtn{display:inline-flex;align-items:center;justify-content:center;box-s
     const o = Object.assign(newState(), s); // not Object.assign(d, ...): d must stay pristine for the numeric fallbacks below
     for (const k of ['ach', 'tutorialFired', 'beats']) if (!isObj(o[k])) o[k] = {}; // null here threw on every achievement / tutorial check
     o.stats = Object.assign(freshStats(), isObj(s.stats) ? s.stats : {}); if (!isObj(o.stats.rangesSold)) o.stats.rangesSold = {};
-    rsSanitize(o, s);
+    rsSanitize(o, s); cleanOne(o);
     o.cos = { owned: Object.assign({}, freshCos().owned, (s.cos && s.cos.owned) || {}), equipped: Object.assign({}, freshCos(true).equipped, (s.cos && s.cos.equipped) || {}), active: Object.assign({}, (s.cos && isObj(s.cos.active) && s.cos.active) || {}) };
     { const pn = s.cos && isObj(s.cos.pinned) ? s.cos.pinned : {}, la = s.cos && isObj(s.cos.lifeAt) ? s.cos.lifeAt : {}; o.cos.pinned = {}; o.cos.lifeAt = {}; // the life collection's pins + rotation (15 Nov); an older save has none: its "on" kinds take turns, "off" stays off
       for (const k in pn) if (pn[k] === true && /^life:\w+$/.test(k)) o.cos.pinned[k] = true;
@@ -34493,7 +34750,7 @@ a.rr-linkbtn{display:inline-flex;align-items:center;justify-content:center;box-s
       else { const H = o.help = Object.assign({}, s.help); for (const k of ['arrived', 'rows', 'intros']) if (H[k] != null && !isObj(H[k])) H[k] = {};
         if (H.pending !== undefined) H.pending = Array.isArray(H.pending) ? [...new Set(H.pending.filter((k) => typeof k === 'string' && k.length > 0 && k.length <= 64))].slice(0, 40) : []; }
     }
-    if (s.first2 !== undefined) { if (isObj(s.first2)) o.first2 = { r: isNum(s.first2.r) ? clamp(Math.round(s.first2.r), 0, 1e6) : 0, done: s.first2.done ? 1 : 0 }; else delete o.first2; } // §FT (preview, DECISIONS 107)
+    if (s.first2 !== undefined) { if (isObj(s.first2)) o.first2 = { r: isNum(s.first2.r) ? clamp(Math.round(s.first2.r), 0, 1e6) : 0, done: s.first2.done ? 1 : 0, ...(s.first2.saveTube === true ? { saveTube: true } : {}) }; else delete o.first2; } // §FT (preview, DECISIONS 107)
     if (isObj(s.firsts) && FI_()) { const F = Object.assign(FI_().fresh(), s.firsts); F.tip = F.tip ? 1 : 0; F.chest = F.chest ? 1 : 0; F.held = Array.isArray(F.held) ? F.held.filter((c) => isObj(c) && isNum(c.id)) : []; o.firsts = F; } else o.firsts = null;
     if (isObj(s.shopIntro) && SI_()) { const S = Object.assign(SI_().fresh(), s.shopIntro); S.n = clamp(S.n | 0, 0, SI_().stages.length); S.k = Math.max(0, S.k | 0); if (!isObj(S.x)) S.x = {}; if (!Array.isArray(S.fresh)) S.fresh = []; o.shopIntro = S; } else o.shopIntro = null;
     for (const k of ['cash', 'runCash', 'allTimeCash', 'stock', 'stars', 'dayT', 'tour', 'goalsDone', 'cage', 'cageT', 'paid', 'paidTotal']) if (!isNum(o[k])) o[k] = d[k];
@@ -35363,6 +35620,7 @@ a.rr-linkbtn{display:inline-flex;align-items:center;justify-content:center;box-s
     const b = newBall(type, sx, sy, 1, (tx - sx) / T, (ty - sy) / T, 0.5 * g * T);
     b.st = 'air'; b.aimed = !!aimed; b.golfer = gf.bay; b.demo = mode !== 'game';
     if (!b.demo && !aimed && !held && (firstTip || tipsDue > 0)) { if (!firstTip) tipsDue--; markTip(b, firstTip && FS); }
+    nextOne(b);
     world.balls.push(b);
     return b;
   }
@@ -35742,7 +36000,7 @@ a.rr-linkbtn{display:inline-flex;align-items:center;justify-content:center;box-s
     p.ringA += (((p.moving && !full) ? 1 : 0) - p.ringA) * (1 - Math.exp(-feel.reachRing.fadeRate * dt));
     // pickups: generous radius from the body centre, plus a magnet out to magnet.mult x reach
     const cap = playerCap(), r = playerReach(p.x, p.y) * feel.pickupRadiusMult * (p.roll && dodgeStats().scoop ? feel.dodge.scoopMult : 1);
-    const bc = bodyCentre(p), r2 = r * r, mr = r * feel.magnet.mult, mr2 = mr * mr;
+    const bc = bodyCentre(p), r2 = r * r, mr = r * ratMagnet(), mr2 = mr * mr;
     let bumped = false;
     for (let i = world.balls.length - 1; i >= 0; i--) {
       const b = world.balls[i];
@@ -35772,11 +36030,13 @@ a.rr-linkbtn{display:inline-flex;align-items:center;justify-content:center;box-s
     } else if (p.depositCd <= 0 && crewsOn() && hopperN() > 0) { // the foreman's crate takes the rat's balls too (half way home)
       const c0 = crewPosts()[0]; if (d2(p.x, p.y, c0.x, c0.y + 2) < 14 * 14) { deposit(null, c0); p.depositCd = feel.depositCdSec; }
     }
+    if (LAGOON_RELAY) relayPass(p);
     if (m14Live('chute')) chuteDeposit(p); // §M1114 preview: the ball chute (§S: its lesson)
   }
   function pickupBy(robot, b) {
     const special = SPECIAL_IDS.includes(b.type);
     b.by = robot || world.player; // who has it now: a first-time line about this ball keeps pointing at it (frWorldXY 'ball')
+    if (b.one) b.by.one = b;
     lastPickT = gameT; // someone is collecting (Gus doesn't nag "stock empty" over it)
     state.stats.ballsCollected++;
     if (!robot) state.stats.ratBalls = (state.stats.ratBalls | 0) + 1; // §RS: the rat's own share ("You carried 31% yourself")
@@ -35790,6 +36050,8 @@ a.rr-linkbtn{display:inline-flex;align-items:center;justify-content:center;box-s
     if (!tip && !tipsHeld() && Math.random() < tipChance()) tipsDue = Math.min(5, tipsDue + 1); // a golfer noticed: a tip ball on a coming shot
     const pk = pickupNote(); // note 8: a rising ladder for quick pickups; a crowd in one frame stays quiet
     if (pk) { const o = juiceOn() ? { pitch: pk.step, volume: pk.vol, fill: clamp(hopperN() / Math.max(1, playerCap()), 0, 1) } : { pitch: pk.step, volume: pk.vol }; if (mixOn()) mixO(o).combo = PK.run; sfx(special && b.type !== 'range' ? 'pickup_special' : 'pickup', o); } // falls back to pickup if absent; §JU: heavier as the hopper fills; §MX: the combo (a sparkle every 5th) // falls back to pickup if absent; §JU: heavier as the hopper fills
+    ratAct(p, 'take', b);
+    if (LAGOON_RELAY) relayPickup(p);
     emit('pickup', { type: b.type, tip, lit: !!b.lit }); // lit: §NH (Firefly Bays' holes)
     fire('onPickup', { x: b.x, y: b.y, player: p, tip, special });
     if (special) {
@@ -35800,6 +36062,7 @@ a.rr-linkbtn{display:inline-flex;align-items:center;justify-content:center;box-s
     }
     if (!state.tutorialFired.firstPickup && p.lastMoveT != null && gameT - p.lastMoveT < 2) trigger('firstPickup'); // "There you go" is for a ball the rat went and got, not one that landed on him (round 4 QA note 14)
     if (hopperN() >= playerCap()) {
+      ratAct(p, 'full');
       emit('hopperFull', {}); sfx('hopper_full');
       fire('onHopperFull', { x: p.x, y: p.y, player: p });
       if (!trigger('hopperFull')) gusBubble('hopperFull', 25);
@@ -36000,6 +36263,7 @@ a.rr-linkbtn{display:inline-flex;align-items:center;justify-content:center;box-s
   }
   function deposit(robot, at) { // at: a crew crate (Escalation Plan); the crew relays the balls to the ball house
     const hop = robot ? robot.hop : state.hopper;
+    numberHome(robot, hop);
     let count = 0, bonus = 0, specials = 0; const types = [];
     for (const t in hop) {
       const n = hop[t] | 0; if (!n) continue; count += n; for (let k = 0; k < Math.min(n, 14); k++) types.push(t);
@@ -36020,6 +36284,8 @@ a.rr-linkbtn{display:inline-flex;align-items:center;justify-content:center;box-s
     const h = world.house, dp = at || dropoffXY();
     const asst = !!(robot && robot.asst); // Pip (DECISIONS 48): no popups, his card counts it
     emit('deposit', { count, cash, wash, bonus, by: asst ? robot.asst : robot ? 'robot' : 'player', full: wasFull, crate: !!at });
+    if (!robot) ratAct(world.player, 'empty'); else crewDelivered(robot);
+    if (robot && robot.relayRun) relayHome(robot, dp, count);
     if (!robot) { sfx('whiff', { pitch: -6, volume: 0.5 }); if (!hooks.onDeposit) depositPayoffSfx(count, cash, false, wasFull); } // DECISIONS 42: a soft whoosh now; the thud + coins land with the payoff (hooks.onDeposit's tEnd)
     else if (asst) sfx('pickup', { pitch: -2, volume: 0.3 });
     else if (dropHeard()) { sfx('robot_beep', mixO({ volume: 0.5 })); if (cash > 0) { if (juiceOn() && sfxHas('coin_tink')) sfx('coin_tink', { pitch: 2, volume: 0.3 }); else sfx('cash', { volume: 0.35 }); } } // §JU: a beetle's drop whispers (the rat's own deposit keeps the ding)
@@ -36051,7 +36317,9 @@ a.rr-linkbtn{display:inline-flex;align-items:center;justify-content:center;box-s
       const types = Object.keys(state.hopper).filter((t) => state.hopper[t] > 0); const t = pick(types); if (!t) break;
       state.hopper[t]--;
       const a = rand(0, 6.28), s = rand(25, 50);
-      const sb = newBall(t, p.x, p.y - 2, 4, Math.cos(a) * s, Math.sin(a) * s, rand(30, 55)); sb.st = 'air'; sb.landed = true; world.balls.push(sb);
+      const sb = newBall(t, p.x, p.y - 2, 4, Math.cos(a) * s, Math.sin(a) * s, rand(30, 55)); sb.st = 'air'; sb.landed = true;
+      if (p.one && t === 'range' && !state.hopper.range) { sb.one = true; p.one = null; world.one = sb; }
+      world.balls.push(sb);
     }
     momentHold(); // #14: the trophy this bonk earns waits its turn
     emit('stun', { spill }); sfx('stun', { vehicle: gearDef().id }); // audio: in a vehicle its material is struck too; on foot unchanged
@@ -36162,6 +36430,59 @@ a.rr-linkbtn{display:inline-flex;align-items:center;justify-content:center;box-s
     return b;
   }
 
+  // Optional Lily Lagoon playtest. Only the moving rat can start a pass. Keep the
+  // invitation and the running beetle on the live actors, out of the save/economy.
+  const LAGOON_RELAY = QS.get('relay') === '1' || W.RR_LAGOON_RELAY === true;
+  function relayPickup(p) {
+    if (rangeId() !== 'resort' || !p.moving || p.stun > 0 || p.idleT > 0.1 || W.document.hidden) return;
+    const a = p.relay || (p.relay = { n: 0, until: 0, rest: 0, target: null });
+    if (gameT < a.rest || (a.wake && a.wake.bug)) return;
+    if (gameT > a.until) a.n = 0;
+    a.n = Math.min(3, a.n + 1);
+    a.until = gameT + (a.n === 3 ? 2.8 : 1.25);
+  }
+
+  function relayPass(p) {
+    const a = p.relay;
+    if (!a) return;
+    if (a.arrival && gameT - a.arrival.at > 1) a.arrival = a.wake = null;
+    if (a.n < 3) return;
+    if (gameT > a.until || rangeId() !== 'resort' || W.document.hidden) {
+      a.target = null; a.n = 0; return;
+    }
+    // Hold one invitation steady as beetles cross. Ignore small loads and the
+    // last few steps to a crate. Passing another beetle never steals the handoff.
+    let best = null, distance = 88 * 88;
+    const rs = robotStats();
+    for (const r of world.robots) {
+      if (r.demo || r.relayRun || r.hopN < Math.ceil(gradeStats(rs, beetleGrade(r.id)).cap / 3)) continue;
+      const home = robotDrop(r) || dropoffXY();
+      if (d2(r.x, r.y, home.x, home.y + 2) < 30 * 30) continue;
+      const dd = d2(p.x, p.y, r.x, r.y);
+      if (r === a.target && dd < 108 * 108) { best = r; distance = dd; break; }
+      if (dd < distance) { best = r; distance = dd; }
+    }
+    if (best !== a.target) {
+      a.target = best; a.at = gameT; a.x = p.x; a.y = p.y;
+    }
+    if (!best || !p.moving || p.stun > 0 || p.idleT > 0.1 || distance > 14 * 14 ||
+        gameT - a.at < 0.18 || d2(a.x, a.y, p.x, p.y) < 7 * 7) return;
+    if (best.target && best.target.claim === best.id) best.target.claim = -1;
+    best.target = null; best.st = 'return'; best.called = 0;
+    a.wake = { at: gameT, x: best.x, y: best.y, bug: best };
+    a.arrival = null; best.relayRun = true;
+    a.target = null; a.n = 0; a.rest = gameT + 8;
+    sfx('helper_chirp', { voice: 'otter', volume: 0.75 });
+    emit('beetleRelay', { phase: 'go', id: best.id, count: best.hopN });
+  }
+
+  function relayHome(r, dp, count) {
+    const a = world.player.relay;
+    if (a && a.wake) { a.wake.bug = null; a.arrival = { x: dp.x, y: dp.y, at: gameT }; }
+    r.relayRun = false;
+    emit('beetleRelay', { phase: 'home', id: r.id, count });
+  }
+
   // ---- robots (clockwork beetles) ----
   function makeRobot(i, demo) {
     const h = houseXY();
@@ -36204,7 +36525,7 @@ a.rr-linkbtn{display:inline-flex;align-items:center;justify-content:center;box-s
     if (r.st === 'return') { r.nap = false; const rd = robotDrop(r) || dp; tx = rd.x; ty = rd.y + 2; if (d2(r.x, r.y, tx, ty) < 64) { if (r.demo) { r.hopN = 0; for (const t in r.hop) r.hop[t] = 0; } else deposit(r, rd === dp ? null : rd); r.st = 'seek'; } } // crews: the nearest crate
     if (tx != null) {
       const dx = tx - r.x, dy = ty - r.y, L = Math.hypot(dx, dy) || 1;
-      const v = rs.v * (r.target || r.st === 'return' ? 1 : 0.5) * (world.mech && world.mech.robotMult ? world.mech.robotMult(r, dx, dy) : 1) * schRobotK(r); // §S Crate Relay, Night Shift
+      const v = rs.v * (r.target || r.st === 'return' ? 1 : 0.5) * (world.mech && world.mech.robotMult ? world.mech.robotMult(r, dx, dy) : 1) * schRobotK(r) * (r.relayRun ? 1.65 : 1); // §S Crate Relay, Night Shift
       const step = Math.min(L, v * dt);
       r.x += dx / L * step; r.y += dy / L * step;
       oakSolid(r, 2, { x: tx, y: ty }); // Oakridge's oak: round it, not through it
@@ -36581,7 +36902,7 @@ a.rr-linkbtn{display:inline-flex;align-items:center;justify-content:center;box-s
     if (!blocking) { const fe = FR_() && FR_().forTutorial(id); if (fe && firstNow(fe.id)) return true; }
     emit('dialog', { trigger: id, kind: 'tutorial', speaker: 'gus', text: lines.join(' '), lines, blocking });
     // fresh-eyes QA N2: "You've enough for a bigger hopper" came ~3 s after a shop visit that bought it; it's dropped once stale
-    const stale = id === 'shopIntro' && SI_() ? ((f, L0) => () => lvl(f) > L0)(SI_().focus, lvl(SI_().focus)) : null;
+    const stale = id === 'shopIntro' && SI_() ? ((f, L0) => () => state.gear > 0 || tubeSaving() || lvl(f) > L0)(SI_().focus, lvl(SI_().focus)) : null;
     if (!blocking) { ui_.gusBubble && ui_.gusBubble(lines.join(' '), moodFor(id), id === 'shopIntro' || id === 'shopIntroLate' ? 1 : 0, true, null, stale); return true; } // the shop line has priority; a waiting tutorial line is never bumped by chatter
     if (!lines.length) return true;
     ui_.dialog && ui_.dialog(lines, { trigger: id, speaker: 'gus' });
@@ -37154,6 +37475,7 @@ a.rr-linkbtn{display:inline-flex;align-items:center;justify-content:center;box-s
    *  the main goal strip shows the next gear (the Tube, then the Push Picker) on a fresh game's first range. ui/help.js draws
    *  it (R.goalNear: cheap, no getShop()); Gus's goalParts line and the "Buy the range" card wait until it hands back. The gear, or null */
   function goalNearGear() {
+    if (mode === 'game' && tubeGoal()) return B.gear[1];
     if (!FS.has('near') || !state || mode !== 'game' || (state.gear | 0) >= 2 || !B.gear[(state.gear | 0) + 1] || !gearShown()) return null;
     if ((state.rangeIdx | 0) !== 0 || (state.tour | 0) > 0 || state.freePlay || state.freeRoam || visiting() || parts() < 2) return null;
     if (state.cash >= nextPartCost() || prestigeAvailable()) return null; // a part to pay: the strip makes way for the Pay row at once (the estimate eases)
@@ -37262,7 +37584,7 @@ a.rr-linkbtn{display:inline-flex;align-items:center;justify-content:center;box-s
   //      as always, so no acorn moves
   //   d  after the gear beat of the first gear: the next three shots land together near the rat, so the tube picks up a cluster
   //   e  once Gus has given the first beetle, the strip shows the next one's real price (not before: his gift stays a surprise)
-  // Save: state.first2 = { r: the first delivery's reward, done: 0 | 1 } (only made by part a on a fresh game; sanitized in 15).
+  // Save: state.first2 = { r: the first delivery's reward, done: 0 | 1, saveTube?: true } (only made by part a on a fresh game; sanitized in 15).
   const F2 = { payArm: 0, payBay: null, ringUntil: 0, ringOn: false, doneAt: 0, cls: null, shown: null, steer: null };
   const F2_BALLS = 6, F2_TRIPS = 4, F2_STEER = { n: 3, sec: 25, px: 40, run: 1.4 };
   const f2Mudbank = () => !!state && (state.rangeIdx | 0) === 0 && (state.frontier | 0) === 0 && !(state.tour | 0) && !state.freeRoam && !state.freePlay;
@@ -37282,13 +37604,16 @@ a.rr-linkbtn{display:inline-flex;align-items:center;justify-content:center;box-s
   }
   /** the first delivery is the goal now (the normal goals wait) */
   const f2First = () => FIRST2.has('a') && !!state && isObj(state.first2) && !state.first2.done && f2Mudbank() && (state.gear | 0) === 0 && !(state.paid | 0) && state.cash < 5000; // (a game pushed on without a delivery, the dev panel or a test: the normal goals)
+  // Preview the Tube as soon as the first trip pays out, even before the normal second shop stage.
+  const tubeGoal = () => FS.has('near') && FS.has('gearfirst') && f2Mudbank() && state.first2 && state.first2.done && !state.gear && !state.paid && state.cash < nextPartCost();
+  const tubeSaving = () => tubeGoal() && state.first2.saveTube === true;
   const f2N = () => Math.max(1, Math.min(F2_BALLS, playerCap()));
   const f2Bring = () => f2First() && hopperN() >= f2N();
   /** the one goal as the UI's goal list shows it (getStats().goals) */
   function f2GoalView() {
     const n = f2N();
     return f2Bring() ? { id: 'firstBring', text: tx('first2.bring', 'Bring them to the ball house'), target: 1, progress: 0, reward: state.first2.r }
-      : { id: 'first', text: tx('first2.collect', 'Collect {n} balls, then bring them back', { n: fmt(n) }), target: n, progress: Math.min(n, hopperN()), reward: state.first2.r };
+      : { id: 'first', text: tx('first2.collect', 'Collect {n} balls, then bring them back', { n: fmt(n) }), target: n, progress: F2.doneAt ? n : Math.min(n, hopperN()), reward: state.first2.r };
   }
   /** the first delivery is in: its own payoff first (the stream, the thud, the coins home, ~1.2 s), then the goal */
   function f2Delivered() {
@@ -39826,7 +40151,7 @@ a.rr-linkbtn{display:inline-flex;align-items:center;justify-content:center;box-s
       const gdef = B.gear[next]; if (id && id !== gdef.id) return deny();
       const gc = gearCost(next);
       if (!canAfford(gc)) return deny();
-      state.cash -= gc; state.gear = next; syncStats();
+      state.cash -= gc; state.gear = next; if (state.first2) delete state.first2.saveTube; syncStats();
       emit('buy', { kind, id: gdef.id, cost: gc, level: next });
       emit('gearUp', { id: gdef.id });
       sfx('gear_up');
@@ -42282,31 +42607,42 @@ a.rr-linkbtn{display:inline-flex;align-items:center;justify-content:center;box-s
     if (AWAYWAIT && layout.root && (layout.root.querySelector('.rh-card') || [...layout.root.querySelectorAll('[aria-modal="true"]')].some((e) => e.getClientRects().length))) { pendingAway = rec; setTimeout(() => { if (pendingAway === rec) { pendingAway = null; showAwayCard(rec); } }, 1000); return false; }
     pendingAway = null; awayCardOpen = true;
     const T = (k, fb, v) => tx('away.' + k, fb, v), rm = reducedMotion() || prefersReduced();
+    const film = crewShift(rec);
     const timeTxt = awayTimeText(rec.sec), capNote = !rec.desktop && !rec.onscreen && rec.sec > rec.capH * 3600 + 1 ? T('capped', 'Beetles stop after {n} h. Longer shifts in the clubhouse.', { n: rec.capH }) : '';
     const rows = [];
-    rows.push(`<div class="rr-awayrow big"><span>${esc(T('acorns', 'Acorns'))}</span><b data-count="${Math.floor(rec.cash)}">${esc(rm ? '+' + fmt(rec.cash) : '+0')}</b></div>`);
+    rows.push(`<div class="rr-awayrow big"><span>${esc(T('acorns', 'Acorns'))}</span><b data-count="${Math.floor(rec.cash)}">${esc(rm || film ? '+' + fmt(rec.cash) : '+0')}</b></div>`);
     if (rec.balls > 0) rows.push(`<div class="rr-awayrow"><span>${esc(T('balls', 'Balls collected'))}</span><b>${esc(fmt(rec.balls))}</b></div>`);
     if (rec.fireflies > 0) rows.push(`<div class="rr-awayrow"><span>${esc(T('fireflies', 'Fireflies caught'))}</span><b>${esc(fmt(rec.fireflies))}${rec.jars ? ' · ' + esc(T('jars', '{n} jars', { n: rec.jars })) : ''}</b></div>`);
     if (rec.chests > 0) rows.push(`<div class="rr-awayrow"><span>${esc(T('chests', 'Chests waiting'))}</span><b>${rec.chests}</b></div>`);
     // the till (DECISIONS 39): what the beetles made past the part you're saving for, shown and not paid
     const till = rec.over > 0 && rec.till ? rec.till : null;
-    if (till) rows.push(`<div class="rr-awayrow rr-tillrow" data-till><span>${esc(T('tillRow', 'Over the till, not paid'))}</span><b>${esc(fmt(rec.over))}</b></div>`);
+    const tillRow = till ? `<div class="rr-awayrow rr-tillrow" data-till><span>${esc(T('tillRow', 'Over the till, not paid'))}</span><b>${esc(fmt(rec.over))}</b></div>` : '';
     const tillNote = till ? T('tillNote', 'Away pay stops once you can pay part {k}/{n}.', { k: till.part, n: till.n }) : '';
     const rangesTxt = rec.ranges.map((r) => r.here ? rangeShort(r.id) : tx('away.rangeShare', '{name} +{n}%', { name: rangeShort(r.id), n: Math.round((r.share || 0) * 100) })).join(' · ');
     const how = rec.onscreen ? T('onscreen', 'The range kept running while you were away.') : rec.desktop ? T('desktop', 'The range kept running while the window was hidden.') : rec.live ? T('mixed', 'Part of it at full pace, the rest at {n}% while the game slept.', { n: Math.round(rec.eff * 100) }) : T('rate', 'Your beetles worked at {n}% pace.', { n: Math.round(rec.eff * 100) });
     let buys = '';
     if (rec.buys.length) { const names = {}; for (const b of rec.buys) { const nm = ledgerItemName(b); names[nm] = (names[nm] || 0) + 1; } buys = `<p class="rr-awayledger">${esc(T('ledger', 'Gus bought: {list}', { list: Object.entries(names).slice(0, 4).map(([k, n]) => (n > 1 ? k + ' ×' + n : k)).join(', ') + (Object.keys(names).length > 4 ? ' …' : '') }))}</p>`; }
-    const m = openModal(`<div class="rr-awaycard"><div class="rr-awayhd"><canvas width="28" height="26" data-g></canvas><div><h2>${esc(T('title', 'While you were away'))}</h2><p class="rr-awaytime">${esc(T('time', 'Away for {t}', { t: timeTxt }))}</p></div></div><div class="rr-awayrows">${rows.join('')}</div>${giftRowHTML(rec.gift)}${tillNote ? `<p class="rr-awayhow rr-awaytill">${esc(tillNote)}</p>` : ''}<p class="rr-awayhow">${esc(how)}</p>${capNote ? `<p class="rr-awayhow">${esc(capNote)}</p>` : ''}<p class="rr-awayranges">${esc(T('ranges', 'Earning: {list}', { list: rangesTxt }))}</p>${buys}<div><button class="rr-btn gold rr-awaygo" data-collect data-x data-k="awaycollect">${esc(T('collect', 'Collect'))}</button></div></div>`, { sticky: true });
+    const ready = prestigeAvailable() ? T('ready', 'Ready · {part}', { part: buyBtnLabel() }) : '';
+    const m = openModal(`<div class="rr-awaycard"><div class="rr-awayhd"><canvas width="28" height="26" data-g></canvas><div><h2>${esc(T('title', 'While you were away'))}</h2><p class="rr-awaytime">${esc(T('time', 'Away for {t}', { t: timeTxt }))}</p></div></div>
+      ${film ? '<div data-nightshift></div>' : ''}${giftRowHTML(rec.gift)}<div class="rr-awayrows">${rows.join('')}</div>
+      ${ready ? `<p class="rr-awayready">${esc(ready)}</p>` : ''}${buys}
+      <details class="rr-awaydetails"><summary>${esc(T('details', 'Earnings and limits'))}</summary>
+      ${tillRow}${tillNote ? `<p class="rr-awayhow rr-awaytill">${esc(tillNote)}</p>` : ''}<p class="rr-awayhow">${esc(how)}</p>${capNote ? `<p class="rr-awayhow">${esc(capNote)}</p>` : ''}<p class="rr-awayranges">${esc(T('ranges', 'Earning: {list}', { list: rangesTxt }))}</p></details><div><button class="rr-btn gold rr-awaygo" data-collect data-x data-k="awaycollect">${esc(T('collect', 'Collect'))}</button></div></div>`, { sticky: true });
     m.classList.add('rr-awaymodal');
     try { drawGus(m.querySelector('[data-g]').getContext('2d'), false, 0, 'pleased'); } catch (e) { /* ignore */ }
     const num = m.querySelector('[data-count]');
-    if (!rm && num) { const tot = +num.dataset.count || 0, t0 = nowMs(), D = 1100; const iv = setInterval(() => { const k = clamp((nowMs() - t0) / D, 0, 1), e = 1 - Math.pow(1 - k, 3); num.textContent = '+' + fmt(Math.floor(tot * e)); if (k >= 1) clearInterval(iv); }, 50); m._iv = iv; } // ~20 text writes, the sim is paused under the card
+    if (film) {
+      crewBook().last = film;
+      mountShift(m.querySelector('[data-nightshift]'), film, false);
+      m.querySelector('[data-collect]').focus({ preventScroll: true });
+    }
+    if (!film && !rm && num) { const tot = +num.dataset.count || 0, t0 = nowMs(), D = 1100; const iv = setInterval(() => { const k = clamp((nowMs() - t0) / D, 0, 1), e = 1 - Math.pow(1 - k, 3); num.textContent = '+' + fmt(Math.floor(tot * e)); if (k >= 1) clearInterval(iv); }, 50); m._iv = iv; } // ~20 text writes, the sim is paused under the card
     const done = (e) => { if (e) e.stopPropagation(); if (m._iv) clearInterval(m._iv); if (num) num.textContent = '+' + fmt(rec.cash); awayCollectFx(m.querySelector('[data-collect]'), rec); closeModal(); awayCardOpen = false; emit('awayCollect', { cash: rec.cash, sec: Math.round(rec.sec), buys: rec.buys.length }); if (pendingFocusCard) { const fr = pendingFocusCard; pendingFocusCard = null; setTimeout(() => showFocusCard(fr), 600); } };
     m.querySelector('[data-collect]').addEventListener('click', done);
     sfx('special_ball', { volume: 0.5, pitch: 2 });
     emit('awayCard', { gift: rec.gift ? rec.gift.id : null, cash: rec.cash, sec: Math.round(rec.sec), balls: rec.balls, fireflies: rec.fireflies, chests: rec.chests, buys: rec.buys.length, ranges: rec.ranges.map((r) => r.id), eff: rec.eff, capH: rec.capH, desktop: rec.desktop, onscreen: !!rec.onscreen, over: till ? rec.over : 0, tillPart: till ? till.part : 0 });
     const gd = rec.gift && giftDef(rec.gift.id); if (gd) ogSfx('chest_sparkle', null, { volume: 0.35 });
-    announce(T('title', 'While you were away') + '. ' + T('acorns', 'Acorns') + ' +' + fmt(rec.cash) + (till ? '. ' + T('tillRow', 'Over the till, not paid') + ' ' + fmt(rec.over) + '. ' + tillNote : '') + (gd ? '. ' + tx('gifts.row', 'From {who}: {item}', { who: giftWho(gd), item: giftItem(gd) }) + '. ' + giftNote(gd) : ''));
+    announce(T('title', 'While you were away') + '. ' + T('acorns', 'Acorns') + ' +' + fmt(rec.cash) + (ready ? '. ' + ready : '') + (gd ? '. ' + tx('gifts.row', 'From {who}: {item}', { who: giftWho(gd), item: giftItem(gd) }) + '. ' + giftNote(gd) : '') + (till ? '. ' + tillNote : ''));
     return true;
   }
   /** Collect: coins fly from the button to the wallet (a few DOM coins on the compositor; none under reduced motion) */
@@ -42581,7 +42917,7 @@ a.rr-linkbtn{display:inline-flex;align-items:center;justify-content:center;box-s
   /** you're playing (input in the last idleSec, the auto rat's delay, or on the move): then he keeps out of your way and works at
    *  playPace. Left alone, the field is his at full pace (the auto rat's job, Ben 2026-11-07) */
   const pipYouActive = () => { const p = world.player; return !!p && ((p.idleT || 0) < ((PIP_() || {}).idleSec || 4) || !!p.moving || !!p.target || !!p.stick); };
-  const pipYouZone = () => { const p = world.player; return pipYouActive() ? Math.max(36, playerReach(p.x, p.y) * feel.pickupRadiusMult * feel.magnet.mult + 6) : 0; };
+  const pipYouZone = () => { const p = world.player; return pipYouActive() ? Math.max(36, playerReach(p.x, p.y) * feel.pickupRadiusMult * ratMagnet() + 6) : 0; };
   /** Pip calls the beetles (Eye 2+): up to calls[l] seeking beetles head for the bunch he marked */
   function pipCall(P, g) {
     const A = PIP_(), el = asstLv('pip', 'eye') - 1, n = (A.calls || [])[el] | 0; if (!n || !g || !g.b || g.n < 4) return;
@@ -42856,6 +43192,7 @@ a.rr-linkbtn{display:inline-flex;align-items:center;justify-content:center;box-s
   // ---- world (re)build ----
   function resetWorld(newRun) {
     if (!newRun) refundSwings(); // a new run resets stock itself
+    world.one = null; world.oneWait = 0;
     world.balls = []; world.robots = []; world.golfers = []; world.timers = {}; world.tierQ = []; world.stockEmpty = state.stock <= 0; world.stockLowFired = false;
     world.req = null; world.reqT = null; world.crew = null; world.foreman = null; world.crewPostsFor = null; world.beltDone = false;
     world.house = Object.assign(houseXY(), { sq: sq() });
@@ -42863,7 +43200,9 @@ a.rr-linkbtn{display:inline-flex;align-items:center;justify-content:center;box-s
     buildGolfers(); resetGolferLife(); buildScenery(); initMechanic();
     // restore field balls from save, or pre-scatter at the very start
     if (!newRun && state.field.length) {
-      for (const f of state.field) { const b = newBall(f.t || 'range', f.x, f.y); b.trapped = !!f.tr; b.landed = true; if (f.lk && !b.trapped) b.lucky = true; if (b.trapped) { const zi = traps.zones.findIndex((z) => inTrapZone(z, b.x, b.y, 3)); b.zone = zi < 0 ? 0 : zi; } world.balls.push(b); } // QA pond review: zone was never restored (world.mech has no .zones), so reloaded trapped balls could never be fished/dug/raked by the rat
+      for (const f of state.field) { const b = newBall(f.t || 'range', f.x, f.y); b.trapped = !!f.tr; b.landed = true; if (f.lk && !b.trapped) b.lucky = true;
+        if (ONE_ON && state.oneBall && f.one===1 && b.type==='range' && !world.one) { b.one=true; world.one=b; }
+        if (b.trapped) { const zi = traps.zones.findIndex((z) => inTrapZone(z, b.x, b.y, 3)); b.zone = zi < 0 ? 0 : zi; } world.balls.push(b); } // QA pond review: zone was never restored (world.mech has no .zones), so reloaded trapped balls could never be fished/dug/raked by the rat
     } else if (!state.started || newRun) {
       const pre = Math.min(state.stock, (R().opening && R().opening.preScatteredBalls) || 0);
       if (!state.started && state.rangeIdx === 0) {
@@ -42883,7 +43222,7 @@ a.rr-linkbtn{display:inline-flex;align-items:center;justify-content:center;box-s
   /** conserve circulation: everything not in stock/hoppers lives on the field */
   function syncWorldToState() {
     if (!state || mode === 'boot' || !world.ready) return;
-    state.field = world.balls.filter((b) => !b.demo).map((b) => { const o = { x: Math.round(b.x * 10) / 10, y: Math.round(b.y * 10) / 10, t: b.type, tr: b.trapped ? 1 : 0 }; if (b.lucky) o.lk = 1; return o; }); // lk: a fairy-ring lucky ball (DECISIONS 49)
+    state.field = world.balls.filter((b) => !b.demo).map((b) => { const o = { x: Math.round(b.x * 10) / 10, y: Math.round(b.y * 10) / 10, t: b.type, tr: b.trapped ? 1 : 0 }; if (b.lucky) o.lk = 1; if (b.one) o.one = 1; return o; }); // lk: a fairy-ring lucky ball (DECISIONS 49)
     // airborne swing balls count as field balls too (already in the array). Reserved swing balls go back to stock.
     state.robotsHop = world.robots.map((r) => Object.assign({}, r.hop));
   }
@@ -44148,7 +44487,7 @@ a.rr-linkbtn{display:inline-flex;align-items:center;justify-content:center;box-s
   const MUDHALF = { on: QS.get('mudhalf') !== '0' }; // Ben's 25 Nov notes 31 ("the range is a bit noisy"): about half Mudbank's mud patches; ?mudhalf=0: all of them
   const GULLTURF = { on: QS.get('gullturf') !== '0' }; // Ben's 25 Nov notes 27d: Gullhaven without the sandy scrapes (they read as litter); ?gullturf=0 brings them back
   function caFieldCanvas(A, rid, y0, y1) {
-    const key = rid + ':' + y0 + ':' + y1; if (CODEART.fieldCv && CODEART.fieldCv._key === key) return CODEART.fieldCv;
+    const key = rid + ':' + y0 + ':' + y1 + ':' + ART_PASS.on; if (CODEART.fieldCv && CODEART.fieldCv._key === key) return CODEART.fieldCv;
     const t0 = nowMs(), T = A.TILE / 2, cols = Math.ceil(G.W / T), hh = Math.ceil(y1 - y0);
     if (CODEART.fieldCv) { CODEART.fieldCv.width = CODEART.fieldCv.height = 1; CODEART.fieldCv = null; } // one composed field at a time (free the old one now)
     const f = caCanvas(A.ground(rid, G.W * 2, hh * 2, A.TILE)), q = f.getContext('2d');
@@ -44169,6 +44508,7 @@ a.rr-linkbtn{display:inline-flex;align-items:center;justify-content:center;box-s
       }
       q.drawImage(ts[s].edge, (G.W - T) * 2, j * T * 2); // the right-hand rough, flush with the edge
     }
+    if (ART_PASS.on) courseCut(q, rid, f.width, f.height);
     f._key = key; CODEART.fieldCv = f; CODEART.ms = nowMs() - t0; CODEART.n++;
     return f;
   }
@@ -44259,6 +44599,8 @@ a.rr-linkbtn{display:inline-flex;align-items:center;justify-content:center;box-s
     if (R && R.frames[0]) g.drawImage(R.frames[0], x1, 33 - R.oy, R.w, R.h);
     g.restore();
   }
+  // Drawing an extra frame must never advance the simulation's random sequence.
+  const paintRandom = mulberry(0x5ead), paintRand = (a, b) => a + paintRandom() * (b - a);
   function buildBackground() {
     const br = bgRes(); if (!bgCanvas || bgCanvas.width !== G.W * br || bgCanvas.height !== G.H * br) bgCanvas = makeCanvas(G.W * br, G.H * br); // code art: 2x (every art px), off: 1x
     const g = bgCanvas.getContext('2d'); g.setTransform(br, 0, 0, br, 0, 0); g.imageSmoothingEnabled = false;
@@ -44285,7 +44627,7 @@ a.rr-linkbtn{display:inline-flex;align-items:center;justify-content:center;box-s
     }
     // tee strip texture
     g.fillStyle = shade(th.rough, -0.12);
-    for (let i = 0; i < 70; i++) { const p = G.toXY(rnd(), rand(39, G.fieldD0 - 1)); g.fillRect(Math.round(p.x), Math.round(p.y), 1, 1); }
+    for (let i = 0; i < 70; i++) { const p = G.toXY(rnd(), paintRand(39, G.fieldD0 - 1)); g.fillRect(Math.round(p.x), Math.round(p.y), 1, 1); }
     // the mown field: the code art's tiles over a mottled ground, or today's stripes, speckle, mud and patches. With the code
     // art on, today's field is still walked on a null canvas: its seeded draws keep rnd in step, so what comes after it
     // (Mudbank's frayed net) lands exactly where it always did
@@ -44307,6 +44649,7 @@ a.rr-linkbtn{display:inline-flex;align-items:center;justify-content:center;box-s
       g.globalAlpha = 0.35; g.fillStyle = '#fffaee'; for (let y = G.netD; y < G.endD; y += 4) g.fillRect(0, y, G.W, 0.5); g.globalAlpha = 1; g.fillStyle = net;
     } else { for (let x = 0; x < G.W; x += 3) g.fillRect(x, G.netD, 1, G.endD - G.netD); for (let y = G.netD; y < G.endD; y += 3) g.fillRect(0, y, G.W, 1); }
     if (rid === 'muni') { g.fillStyle = th.fence; for (let i = 0; i < 6; i++) { const p = G.toXY(rnd(), G.netD + 2); g.fillRect(Math.round(p.x), Math.round(p.y), 4, 5); } } // frayed holes
+    if (ART_PASS.on && !STRIP.on) courseBorder(g, rid);
     if (!STRIP.on) for (let a = 0.02; a < 1; a += 0.16) { const p = G.toXY(a, G.endD - 1); drawSprite(g, 'net_post', p.x, p.y); }
     try { if (mode === 'game') drawRangeCosmeticsBg(g); } catch (e) { /* cosmetics never break the field */ }
     bgDirty = false; bgSerial++; gfxWarm(); if (AMB.skyC) AMB.skyC._ok = false; // the 30 Hz sky redraws now too
@@ -44381,7 +44724,7 @@ a.rr-linkbtn{display:inline-flex;align-items:center;justify-content:center;box-s
     const grow = (k, x, y, w, h) => { const o = B[k]; if (x < o[0]) o[0] = x; if (y < o[1]) o[1] = y; if (x + w > o[2]) o[2] = x + w; if (y + h > o[3]) o[3] = y + h; };
     const ringE = getSprite(ballSprNow('glow')), ringImg = ringE && ringE.frames[0];
     for (const b of world.balls) {
-      if (!restStatic(b)) { b._rl = false; continue; }
+      if (b.one || !restStatic(b)) { b._rl = false; continue; }
       let name = ballSpr(b.type);
       if (b.type === 'glow' && name === 'ball_glow') { const k = glowShow(); if (k <= 0.02) name = 'ball_range'; else if (k < 1) { b._rl = false; continue; } } // dawn / dusk crossfade: live
       const e = getSprite(name); if (!e || (e.res || 1) !== 1) { b._rl = false; continue; }
@@ -44619,6 +44962,10 @@ a.rr-linkbtn{display:inline-flex;align-items:center;justify-content:center;box-s
     if (b.lit && !ballBatch) { g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = 'rgba(232,137,44,0.35)'; g.beginPath(); g.arc(b.x, y - 1, 3, 0, 6.3); g.fill(); g.restore(); }
     if (air && b.z > 4) { const sc = 1 + clamp(b.z / 60, 0, 0.6); drawSprite(g, name, b.x, y, { frame: fr, sx: sc, sy: sc, swap: sw }); g.fillStyle = '#ffffff'; g.fillRect(Math.round(b.x) - 1, Math.round(y) - 2, 1, 1); } // bigger + glint when high
     else { if (hcOn()) { const e = getSprite(name, sw); if (e) hcRing(g, e.frames[((fr | 0) % e.frames.length + e.frames.length) % e.frames.length], Math.round(b.x - e.ox), Math.round(y - e.oy), e.w, e.h, '#1a110c'); } drawSprite(g, name, b.x, y, sw ? { frame: fr, swap: sw } : { frame: fr }); } // high contrast: dark ring
+    if (b.one && !b.tip) {
+      const x0 = Math.round(b.x), y0 = Math.round(y);
+      g.fillStyle = '#b52f29'; g.fillRect(x0, y0-2, 1, 2); g.fillRect(x0-1, y0, 1, 1);
+    }
     // audio-cue visual: a ball aimed at the rat marks its landing spot with a dashed warning ring (plus 'Fore!' at the golfer)
     if (air && b.aimed && !b.landed) { const r = 3 + clamp(b.z / 10, 0, 4), alt = !noFlash() && (renderMs / AIM_RING_MS | 0) % 2; g.save(); g.strokeStyle = alt ? '#fffaee' : '#e8a193'; g.lineWidth = 1; g.setLineDash([2, 2]); g.beginPath(); g.ellipse(Math.round(b.x) + 0.5, Math.round(b.y) + 0.5, r, r * 0.6, 0, 0, 6.283); g.stroke(); g.restore(); }
     // a11y audit M3: under Less motion every marker holds still (no bob, no ring pulse, no orbit, the tour glint steady); the
@@ -44948,6 +45295,58 @@ a.rr-linkbtn{display:inline-flex;align-items:center;justify-content:center;box-s
     return (state.stats.deposits | 0) < HOME_HINT_TRIPS || renderMs - fullSince > HOME_HINT_WAIT;
   }
   /** a beetle's basket bar: dark 8x2, then the fill (gold when full) */
+  // Three dimpled balls on a little enamel pin, then a short wake and a check
+  // at the actual drop. Keep the cue above the night tint and clear of the HUD.
+  function drawRelay(g) {
+    const p = world.player, a = p && p.relay;
+    if (!a || rangeId() !== 'resort') return;
+    const ink = '#2a1c16', gold = '#f2c641', pool = '#2f5486', mint = '#9fd0e2', cream = '#fffaee';
+    const still = RM_() || noFlash();
+    const px = (x, y, w, h, c) => { g.fillStyle = c; g.fillRect(Math.round(x), Math.round(y), w, h); };
+    const pin = (x, y, done) => {
+      const w = done ? 6 : 10;
+      px(x-w+2, y-5, 2*w-3, 10, ink); px(x-w, y-3, 2*w+1, 6, ink);
+      px(x-w+1, y-4, 2*w-1, 8, gold); px(x-w+2, y-3, 2*w-3, 6, pool);
+      px(x-w+2, y-4, w, 1, '#fff2a6'); px(x+2, y+3, w-3, 1, '#b98a2c');
+      px(x-2, y+5, 5, 1, ink); px(x-1, y+6, 3, 1, ink); px(x-1, y+4, 3, 2, gold);
+      if (done) {
+        for (let i = -3; i <= 3; i++) px(x+i, y+1-Math.abs(i+1), 2, 2, mint);
+      } else {
+        for (let i = -5; i <= 5; i += 5) {
+          px(x+i-1, y-2, 2, 4, mint); px(x+i-2, y-1, 4, 2, mint);
+          px(x+i-1, y-2, 2, 2, cream); px(x+i-2, y-1, 2, 2, cream);
+        }
+      }
+    };
+    if (a.target) {
+      const b = a.target, bob = still ? 0 : Math.round(Math.sin(gameT * 6));
+      pin(clamp(b.x, 11, G.W-12), b.y-21+bob, false);
+    }
+    // Even the fastest upgraded beetle can get home in a few frames. Let the
+    // ripples settle along that short path instead of slowing the actual run.
+    const run = a.wake;
+    if (run && !still) {
+      const tip = run.bug || a.arrival;
+      const dx = tip.x - run.x, dy = tip.y - run.y, length = Math.hypot(dx, dy) || 1;
+      const fade = a.arrival ? (gameT - a.arrival.at) / 0.58 : 0;
+      for (let d = 6; d < length - 5; d += 7) {
+        const age = Math.max(0, 1 - d / length) * 0.55 + fade;
+        if (age >= 1) continue;
+        for (const side of [-1, 1]) {
+          const u = side * (2 + 7 * age), k = age < 0.48 ? 2 : 1;
+          const x = run.x + (d * dx - u * dy) / length, y = run.y + (d * dy + u * dx) / length - 2;
+          px(x-1, y, k+2, k+1, '#4cb5ae'); px(x, y-1, k, k+1, mint); px(x, y-1, 1, 1, cream);
+        }
+      }
+    }
+    if (run && run.bug) {
+      const x = run.bug.x, y = run.bug.y - 2;
+      px(x-4, y-11, 9, 3, ink); px(x-3, y-10, 7, 1, mint);
+      for (let i = -1; i <= 1; i++) { px(x+i*3-1, y-13, 3, 3, ink); px(x+i*3, y-12, 1, 2, gold); }
+    }
+    if (a.arrival && gameT - a.arrival.at < 0.85) pin(a.arrival.x, a.arrival.y-17, true);
+  }
+
   function robotBarPx(g, x, y, fw, full) { g.fillStyle = '#2a1c16'; g.fillRect(x - 4, y - 12, 8, 2); g.fillStyle = full ? '#f2c641' : '#a9bd5a'; g.fillRect(x - 4, y - 12, fw, 2); }
   /** one paw print of the way home (alpha a; the toes point along tx / ty) */
   function pawPx(g, x, y, a, tx, ty, nx, ny) {
@@ -45063,12 +45462,15 @@ a.rr-linkbtn{display:inline-flex;align-items:center;justify-content:center;box-s
         if (r.hopN > 0) { const fill = clamp(r.hopN / Math.max(1, rcap), 0, 1), fw = Math.max(1, Math.round(8 * fill)), full = fill >= 1, bx = Math.round(r.x), by = Math.round(r.y);
           if (stOn('rbar') && g === ctx && g.globalAlpha === 1) stamp(g, 'rbar:' + fw + (full ? 'f' : ''), bx, by, 4, 12, 8, 2, (q, X, Y) => robotBarPx(q, X, Y, fw, full)); // perf (Pip at work, 2026-11-07): one blit, was 2 fills
           else robotBarPx(g, bx, by, fw, full); }
+        if (ART_PASS.on && !r.demo && !r.nap && swarmState().type === 'clockwork') courseKey(g, r);
+        if (CREW_ON && !r.demo && !r.nap) crewPin(g, r);
         if (r.nap) drawZ(g, r.x + 2, r.y - 13, (r.id | 0) * 0.37);
         if (r.called > 0) drawCalled(g, r); // Pip called it over (DECISIONS 48)
       } });
       if (mode === 'game' && world.pip) { const P = world.pip; list.push({ x: P.x, y: P.y, d: () => drawPip(g, P) }); } // Pip, the apprentice rat (DECISIONS 48)
       const p = world.player;
-      if (p && mode === 'game') list.push({ y: p.y, sh: wadeSink(p) ? null : [p.x, p.y, shadeW(playerSpriteName(p), 1)], d: () => {
+      // During the close-up the foreground sprite stands in for the field rat.
+      if (p && mode === 'game' && !M2.el && !(PO.scene && PO.scene.pairVisible)) list.push({ y: p.y, sh: wadeSink(p) ? null : [p.x, p.y, shadeW(playerSpriteName(p), 1)], d: () => {
         let name = playerSpriteName(p); const e = getSprite(name, playerSwapKey(name));
         const frame = p.moving || p.stun > 0 ? frameAt(e, p.animMs) : 0;
         drawReachRing(g, p);
@@ -45107,7 +45509,9 @@ a.rr-linkbtn{display:inline-flex;align-items:center;justify-content:center;box-s
         // pixel or two; a walking rat now rises a pixel on the passing frames (the art's anim.contact lists the feet-down
         // ones) so every step reads. Not on the tractor (it has wheels), not rolling, not under Less motion. ?ratbob=0: off
         const am = (e.meta && e.meta.anim) || {}, stepBob = RATBOB.on && p.moving && !p.roll && !RM_() && Array.isArray(am.contact) && (gearDef().id || 'hands') !== 'tractor' && !am.contact.includes(rfr) ? 1 : 0;
-        drawRat(g, p.x, p.y + sink - stepBob, { sub: true, sprite: name, frame: rfr, flip: p.flip, sx: sqX(p.sq) * (1 - breath * 0.5) * rsx, sy: sqY(p.sq) * (1 + breath) * rsy, breathUp, overlay: (gc, hp) => { if (!p.roll) drawHopperPile(gc, p, hp); } });
+        const actY = p.y + sink - stepBob + ratPose(p);
+        drawRat(g, p.x, actY, { sub: true, sprite: name, frame: rfr, flip: p.flip, sx: sqX(p.sq) * (1 - breath * 0.5) * rsx, sy: sqY(p.sq) * (1 + breath) * rsy, breathUp, overlay: (gc, hp) => { if (!p.roll) drawHopperPile(gc, p, hp); } });
+        if (p.act) ratPaw(g, p, actY);
         if (sink) { g.restore(); const sh = RM_() ? 0 : ((renderMs / 160) | 0) & 1; g.globalAlpha = 0.85; g.fillStyle = '#e8f6f8'; g.fillRect(Math.round(p.x) - 4 + sh, wy - 1, 3, 1); g.fillRect(Math.round(p.x) + 1 + sh, wy - 1, 3, 1); g.fillStyle = '#2f7f86'; g.globalAlpha = 0.5; g.fillRect(Math.round(p.x) - 3, wy, 7, 1); g.globalAlpha = 1; } // the waterline round its middle
         if (spun) g.restore();
         drawDodgePips(g, p);
@@ -45141,11 +45545,12 @@ a.rr-linkbtn{display:inline-flex;align-items:center;justify-content:center;box-s
     if (bgDirty) buildBackground();
     g.setTransform(renderScale, 0, 0, renderScale, VPAD * renderScale, 0); g.imageSmoothingEnabled = false;
     let sx = 0, sy = 0;
-    if (fxState.shake > 0) { sx = Math.round(rand(-1, 1) * fxState.shake); sy = Math.round(rand(-1, 1) * fxState.shake); }
+    if (fxState.shake > 0) { sx = Math.round(paintRand(-1, 1) * fxState.shake); sy = Math.round(paintRand(-1, 1) * fxState.shake); }
     sx += Math.round(fxState.nudge.x); sy += Math.round(fxState.nudge.y);
     g.clearRect(-VPAD, 0, G.W + 2 * VPAD, G.H);
     g.translate(sx, sy);
     drawTufts(g); // the cached background + tufts (one ground layer)
+    crewRail(g);
     if (world.mech && world.mech.render) world.mech.render(g, 'ground');
     drawOakShadow(g); // Oakridge's oak: its shade on the grass
     escRenderGround(g); // conveyor belt, request items
@@ -45211,6 +45616,7 @@ a.rr-linkbtn{display:inline-flex;align-items:center;justify-content:center;box-s
     ambientPass(g);
     beatPropsGlow(g); // DECISIONS 49: the beat props' own light over the night grade
     if (ODD.cur) oddGlow(g); // §OG a happening's light (the lantern wedding, the star shower)
+    if (LAGOON_RELAY && mode === 'game') drawRelay(g);
     drawFrMark(g); // the first-time pointer (over the night grade, so it reads in the dark)
     drawRakeReadout(g); // Gullhaven: balls left in the pot being raked, then its done tick (over the night grade and the fog)
     drawCosShow(g); // a cosmetic just put on: where it is
@@ -45527,7 +45933,7 @@ a.rr-linkbtn{display:inline-flex;align-items:center;justify-content:center;box-s
     if (!want) { AMB.lampOn[id] = 0; return 0; }
     if (!AMB.lampOn[id]) {
       AMB.lampOn[id] = renderMs;
-      if (mode === 'game' && lightsLevel() < 1 && renderMs - AMB.lastBuzz > 160) { AMB.lastBuzz = renderMs; sfx('lantern_on', { volume: 0.16, pitch: rand(-2, 3) }); }
+      if (mode === 'game' && lightsLevel() < 1 && renderMs - AMB.lastBuzz > 160) { AMB.lastBuzz = renderMs; sfx('lantern_on', { volume: 0.16, pitch: paintRand(-2, 3) }); }
     }
     const age = renderMs - AMB.lampOn[id];
     if (age < 380 && !reducedMotion()) return ((age / 64) | 0) % 3 === 1 ? 0.12 : 1;
@@ -45763,8 +46169,8 @@ a.rr-linkbtn{display:inline-flex;align-items:center;justify-content:center;box-s
     if (!alwaysNight() && k.st < 0.2 && mode === 'game') {
       AMB.birdT -= dt;
       if (AMB.birdT <= 0) {
-        AMB.birdT = rand(30, 75);
-        const dir = Math.random() < 0.5 ? 1 : -1, n = 3 + ((Math.random() * 3) | 0), y = rand(6, 16), v = rand(9, 14) * (red ? 0.6 : 1);
+        AMB.birdT = paintRand(30, 75);
+        const dir = paintRandom() < 0.5 ? 1 : -1, n = 3 + ((paintRandom() * 3) | 0), y = paintRand(6, 16), v = paintRand(9, 14) * (red ? 0.6 : 1);
         for (let i = 0; i < n; i++) { const r = Math.ceil(i / 2); AMB.birds.push({ x: (dir > 0 ? -6 : G.W + 6) - dir * r * 5, y: y + (i % 2 ? -1 : 1) * r * 2, v: v * dir, ph: i * 0.4 }); }
       }
     }
@@ -45916,7 +46322,7 @@ a.rr-linkbtn{display:inline-flex;align-items:center;justify-content:center;box-s
       const flS = fl.map((v, i) => v > 0 && steady('flood' + i)), blS = bl.map((v, i) => v > 0 && steady('bay' + i)), dlS = dl.map((v, i) => v > 0 && steady('deck' + i)), tlS = tl.map((v, i) => v > 0 && steady('terr' + i));
       const hlS = hl === 0 || steady('house');
       const sig = [rid, th.night ? 1 : 0, flS.join(), blS.join(), dlS.join(), tlS.join(), tls.length, hlS ? hl : 'f', lit, posts.join(), dls.length, h ? (h.x | 0) + ',' + (h.y | 0) : '', world.scenery.length,
-        (world.pools || []).map((q) => (q.x | 0) + ':' + (q.r | 0) + (q.pw ? 'p' : '')).join(), game && !isOpen(), G.teeD, RS, caMaskSig(), NLOOK.id, dcOn('dots') ? 'nd' : '', NB.id].join('|');
+        (world.pools || []).map((q) => (q.x | 0) + ':' + (q.r | 0) + (q.pw ? 'p' : '')).join(), game && !isOpen(), G.teeD, RS, caMaskSig(), NLOOK.id, ART_PASS.on, dcOn('dots') ? 'nd' : '', NB.id].join('|');
       const lampHoles = (m, st) => {
         floods.forEach((f, i) => { if (fl[i] && flS[i] === st) { blob(m, 'white', lerp(f.x, f.aim * G.W, 0.75), 168, 40, 118, 0.62 * fl[i]); blob(m, 'white', f.x, f.top + 2, 10, 8, 0.9 * fl[i]); } });
         posts.forEach((x, i) => { if (bl[i] && blS[i] === st) { blob(m, 'white', x + 10, G.teeD - 10, 18, 20, bl[i]); blob(m, 'white', x + 10, G.teeD - 2, 22, 10, 0.9 * bl[i]); } });
@@ -46107,7 +46513,13 @@ a.rr-linkbtn{display:inline-flex;align-items:center;justify-content:center;box-s
         g.globalAlpha = TORCH.k; g.fillStyle = '#4a3220'; g.fillRect(T.hx, T.hy + 1, 1, 4); g.fillStyle = '#6b4a2e'; g.fillRect(T.hx, T.hy + 1, 1, 2);
         g.fillStyle = '#f2a65a'; g.fillRect(T.hx - 1, T.hy - 1, 3, 2); g.fillStyle = '#ffd27a'; g.fillRect(T.hx, T.hy - 2 + (fl > 0.93 ? -1 : 0), 1, 2); g.fillStyle = '#fffad6'; g.fillRect(T.hx, T.hy - 1, 1, 1);
         g.globalAlpha = 1;
-        if (!reducedMotion() && Math.random() < 0.06) fx.particles('ember', T.hx, T.hy - 3, 1, { colors: ['#ffd27a', '#f2a65a'], speed: 6, up: 14, g: -10, life: 0.6, size: 1, add: true });
+        // Two clocked embers. A draw neither spawns particles nor consumes gameplay randomness.
+        if (!red) for (let j = 0; j < 2; j++) {
+          const u = (renderMs / (j ? 610 : 740) + j * 0.45) % 1;
+          g.globalAlpha = (1 - u) * TORCH.k; g.fillStyle = j ? '#ffd27a' : '#f2a65a';
+          g.fillRect(Math.round(T.hx + Math.sin(u * 5 + j * 3) * u * 3), Math.round(T.hy - 3 - 10 * u), 1, 1);
+        }
+        g.globalAlpha = 1;
       }
       { const MX = AMB.moteX || (AMB.moteX = []), MY = AMB.moteY || (AMB.moteY = []); MX.length = MY.length = 0; // the moths round the flood heads (one fill: 'lamp')
         floods.forEach((f, i) => { if (!fl[i]) return; const sl = red ? 0.25 : 1; for (let m = 0; m < 3; m++) { const t = renderMs / 1000 * (1.3 + m * 0.4) * sl + m * 2.1 + i; MX.push(Math.round(f.x + Math.cos(t) * (4 + m * 2))); MY.push(Math.round(f.top + 3 + Math.sin(t * 1.3) * (2 + m))); } });
@@ -46561,6 +46973,8 @@ a.rr-linkbtn{display:inline-flex;align-items:center;justify-content:center;box-s
     for (let y = 0, i = 0; y < H; y++) for (let x = 0; x < W; x++, i++) {
       let v = L[i];
       if (B && v > 0) { let k = 0; while (k < B.length - 2 && v >= B[k + 1]) k++; if (!(k === 0 && smooth)) { const f = (v - B[k]) / (B[k + 1] - B[k]); v = f > BAYER4[((y & 3) << 2) | (x & 3)] ? B[k + 1] : B[k]; } }
+      // Keep lantern reach and the pool boundary. Soften the checkerboard between the light bands.
+      if (ART_PASS.on) v = L[i] * 0.78 + v * 0.22;
       const aN = cfg.dark * (1 - v), aW = v * cfg.warm, a = Math.min(1, aN + aW), C = P[i] ? A1 : A0, o = i << 2;
       if (a > 0) { md[o] = (T[0] * aN + C[0] * aW) / a; md[o + 1] = (T[1] * aN + C[1] * aW) / a; md[o + 2] = (T[2] * aN + C[2] * aW) / a; } md[o + 3] = Math.round(a * 255);
       wd[o] = C[0]; wd[o + 1] = C[1]; wd[o + 2] = C[2]; wd[o + 3] = Math.round(aW * 255);
@@ -46777,7 +47191,7 @@ a.rr-linkbtn{display:inline-flex;align-items:center;justify-content:center;box-s
   //     beetle's back (it shows the balls it carries)
   //   Wind-Up Springs: every trailEvery levels a longer trail behind a running beetle (dust, then sparks, then gold)
   //   your route's row (Posh Buckets / the Washer / the Polish; Posh Buckets where there's no School): every ballEvery
-  //     levels the plain balls take the next colour (cream, sky, rose, lilac, pearl; not gold: gold means a tip or a special ball)
+  //     levels the stand takes the next trim. Only ?ballcolours=1 puts those colours back on ordinary balls.
   // Code-drawn in the game's palette (placeholder until PixelLab, like the buckets). Shop rows say "New look at Lv N".
   // ?looks=0 turns them off (compare). Cosmetic only: nothing here touches the economy.
   const LOOKS_ON = QS.get('looks') !== '0';
@@ -46835,7 +47249,7 @@ a.rr-linkbtn{display:inline-flex;align-items:center;justify-content:center;box-s
   /** once a frame: the balls' colour; a tier that went up since the last look gets a small moment (a sparkle where it shows) */
   function lookTick() {
     if (mode !== 'game' || !state) { LOOKB.name = null; return; }
-    const bt = ballTier(); LOOKB.name = bt > 0 ? ballLookName(bt) : null;
+    const bt = ballTier(); LOOKB.name = QS.get('ballcolours') === '1' && bt > 0 ? ballLookName(bt) : null;
     const k = rangeId() + '|' + lookSig() + '|' + lookTier('washer') + '|' + lookTier('robotcap') + '|' + lookTier('robotspeed') + '|' + bt;
     if (lookSeen && lookSeen !== k) {
       const [r0, s0, w0, c0, p0, b0] = lookSeen.split('|'), same = r0 === rangeId() && s0 === lookSig();
@@ -47370,7 +47784,7 @@ a.rr-linkbtn{display:inline-flex;align-items:center;justify-content:center;box-s
       const t = AMB.deck.pop - 1; AMB.deck.sy = reducedMotion() ? 1 : clamp(1 + 2.70158 * t * t * t + 1.70158 * t * t, 0.05, 1.2);
       const fy = deckFeet();
       list.push({ y: fy - 0.5, d: () => { drawDeck(g, false); for (const gf of world.golfers) if (onDeck(gf)) drawMat(g, gf); } });
-      list.push({ y: fy + 0.5, d: () => drawDeck(g, true) });
+      list.push({ y: fy + 0.5, d: () => { drawDeck(g, true); crewRoof(g); } });
       if (mode === 'game' && lvl('deck') > 0 && cbHere()) list.push({ y: fy + 0.65, d: () => drawGrandstand(g) }); // §CB: the Grandstand
       if (mode === 'game' && teeDressingId()) list.push({ y: fy + 0.6, d: () => { try { drawTeeDressing(g, deckBase() - (deckBase() - fy) * AMB.deck.sy + TEE_RAIL_DY, AMB.deck.sy !== 1); } catch (e) { /* ignore */ } } }); // the tee string on the balcony rail, tied to the deck's posts
     }
@@ -47796,6 +48210,749 @@ a.rr-linkbtn{display:inline-flex;align-items:center;justify-content:center;box-s
   function duckBalls() { const D = world.ducks; let n = 0; if (D && Array.isArray(D.kids)) for (const k of D.kids) if (k.ball && !SPECIAL_IDS.includes(k.ball.type)) n++; return n; }
   function resetGolferLife() { AMB.leavers = []; AMB.arrivals = []; AMB.deck.quiet = true; AMB.deck.on = false; }
 
+  // Visual comparison for the playtest. Neither preference nor art cache goes in a save.
+  const ART_PASS = { on: W.RR_ART_PASS == null ? QS.get('artpass') !== '0' : !!W.RR_ART_PASS, icons: {}, style: null };
+  // Each range has its own cloth colour, shadow, trim and two tones of cut grass.
+  const COURSE_ART = {
+    muni:   ['#c47b3e', '#743b27', '#ffd284', '#788944', '#81934d'],
+    county: ['#bf4f30', '#742c26', '#ffbc57', '#528037', '#5c8b3e'],
+    resort: ['#299e95', '#195456', '#9ce3ce', '#64a750', '#70b257'],
+    neon:   ['#8165a2', '#342b51', '#dbc0ea', '#1d403e', '#224a44'],
+    links:  ['#517c9d', '#2b415a', '#b5e3eb', '#819657', '#8ca15c']
+  };
+  // Original pixel emblems. Cattails, acorn, waterlily, jar and lighthouse.
+  const COURSE_MARKS = {
+    muni: [
+      '...............','........##.....','...##..#ao#....','..#ao#.#ao#....',
+      '..#ao#.#bo#..#.','..#bo#.#bo#.#g#','.#.##...##.#gh#','#g#.h...h.#gh#.',
+      '.#ghh.#.h.gh#..','..#gh#ghhgh#...','...#ghhghh#....','.##twwtggtt##..',
+      '#tccwwcttccct#.','.#bbccctwwtc#..','..##########...'],
+    county: [
+      '..........##...','.....##..#gh#..','....#ao##ggh#..','....#b#gggh#...',
+      '...####hh##....','..#oaaabb##....','.#aobboooab#...','#bbaboaobbb#...',
+      '#baaaobbaao#...','.#wyyaaoob#....','.#wyyyaoob#....','..#yyaoob#.....',
+      '...#aaob#......','....#ob#.......','.....##........'],
+    resort: [
+      '...............','.......#.......','......#w#......','..##.#wwp#.##..',
+      '..#w##wpp##w#..','..#pwwpppwwp#..','.##ppwywyppp##.','.#wpppyyppppw#.',
+      '..#rpppppppr#..','.##grrrrrrrg##.','#wggg#####gghh#','#ggggh#ggghhhh#',
+      '.#hhh#.hhhhh##.','..###..####....','...............'],
+    neon: [
+      '.....#####.....','....#a###o#....','....#b#.#b#....','...#########...',
+      '..#gyyaaaoob#..','...#bbbbbbb#...','..#wtttccttc#..','..#wtcctytcc#..',
+      '..#ctycywycc#..','..#cywycyctc#..','..#ttyccctcc#..','..#cctttcttb#..',
+      '...#cccccbb#...','....#######....','...............'],
+    links: [
+      '.......#.......','......#r#......','.....#aar#.....','....#######....',
+      '....#ywywy#....','...#########...','.....#www#.....','.....#wss#.....',
+      '....#rrrro#....','....#rrroo#....','....#wwwss#....','...#www#bss#...',
+      '...#wws#bss#...','.##ttcctttbc##.','...#########...'],
+    special: [
+      '..........#....','.........#y#...','..#####.#ywy#..','.#yyyya#.#y#...',
+      '#ywwwwaa#.#....','#ywwyayaa#.....','#yyyyyaaao#....','#yyaaaoaao#....',
+      '#ayaaaoaoo#....','.#aaaoaob#.....','.#oaooob#......','..#bbb##.......',
+      '...###.........','...............','...............'],
+    journal: [
+      '...............','...##########..','..#yywwwwwwwo#.','.#orbbaaaaaob#.',
+      '.#orrrrrrrro#..','.#or#####rrb#..','.#or#wwy#rrb#..','.#or#yyw#rrb#..',
+      '.#or#####rrb#..','.#orrrrrrrrb#..','.#bbbbbbbbb#...','.#wwwwwwwwwo#..',
+      '.#sssssrssso#..','..#####r####...','.......#.......']
+  };
+  function courseIcon(id) {
+    if (ART_PASS.icons[id]) return ART_PASS.icons[id];
+    const c = makeCanvas(15, 15), g = c.getContext('2d');
+    const ink = { '#': '#2a1c16', a: '#f2c641', o: '#b8864f', b: '#7d5636', g: '#a9bd5a', h: '#3d5a2e',
+      p: '#e8a193', r: '#c9473b', w: '#fffaee', y: '#fff2a6', s: '#9fd0e2', c: '#2f5486', t: '#4cb5ae' };
+    COURSE_MARKS[id].forEach((row, y) => {
+      for (let x = 0; x < row.length; x++) if (ink[row[x]]) { g.fillStyle = ink[row[x]]; g.fillRect(x, y, 1, 1); }
+    });
+    return (ART_PASS.icons[id] = 'url(' + c.toDataURL() + ')');
+  }
+
+  function artPassHud() {
+    const h = els().hud;
+    if (!h || !ART_PASS.on || !state) return;
+    const rid = rangeId(), colours = COURSE_ART[rid];
+    if (!colours) return;
+    h.dataset.artRange = rid; h.dataset.course = rangeShort(rid);
+    h.style.setProperty('--rr-course-icon', courseIcon(rid));
+    h.style.setProperty('--rr-course-trim', colours[2]);
+  }
+  function artPassToggle(on) {
+    if (on == null) return ART_PASS.on;
+    const r = layout.root;
+    ART_PASS.on = !!on;
+    if (!r) return ART_PASS.on;
+    if (ART_PASS.on && !ART_PASS.style) {
+      const css = document.createElement('style'); css.id = 'rr-art-comparison';
+      css.textContent = artPassStyles(); document.head.appendChild(css);
+      ART_PASS.style = css;
+      r.style.setProperty('--rr-journal', courseIcon('journal'));
+      r.style.setProperty('--rr-special', courseIcon('special'));
+      r.style.setProperty('--rr-roll', 'url(' + iconURL('icon_dodge', 2) + ')');
+    }
+    r.classList.toggle('rr-artpass', ART_PASS.on);
+    if (ART_PASS.on) artPassHud();
+    bgDirty = true;
+    return ART_PASS.on;
+  }
+
+  // Baked into the course, never a full-screen effect in the frame loop. Broad,
+  // gently banked mowing lines, darker verges, and a short shadow under the bays.
+  function courseCut(q, rid, width, height) {
+    const tone = COURSE_ART[rid];
+    if (!tone) return;
+    q.save();
+    q.globalAlpha = 0.62;
+    const slope = { muni: 0, county: 0.18, resort: -0.12, neon: 0, links: 0.22 }[rid];
+    const length = Math.ceil(width / 4);
+    for (let i = 0; i < length; i++) {
+      const offset = Math.round(slope * Math.abs(i * 4 - width / 2));
+      for (let y = -1; y < Math.ceil(height / 52) + 1; y++) {
+        q.fillStyle = tone[3 + (y & 1)]; q.fillRect(4 * i, y * 52 + offset, 4, 52);
+      }
+    }
+    const rnd = mulberry(hashStr('fringe:' + rid));
+    const ink = (x, y, w, h, c) => { q.fillStyle = c; q.fillRect(x, y, w, h); };
+    q.globalAlpha = 0.22;
+    const verge = rid === 'county' ? 22 : 14;
+    for (let y = 0; y < height; y += 3) {
+      const k = verge + Math.floor(4 * Math.sin(y / 27) + rnd() * 4);
+      ink(0, y, k, 3, '#2a3a22'); ink(width - k, y, k, 3, '#2a3a22');
+    }
+    // Flecks of clipped grass in small clusters, away from the busiest lanes.
+    q.globalAlpha = 0.26;
+    for (let j = 0; j < height / 3; j++) {
+      const x = Math.floor(rnd() * width), y = Math.floor(rnd() * height);
+      ink(x, y, 3, 1, '#3d5a2e'); ink(x+2, y-2, 1, 2, '#3d5a2e');
+      ink(x+4, y-1, 2, 1, rid === 'neon' ? '#4cb5ae' : '#efdfb6');
+    }
+    q.restore();
+  }
+
+  function courseBorder(g, rid) {
+    const tones = COURSE_ART[rid]; if (!tones) return;
+    const [main, dark, light] = tones, w = G.W, y = Math.round(G.fieldD0);
+    const bar = (x, b, width, height, c) => { g.fillStyle = c; g.fillRect(x, b, width, height); };
+    g.save();
+    // Wood footboard with alternating strips of course-coloured canvas and brass fasteners.
+    bar(0, y, w, 2, '#2a1c16'); bar(0, y-1, w, 1.5, main); bar(0, y+0.5, w, 1, dark);
+    for (let x = 1; x < w; x += 15) {
+      bar(x, y-1, 9, 0.5, light); bar(x, y-1, 1, 2.5, '#4b3226'); bar(x, y-0.5, 0.5, 0.5, '#f2c641');
+    }
+    bar(0, y+2, w, 2, 'rgba(42,28,22,0.16)'); bar(0, y+4, w, 1, 'rgba(42,28,22,0.07)');
+    // An inlaid rail breaks up the high-contrast net. Keep yard boards and target flags clear.
+    bar(0, G.netD, w, G.endD-G.netD, 'rgba(42,28,22,0.27)');
+    bar(0, G.netD-1, w, 2, '#2a1c16'); bar(0, G.netD-0.5, w, 1, '#b8864f');
+    bar(0, G.netD+1, w, 1, dark);
+    for (let x = 1; x < w; x += 15) { bar(x, G.netD-0.5, 1, 1, '#efdfb6'); bar(x+1, G.netD+0.5, 4, 0.5, '#7d5636'); }
+    // Small plants stay on the margins. They never use the bright white of a playable ball.
+    const inset = rid === 'county' ? 17 : 10;
+    for (let side = 0; side < 2; side++) {
+      for (let i = 0; i < 4; i++) {
+        const x = side ? w-inset : inset, b = Math.floor(y + (G.netD-y) * (0.12 + i*0.23 + side*0.08));
+        if ((world.flags || []).some(f => Math.abs(f.y-b)<11 && Math.abs(f.x-x)<15)) continue;
+        g.save(); g.translate(x, b); g.scale(side ? -0.5 : 0.5, 0.5);
+        const leaf = rid === 'neon' ? '#4cb5ae' : rid === 'links' ? '#cfca88' : '#a9bd5a';
+        bar(-6, -1, 15, 3, 'rgba(42,28,22,.32)'); bar(-4, -2, 10, 2, '#3d5a2e');
+        for (let k = -1; k < 2; k++) {
+          const u = k*4, h = k === 0 ? 9 : k < 0 ? 5 : 6;
+          bar(u, -h, 2, h, '#3d5a2e'); bar(u, -h, 1, h-2, leaf);
+          bar(u+k, 1-h, 1, 2, leaf); bar(u+k*2, -h, 1, 2, '#3d5a2e');
+          if (rid === 'muni') { // rust-coloured bulrushes
+            bar(u-1, -h-5, 3, 6, '#4b3226'); bar(u-1, -h-5, 2, 4, '#b8864f');
+          } else if (rid === 'county') { // fallen oak leaves
+            bar(u-2, -h+1, 6, 3, dark); bar(u, -h, 3, 3, main); bar(u, -h, 1, 2, light);
+          } else if (rid === 'resort') {
+            bar(u-2,-h,5,3,'#6e5390'); bar(u-1,-h-2,3,4,'#e8a193'); bar(u,-h,1,1,'#f2c641');
+          } else if (rid === 'neon') {
+            bar(u-2,-h,5,2,'#6e5390'); bar(u-1,-h-2,3,2,'#b98fcf'); bar(u,-h-2,1,1,'#9fd0e2');
+          } else { // sea thrift and wind-bent grass
+            bar(u+1, -h-2, 2, 3, leaf); bar(u+3, -h-4, 1, 3, leaf);
+            if (k === 0) { bar(u+1,-h-6,5,3,'#6e5390'); bar(u+2,-h-7,3,3,'#e8a193'); }
+          }
+        }
+        g.restore();
+      }
+    }
+    g.restore();
+  }
+
+  // Tiny brass winding key. The key stays attached to the beetle and clear
+  // of the load bar. The existing grade bands, helper markings and swatches stay visible.
+  function courseKey(g, r) {
+    const x = Math.round(r.x) + (r.flip ? 3 : -3), y = Math.round(r.y) - 6;
+    const narrow = r.mvT > 0 && !RM_() && (Math.floor(r.animMs / 180) & 1);
+    // Two poses cached at the game's render scale, shared by every beetle.
+    stamp(g, narrow ? 'windKey1' : 'windKey0', x, y, 3, 4, 6, 6, narrow ? keySide : keyFront);
+  }
+  function keySide(q, x, y) { keyPixels(q, x, y, 1.5); }
+  function keyFront(q, x, y) { keyPixels(q, x, y, 2.5); }
+  function keyPixels(q, x, y, k) {
+    q.fillStyle = '#2a1c16'; q.fillRect(x-1,y-2,2,4); q.fillRect(x-k,y-3,2*k,2.5);
+    q.fillStyle = '#b98a2c'; q.fillRect(x-0.5,y-2,1,3.5);
+    q.fillStyle = '#f2c641'; q.fillRect(x-k+0.5,y-2.5,2*k-1,1.5);
+    q.fillStyle = '#fff2a6'; q.fillRect(x-k+0.5,y-2.5,1,0.5);
+    if (k > 2) { q.fillStyle = '#4b3226'; q.fillRect(x-1.5,y-2,1,0.5); q.fillRect(x+0.5,y-2,1,0.5); }
+  }
+
+  // The field stays the same size. Keep the existing button boxes, focus
+  // rings, panel layout, custom skins and high-contrast mode intact.
+  function artPassStyles() {
+    const P = '#rr-root.rr-artpass[data-rr-skin="club"]:not(.rr-hc)';
+    return `
+${P} {
+  --ap-inset: inset 0 2px #fffaee,inset 0 -2px #b8864f;
+  --ap-gilt: inset 0 2px #b8864f,inset 0 -2px #2a1c16;
+  --ap-track: linear-gradient(#a9bd5a 0 33%,#6b8b3c 33% 66%,#3d5a2e 66%);
+  --ap-paper: #efdfb6;
+  --ap-ink: #2a1c16;
+  --ap-plank: repeating-linear-gradient(to bottom,#4b3226 0 14px,#472e24 14px 15px,#4b3226 15px 25px,#50372a 25px 26px);
+  --rr-bar-tx: none; --rr-bar-bg: #4b3226;
+}
+${P} :is(.rr-hud,.rr-bottom) {
+  background:var(--ap-plank);box-shadow:inset 0 2px #7d5636,inset 0 -2px #2a1c16;
+  border-color:#b8864f;
+}
+${P}:is(.rl-narrow,.rl-duo,.rl-whud):not(.rl-desk,.rr-large,.rl-hud2) .rr-hud[data-course]::after {
+  content:attr(data-course);grid-column:3;grid-row:1/3;min-width:0;max-width:100%;
+  box-sizing:border-box;white-space:normal;text-align:right;justify-self:end;
+  font:700 14px/15px var(--rr-font-label);color:var(--rr-course-trim);
+  padding:0 6px 0 34px;min-height:32px;display:grid;align-items:center;image-rendering:pixelated;pointer-events:none;
+  background:var(--rr-course-icon) no-repeat left center / 30px 30px;
+}
+${P} .rr-hud .rr-stat b {font-variant-numeric:tabular-nums}
+${P} .rr-hud .rl-rate{color:#cbe592}
+${P} .rr-bar .rr-lbl:not(:active):not([aria-pressed=true]){
+  border-color:transparent;border-image:none;box-shadow:none;background:none
+}
+${P} .rr-bar .rr-lbl small {color:#efdfb6}
+${P} .rr-bar .rr-lbl:is(:focus-visible,:hover) {background:#7d5636;box-shadow:var(--ap-gilt)}
+${P} .rl-gsheet .rr-sheethead .rl-gh>img,
+${P} :is([data-b=goals],[data-k=goalsbtn])>img {content:var(--rr-journal);image-rendering:pixelated}
+${P} .rl-goal[data-goal-id=special] .gi img {content:var(--rr-special);image-rendering:pixelated}
+${P} [data-k=row-dodge] img.ic {content:var(--rr-roll);image-rendering:pixelated}
+${P} .rr-bar .rr-lbl>img {image-rendering:pixelated;object-fit:contain}
+${P} :is(.rt-badge,.rl-shopdot) {border-radius:4px;box-shadow:0 1px 0 #2a1c16}
+${P} .rr-bottom>.rh-obj:not(.ready,.buy) {background:#2a1c16;border-image:none;border-color:#2a1c16;box-shadow:none}
+${P} .rh-obj:not(.ready,.buy) .bar {background:#7d5636}
+${P} .rh-obj:not(.ready,.buy) .bar>i {background:#a9bd5a}
+${P} .rh-obj:not(.ready,.buy) .n {color:#fffaee}
+${P} .rl-goal:not(.done),${P} .rr-gusbuy:not(.rr-tubeplan) {
+  color:var(--ap-ink);background:var(--ap-paper);border:2px solid #7d5636;
+  border-image:none;box-shadow:var(--ap-inset);--rr-goal-muted:#7d5636;--rr-text2:#7d5636;
+}
+${P} .rl-goal:not(.done) :is(.gn,.gt),${P} .rr-gusbuy:not(.rr-tubeplan) .nm {color:#2a1c16}
+${P} .rl-goal:not(.done) .gn span,${P} .rr-gusbuy:not(.rr-tubeplan) .ef {color:#7d5636}
+${P} .rr-gusbuy:not(.rr-tubeplan) .hd {color:#86292b}
+${P} .rl-goal:not(.done)::before {display:none}
+${P} .rl-goal:not(.done) .gi {background:transparent}
+${P} .rl-goal:not(.done) .gb i {background:var(--ap-track)}
+${P} .rl-pill {border-radius:2px;color:#fffaee}
+${P} .rl-goal .rl-reroll small {color:#efdfb6}
+${P} :is(.rr-reqpill,.rr-wind:not(:empty),.rr-toast,.rr-peek,.rr-bubble,.rr-prof,.rr-banner) {
+  border-radius:0;border-image:none;border-color:#2a1c16;
+  background:#4b3226;color:#fffaee;box-shadow:var(--ap-gilt);
+}
+${P} :is(.rr-reqpill,.rr-wind:not(:empty),.rr-toast) {
+  clip-path:polygon(0 3px,3px 3px,3px 0,calc(100% - 3px) 0,calc(100% - 3px) 3px,100% 3px,100% calc(100% - 3px),calc(100% - 3px) calc(100% - 3px),calc(100% - 3px) 100%,3px 100%,3px calc(100% - 3px),0 calc(100% - 3px))
+}
+${P} .rr-reqpill b {color:#efdfb6}
+${P} .rr-reqpill u {background:#a9bd5a}
+${P} .rr-toasts>.rr-toast {background:var(--ap-paper);color:var(--ap-ink);box-shadow:var(--ap-inset);text-wrap:balance;padding:4px 10px}
+${P} .rr-pop:not(.big,.huge) {border-radius:1px;background:#2a1c16;box-shadow:-2px 0 #2a1c16,2px 0 #2a1c16;font-size:calc(14px*var(--rr-fs));padding:1px 5px}
+${P} :is(.rr-pin,.rr-bubble) {border-radius:2px;background:#2a1c16}
+${P} .rr-ach.done:not(.active) {box-shadow:inset 4px 0 #a9bd5a,inset 0 2px #7d5636}
+${P} .rr-ach.haschest:not(.active) {box-shadow:inset 4px 0 #f2c641,inset 0 2px #7d5636}
+${P} .rr-prof.last{border-color:#f2c641}
+${P} .rr-prof-main .plus {border-radius:0;color:#fffaee}
+${P} .rr-prof.empty .plus {color:#f2c641}
+${P} .rr-row:not(.rr-gusbuy,.active,.rr-saverow) {
+  background:#4b3226;border-image:none;border-color:#2a1c16;box-shadow:inset 0 2px #7d5636,inset 0 -2px #39251c;
+}
+${P} .rr-row:not(.rr-gusbuy)>.ic {
+  background:#2a1c16;box-shadow:0 0 0 2px #7d5636,0 2px 0 2px #2a1c16;
+}
+${P} .rr-row:not(.rr-gusbuy) .ef {color:#efdfb6}
+${P} .rr-row .rr-lvpill {color:#efdfb6}
+${P} .rr-row .rr-buy.off:not(:hover) {color:#efdfb6!important;background:#4b3226;border-image:none;border-color:#7d5636}
+${P} .rr-row .rr-looknext {color:#cbe592}
+${P} :is(.rr-sheet,.rr-modal,.rl-card,.rr-dialog) {
+  --rr-panel:#39251c;--rr-text2:#efdfb6;--rr-line:#7d5636;
+}
+${P} :is(.rr-ach,.rr-toggle,.rr-amt,.rr-tab,.rr-lvpill,.rr-shopdot,.rr-awaycard,.rr-swatch,.rr-prof-main .go) {border-radius:2px}
+${P} :is(.rr-sheet,.rr-modal) h2 {color:#fffaee}
+${P} .rr-tab[aria-selected=true] {color:#2a1c16;background:#efdfb6;border-image:none;box-shadow:var(--ap-inset)}
+${P} .rl-card .rl-goal:not(.done) {--rr-text:#2a1c16}
+${P} .rr-gusbuy .rr-info {color:#4b3226}
+${P} .rr-chip:not(.claimed,.mystery) {color:#fff2a6;background:#4b3226}
+${P} .rt-sheet-school .rt-colh {
+  background:#39251c;background:color-mix(in srgb,var(--c) 65%,#2a1c16);
+  color:#fffaee;box-shadow:inset 0 2px var(--c);
+}
+${P} .rt-sheet-school .rt-colh small {opacity:1}
+/* One ledger, two levels of information. Warm brass for savings, green for the current job. */
+${P} .rr-hud{box-shadow:inset 0 2px #80563a,inset 0 -2px #251819,0 2px #d4a15b}
+${P} .rr-hud .rr-stat.rr-stock-out[data-chip]:not([data-chip=""])::after{
+  margin-left:2px;padding:1px 5px 2px;border-radius:1px;line-height:1.15;background:#ffdb91;color:#632816;
+  box-shadow:inset 0 -2px #c18b51,0 0 0 1px #281616;font-weight:600;animation:none
+}
+${P} .rr-hud .rr-stat.rr-stock-out[data-chip]:not([data-chip="!"]) [data-h=stock]{position:absolute;width:1px;clip-path:inset(50%)}
+${P} .rr-hud [data-h=mute],${P} .rr-bar .rr-lbl{border-image:none;border:2px solid #291919;border-radius:2px;
+ background:#543525;box-shadow:inset 0 2px #91603b,inset 0 -3px #39231e}
+${P} .rr-hud [data-h=mute]:active,${P} .rr-bar .rr-lbl:active{background:#291919;box-shadow:none}
+${P} .rr-bottom{background:#36221c;box-shadow:inset 0 2px #b78049,inset 0 4px #4e3226}
+${P} .rr-bottom>.rh-obj:not(.ready,.buy){background:#36221c;border:none;padding-inline:5px}
+${P} .rr-bottom>.rh-obj:not(.ready,.buy) .k{font-weight:500;color:#e4c594}
+${P} .rr-bottom>.rh-obj:not(.ready,.buy) .t{color:#ffdc88}
+${P} .rr-bottom>.rh-obj:not(.ready,.buy) .bar{background:#211511;height:7px;box-shadow:0 1px #855534;border-radius:1px}
+${P} .rr-bottom>.rh-obj:not(.ready,.buy) .bar>i{background:linear-gradient(#ffe49e 0 24%,#edb445 24% 76%,#b87832 76%)}
+${P} .rr-bottom>.rh-obj:not(.ready,.buy) .n{color:#fff3d4;font-variant-numeric:tabular-nums}
+${P} .rl-next .rl-goal:not(.done){background:linear-gradient(90deg,#f3d9a1,#f9e7bf 60%,#f0d39a);border:2px solid #251815;
+  box-shadow:inset 0 2px #fff7d5,inset 0 -3px #bd864c;position:relative;padding-left:6px}
+${P} .rl-next .rl-goal:not(.done) .gi{background:#573825;box-shadow:inset 0 0 0 2px #a67241,inset 0 3px #311b12;image-rendering:pixelated}
+${P} .rl-next .rl-goal:not(.done) .rl-pill{background:transparent;color:#582f18;box-shadow:none;padding-inline:0}
+${P} .rl-next .rl-goal:not(.done) .rl-pill img{filter:drop-shadow(1px 1px #63331c)}
+${P} .rl-next .rl-goal:not(.done) .gb{height:6px;background:#a77c49;border:1px solid #855b35;border-radius:0;box-shadow:0 1px #fffae1}
+${P} .rl-next .rl-goal:not(.done) .gb i{background:linear-gradient(#c2da77 0 33%,#719636 33% 75%,#456b28 75%)}
+${P} .rl-next .rl-goal:not(.done) .rl-reroll{border:0;border-left:2px solid #c49861;border-radius:0;box-shadow:inset 1px 0 #fff3c9;
+  background:transparent;color:#573825;border-image:none;text-shadow:none}
+${P} .rl-next .rl-goal:not(.done) .rl-reroll:not(:disabled) :is(i,small){color:#52321e;text-shadow:none}
+${P} .rl-next .rl-goal:not(.done) .rl-reroll:active{background:#e8c990}
+${P} .rr-bar{background:#36221c;gap:4px}
+${P} .rr-bar .rr-shopbtn:not(:active){background:linear-gradient(#ffdf87 0 12%,#f6c454 12% 80%,#e0a13b 80%);border:2px solid #241814;
+  border-image:none;box-shadow:inset 0 2px #fff1ad,inset 0 -3px #b4712d;color:#391f12;text-shadow:0 1px #ffecad;border-radius:2px}
+${P} .rr-bar .rr-shopbtn .fill{background:#b97c22;opacity:.16}
+${P} .rr-bar .rr-shopbtn .rl-shopdot,${P} .rr-bar .rr-shopbtn .rv-tag{border-radius:1px;top:50%;transform:translateY(-50%);
+  background:#643a24;color:#fff4d1;box-shadow:0 1px #ffe394;border:0;text-shadow:none}
+${P} .rr-bar .rr-shopbtn .rl-shopdot{right:6px}
+${P} .rr-bar .rr-shopbtn .rv-tag{left:6px}
+${P} .rr-bar .rr-shopbtn:has(.rv-tag) .rl-shopdot{display:none}
+@media(max-width:500px){
+${P} .rr-bar:has([data-b=town]:not([hidden],.rr-hidden)) .rr-shopbtn .rv-tag{top:3px;left:2px;transform:none;font-size:10px!important;padding:0 3px}
+}
+${P} .rr-bottom>.rh-obj.buy{background:linear-gradient(#ffdf87,#e9af42);border:2px solid #2a1c16;border-image:none;box-shadow:inset 0 2px #fff3bd,inset 0 -2px #b87832}
+${P} .rr-bottom>.rh-obj.buy :is(.t,.k,.n,.tm){color:#271716;text-shadow:none}
+${P} .rr-bar .rr-shopbtn .rv-tag{color:#ffefbd;text-shadow:none}
+${P} .rr-bar .rr-shopbtn .rl-shopdot{color:#fff3ce;text-shadow:none}
+${P} .rr-pausecard {
+  background:var(--ap-plank);border-radius:3px;border-color:#b8864f;
+  box-shadow:0 0 0 2px #2a1c16,0 5px #2a1c16,0 0 0 999px rgba(10,6,4,.45),inset 0 2px #efdfb6,inset 0 -2px #7d5636;
+}
+${P} .rr-pausecard h2 {color:#fffaee}
+${P} #rr-town :is(.rt-top,.rt-foot) {background:var(--ap-plank);border-color:#b8864f}
+${P} #rr-town .rt-gus {background:var(--ap-paper);color:var(--ap-ink);box-shadow:var(--ap-inset);border-radius:2px}
+${P} #rr-town .rt-gus .rt-keys {color:#4b3226}
+${P} #rr-town .rt-gus .who {color:#86292b}
+${P} #rr-town .rt-bld:not(.dim) .rt-tag {box-shadow:var(--ap-inset);border-radius:1px}
+${P} #rr-town .rt-goal:not(.ready,:hover,:active) {background:#2a1c16;border-color:#2a1c16;box-shadow:var(--ap-gilt)}
+@media (max-width:366px) {
+  ${P}.rl-narrow:not(.rl-desk,.rr-large,.rl-hud2) .rr-hud[data-course]::after{content:'';height:32px}
+}
+`;
+  }
+  // §Crew. Names belong to positions in the roster. The sketch, the selected beetle
+  // and the little celebrations are presentation only. Nothing here pays or rolls.
+  const CREW_ON = QS.get('story') !== '0';
+  const RAT_ACT = QS.get('ratact') !== '0';
+  const NIGHT_SHIFT = QS.get('nightshift') !== '0';
+  const crewText = (k, vars) => tx('crew.' + k, '', vars);
+  const crewNames = ['Nutmeg', 'Walt', 'Button', 'Mallow', 'Scout', 'Tilly', 'Copper', 'Biscuit', 'Fig', 'Bramble', 'Dot', 'Crumpet'];
+  const crewColours = ['#e75642','#67ccb7','#ecaa51','#be96ed','#81a9e3','#e2839c','#66b55f','#db9262','#a699ec','#b1cb54','#f8ca49','#50aad2'];
+  const crewName = i => crewNames[i % crewNames.length];
+  const crewMark = i => crewColours[i % crewColours.length];
+  const crewPose = i => i % 4;
+  const crewMemory = new WeakMap(); // run-scoped. Don't cross profiles, even on a slot change.
+  function crewBook() {
+    if (!crewMemory.has(state)) crewMemory.set(state, { pick: 0, last: null, next: 0 });
+    return crewMemory.get(state);
+  }
+  function crewGus(rid) { return crewText('toast_' + rid); }
+  function crewSeals(host, sale) {
+    const row = el('div', 'rr-seals');
+    for (const range of B.ranges) {
+      const owned = isOwned(range.id), next = range.id === sale;
+      const seal = el('i', owned ? 'owned' : next ? 'next' : '');
+      seal.style.setProperty('--pin', courseIcon(range.id));
+      if (owned || next) seal.title = rangeShort(range.id); row.appendChild(seal);
+    }
+    row.setAttribute('aria-hidden', 'true');
+    host.appendChild(row); return row;
+  }
+  function crewSign(sc, rid, S, when) {
+    const sign = sc.querySelector('.rr-po-sign');
+    const card = sign || sc;
+    const row = crewSeals(card, rid);
+    if (!sign) row.classList.add('fin');
+    else {
+      const [cloth, shade, trim] = COURSE_ART[rid];
+      sign.querySelector('.bd').style.background = 'linear-gradient(' + cloth + ',' + shade + ')';
+      sign.querySelector('.bd').style.boxShadow = 'inset 0 0 0 2px ' + trim + ',0 4px #2a1c16';
+      sign.querySelector('.sub').textContent = crewText('forSale');
+    }
+    S.at(when, () => {
+      const mark = row.querySelector('.next') || row.lastElementChild;
+      row.classList.add('signed');
+      if (!S.calm) poAnim(mark, [{transform:'scale(1.7) rotate(12deg)'},{transform:'scale(.88)'},{transform:'none'}], {duration:420});
+    });
+  }
+  function openCrew() {
+    if (!(CREW_ON || ONE_ON || NIGHT_SHIFT) || mode !== 'game' || !state || modal || PO.scene) return false;
+    const n = world.robots.length, book = crewBook(), rid = rangeId();
+    const m = openModal(`<div class="rr-book">
+      <h2>${esc(crewText('title'))}</h2><div class="rr-passport">
+      <strong>${esc(crewText('owned',{n:ownedIds().length, m:B.ranges.length}))}</strong>
+      <div class="rr-pins"></div><div class="rr-deedline"></div></div>
+      <div class="rr-roster"><canvas width="96" height="74" aria-hidden="true"></canvas>
+      <div aria-live="polite"><b></b><div class="trait"></div></div></div>
+      <div class="rr-staff"></div>
+      <div data-one></div><div data-recap></div>
+      <button class="rr-btn gold" data-back>${esc(ui('close','Close'))}</button></div>`, {cls:'rr-crewmodal'});
+    crewSeals(m.querySelector('.rr-pins'));
+    const say = m.querySelector('.rr-deedline');
+    const owned = isOwned(rid);
+    say.textContent = owned ? crewGus(rid) : crewText('goal',{range:rangeShort(rid), n:state.paid|0, m:parts()});
+    const buttons = m.querySelector('.rr-staff'), roster = m.querySelector('.rr-roster');
+    const cv = roster.querySelector('canvas'), g = cv.getContext('2d'); g.imageSmoothingEnabled = false;
+    const show = i => {
+      book.pick = i;
+      for (let k=0; k<n; k++) buttons.children[k].setAttribute('aria-pressed',String(k===i));
+      roster.querySelector('b').textContent = n ? crewName(i) : poRatName();
+      roster.querySelector('.trait').textContent = crewText(n ? 'bio'+crewPose(i) : 'solo');
+      g.clearRect(0,0,96,74);
+      if (n) {
+        g.save(); g.scale(3,3); bugPortrait(g,16,22,i,swarmState().type,0); g.restore();
+      } else {
+        const f = getSprite('player_hands').frames[0], k = Math.max(1,Math.floor(70/f.height));
+        g.drawImage(f,Math.floor((96-f.width*k)/2),72-f.height*k,f.width*k,f.height*k);
+      }
+    };
+    for(let i=0;i<n;i++) {
+      const b=el('button','rr-staffpin'); b.textContent=crewName(i); b.style.setProperty('--dot',crewMark(i));
+      b.onclick=()=>show(i); buttons.appendChild(b);
+    }
+    show(book.pick<n ? book.pick : 0);
+    if(ONE_ON)onePanel(m.querySelector('[data-one]'));
+    if(book.last && NIGHT_SHIFT) mountShift(m.querySelector('[data-recap]'),book.last,true);
+    const close=m.querySelector('[data-back]');close.dataset.x='';close.onclick=()=>closeModal();
+    return true;
+  }
+  // An enamel pin at the back of each shell. A successful drop gets a small
+  // signature flourish on the way out. One beetle at a time, with no delay at the crate.
+  function crewDelivered(r) {
+    if (!r || r.demo || r.asst || !CREW_ON || RM_()) return;
+    const book = crewBook();
+    if (renderMs < book.next || r.id !== (book.pick < world.robots.length ? book.pick : 0)) return;
+    book.next = renderMs + 5200;
+    r.celebrateAt = renderMs;
+  }
+  function crewPin(g,r) {
+    const x = Math.round(r.x)+(r.flip ? 3 : -3), y = Math.round(r.y)-5;
+    g.fillStyle='#2a1c16'; g.fillRect(x-1.5,y-1.5,3,3);
+    g.fillStyle=crewMark(r.id); g.fillRect(x-1,y-1,2,2);
+    if(r.celebrateAt==null || RM_()) return;
+    const u=(renderMs-r.celebrateAt)/850;
+    if(u<0 || u>=1) {r.celebrateAt=null;return;}
+    const bob=Math.round(4*Math.sin(u*Math.PI));
+    g.save(); g.globalAlpha=clamp(4*(1-u),0,1);
+    g.translate(x, y-10-bob);
+    drawCheer(g,r.id);
+    g.restore();
+  }
+  const cheers = [
+    ['.aa.aa.','aaaaaaa','aaaaaaa','.aaaaa.','..aaa..','...a...'],
+    ['...aaaa','...a..a','...a...','...a...','.aaa...','aaaa...','.aa....'],
+    ['...a...','..aaa..','..aaa..','aaaaaaa','..aaa..','..aaa..','...a...'],
+    ['.aaaaa.','a.....a','a.a.a.a','a.....a','.aaaaa.','..a....']
+  ];
+  function drawCheer(g,id) {
+    const rows=cheers[crewPose(id)];
+    for(let pass=0;pass<2;pass++) {
+      g.fillStyle=pass ? (id%4===0 ? '#fb7462' : '#fff2a6') : '#2a1c16';
+      rows.forEach((s,y)=>{for(let x=0;x<s.length;x++) if(s[x]==='a')g.fillRect(x-4+pass,y-4+pass,3-2*pass,3-2*pass);});
+    }
+  }
+  function bugPortrait(g,x,y,id,type,frame) {
+    const key='bugwalk_'+type+'_side', nm=hasSprite(key)?key:'bugwalk_clockwork_side';
+    const sp=getSprite(hasSprite(nm)?nm:'robot');
+    const f=sp.frames[frame%sp.frames.length];
+    g.drawImage(f,x-9,y-16,18,16);
+    g.fillStyle='#302123';g.fillRect(x-4,y-20,8,5);g.fillRect(x-1,y-16,2,5);
+    g.fillStyle='#f9c954';g.fillRect(x-3,y-19,6,3);g.fillRect(x,y-16,1,4);
+    g.fillStyle='#462825';g.fillRect(x-2,y-18,4,1);g.fillRect(x-7,y-10,6,5);
+    g.fillStyle=crewMark(id);g.fillRect(x-6,y-9,4,3);
+    g.fillStyle='#fffaee';g.fillRect(x-6,y-9,2,1);
+  }
+  // The return card owns one six-second animation. The Journal remembers only its
+  // cast and totals. No reference to the reward, inventory or collection handler.
+  function crewShift(rec) {
+    if (!NIGHT_SHIFT || rec.onscreen || rec.sec<60 || !rec.balls || !robotCount()) return null;
+    const rid=rec.ranges[0].id, n=robotCount(), i=Math.floor(rec.balls+rec.sec/60)%n;
+    return { rid, n, i, red:ONE_ON && !!state.oneBall, type:swarmState().type, balls:rec.balls, cash:Math.floor(rec.cash) };
+  }
+  function mountShift(host, data, journal) {
+    const {rid,i,balls,cash}=data;
+    host.innerHTML=`<div class="rr-film"><div class="rr-slate"><b>${esc(crewText('night'))}</b>
+      <button type="button" class="rr-skipfilm"></button></div>
+      <canvas width="288" height="84" aria-hidden="true"></canvas>
+      <div class="rr-caption"></div></div>`;
+    const cv=host.querySelector('canvas'), btn=host.querySelector('button'), caption=host.querySelector('.rr-caption');
+    const still=reducedMotion() || prefersReduced();
+    let start=0, frame=0, last=-1, playing=false;
+    function draw(t) {
+      drawShift(cv,data,t);
+      const msg=journal ? rangeShort(rid)+' · '+fmt(balls)+' '+tx('away.balls','Balls collected')+' · +'+fmt(cash)
+        : crewText('sketch'+crewPose(i),{name:crewName(i)});
+      if(caption.textContent!==msg)caption.textContent=msg;
+    }
+    function finish(){
+      cancelAnimationFrame(frame); playing=false; draw(6);
+      btn.textContent=crewText('replay');
+    }
+    function tick(now) {
+      if(!host.isConnected || !playing)return;
+      const ms=now-start;
+      if(ms>=6000){finish();return;}
+      if(ms-last>=50){draw(ms/1000);last=ms;}
+      frame=requestAnimationFrame(tick);
+    }
+    function play(){
+      playing=true;btn.textContent=tx('chest.skip','Skip');
+      start=performance.now();last=-60;tick(start);
+    }
+    btn.onclick=e=>{e.stopPropagation(); if(playing)finish();else play();};
+    if(still || journal)finish();else play();
+  }
+
+  // One existing range ball at a time gets the seam. A new shot inherits it on a
+  // later visit or after a lost ball. No extra spawn, aim, value, RNG or claim.
+  const ONE_ON = QS.get('ballone') !== '0';
+  function cleanOne(o) {
+    const v=o.oneBall;
+    if(!isObj(v) || !isNum(v.home) || v.home<1) {delete o.oneBall;return;}
+    const who=a=>Number.isInteger(a) && a>=-2 && a<12 ? a : -1;
+    const valid=id=>B.ranges.some(r=>r.id===id);
+    const sites=Array.isArray(v.sites)?Array.from(new Set(v.sites.filter(valid))):[];
+    if(!sites.length){delete o.oneBall;return;}
+    o.oneBall={home:Math.min(Math.floor(v.home),1e9),sites,by:who(v.by),first:who(v.first)};
+  }
+  function nextOne(b) {
+    if(!ONE_ON || !state.oneBall || b.demo || b.tip || b.aimed || b.type!=='range' || gameT < (world.oneWait||0)) return;
+    const old=world.one;
+    if(old && (world.balls.includes(old) || world.player.mag.includes(old) || world.robots.some(r=>r.mag.includes(old)) ||
+        (old.by && old.by.one===old && (old.by===world.player || old.by===world.pip || world.robots.includes(old.by))))) return;
+    b.one=true;world.one=b;
+  }
+  function numberHome(r,hop) {
+    if(!ONE_ON || !(hop.range>0))return;
+    const actor=r||world.player;
+    if(!actor)return;
+    const record=state.oneBall;
+    if(record && (!actor.one || actor.one!==world.one))return;
+    if(!record && r)return;
+    const by=!r ? -1 : r.asst ? -2 : r.id;
+    const v=record || (state.oneBall={sites:[],home:0,by,first:-1});
+    if(v.home===1)v.first=by;
+    v.home=Math.min(1e9,v.home+1);v.by=by;
+    const rid=rangeId();
+    if(!v.sites.includes(rid)){
+      v.sites.push(rid);
+      // The first delivery already has Gus and a goal to read. Surface the seam
+      // on its next outing, then each new range's first recorded return.
+      if(record) toast(crewText('one')+' · '+rangeShort(rid),{quiet:true});
+    } else if(v.home===2) toast(crewText('one')+' · '+crewText('record',{n:2,who:by===-1?poRatName():by===-2?asstName('pip'):crewName(by)}),{quiet:true});
+    actor.one=null;world.one=null;
+    world.oneWait=gameT+(record?45:5);
+    emit('ballOne',{range:rid,home:v.home,by});
+  }
+  function onePanel(host) {
+    const v=state.oneBall;
+    const who=i=>i===-1?poRatName():i===-2?asstName('pip'):crewName(i);
+    const pins=v?v.sites.map(id=>`<i style="background-image:${esc(courseIcon(id))}" title="${esc(rangeShort(id))}"></i>`).join(''):'';
+    host.innerHTML=`<div class="rr-one"><canvas width="19" height="19" aria-hidden="true"></canvas>
+      <div><b>${esc(crewText('one'))}</b> <span class="rr-stamps">${pins}</span>
+      <div>${esc(v?crewText('record',{n:fmt(v.home),who:who(v.by)}):crewText('find'))}</div>
+      ${v?'<small>'+esc(v.sites.map(rangeShort).join(' · '))+'</small>':''}
+      ${v&&v.home>1?'<div>'+esc(crewText('first',{who:who(v.first)}))+'</div>':''}</div></div>`;
+    bigOne(host.querySelector('canvas').getContext('2d'),9,9,1.8,true);
+  }
+  function bigOne(g,x,y,k,red) {
+    g.save();g.translate(Math.round(x),Math.round(y));g.scale(k,k);
+    const line=(u,v,w,h,c)=>{g.fillStyle=c;g.fillRect(u,v,w,h);};
+    for(let i=-4;i<=4;i++) {
+      const w=Math.round(Math.sqrt(21-i*i));
+      line(-w,i,w*2+1,1,'#291c24');line(1-w,i,w*2-1,1,i>1?'#96b1c5':'#fff9e6');
+    }
+    line(-2,-2,2,2,'#fff');line(2,1,1,1,'#acd0df');
+    if(red) {line(1,-3,2,2,'#b52f29');line(0,-1,2,3,'#da4336');line(-1,2,2,2,'#aa2930');}
+    g.restore();
+  }
+
+  // A miniature of this range with its real crew and number of helpers. The
+  // flight is an illustrated gag, not a reconstruction of offline play.
+  function drawShift(cv,data,t) {
+    const {rid,n,i,type}=data, g=cv.getContext('2d'), tone=COURSE_ART[rid];
+    const pose=crewPose(i), sat=x=>clamp(x,0,1), smooth=x=>x*x*(3-2*x);
+    g.imageSmoothingEnabled=false;
+    const box=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),w,h);};
+    const sky=g.createLinearGradient(0,0,0,53);sky.addColorStop(0,'#121b3b');sky.addColorStop(1,tone[0]);
+    box(0,0,288,84,sky);
+    for(let j=0;j<39;j++)box(j*67%288,j*43%31,1,1,Math.sin(j*13+t*3)>.1?'#ffe898':'#8284a1');
+    for(let j=-7;j<=7;j++){
+      const w=Math.round(Math.sqrt(51-j*j));box(196-w,13+j,2*w+1,1,'#ffeeb1');
+      if(j<5)box(193-w,12+j,2*w+1,1,'#293051');
+    }
+    for(let j=0;j<24;j++){
+      const h=7+(j*31)%12, x=j*13;
+      box(x,44-h,14,h+3,'#1b2435');box(x+2,41-h,7,5,'#1b2435');
+      box(x+3,47-h,2,3,j%4?'#b96b4e':'#ffce62');box(x+7,47-h,2,3,'#845256');
+    }
+    box(0,46,288,38,'#23514b');box(0,56,288,11,'#295950');box(0,78,288,6,'#295950');
+    for(let j=0;j<68;j++) box(j*43%288,48+(j*47%36),3,1,j%2?'#38695b':'#1c463d');
+    for(let x=3;x<288;x+=32){box(x,40,2,10,'#191a2d');box(x,41,32,1,'#191a2d');box(x,45,32,1,'#191a2d');}
+    for(const x of [68,224]){
+      box(x,24,2,27,'#211929'); box(x-3,22,8,9,'#211929');box(x-1,24,4,5,'#ffd265');
+      const halo=g.createRadialGradient(x,27,1,x,27,23);halo.addColorStop(0,'#ffdb7777');halo.addColorStop(1,'#ffdb7700');box(x-23,4,46,46,halo);
+    }
+    const sprite=(nm,f,x,y,w)=>{const a=getSprite(nm).frames,b=a[f%a.length],h=Math.round(w*b.height/b.width);
+      g.drawImage(b,Math.round(x),Math.round(y-h),w,h);};
+    const still=t>=6;
+    sprite(hasSprite('ball_house_pl')?'ball_house_pl':'ball_house',0,230,60,55);
+    const swing=t<.18?0:t<.32?1:t<.47?2:t<.77?3:t<.84?4:t<.94?5:t<1.09?6:t<1.8?7:0;
+    sprite(hasSprite('golfer_fox_pl')?'golfer_fox_pl':'golfer_fox',swing,5,52,55);
+    const fly=sat((t-.86)/1.34), walk=sat((t-2.85)/1.85);
+    let x=43+99*fly, y=49+19*fly-40*4*fly*(1-fly);
+    for(let j=0;j<2;j++){const v=sat((t-2.2-j*.27)/.27);x+=9*v;y-=(j?4:11)*4*v*(1-v);}
+    const frame=still?0:Math.floor(10*t);
+    const bx=73+85*smooth(sat((t-1.6)/1.25))+83*walk;
+    const hop=pose===2?Math.abs(Math.sin(walk*Math.PI*3))*9:0;
+    const by=77-15*walk-hop;
+    for(let j=1;j<Math.min(n,8);j++){
+      const q=239-j*29, xx=-18+(q+18)*smooth(sat((t-2.6-j*.18)/2.3));
+      bugPortrait(g,Math.round(xx),Math.min(79,65+3*j),(i+j)%n,type,frame+j);
+    }
+    if(t>=2.74 && t<4.8){
+      x=bx+4;y=by-16-3*Math.sin(sat((t-2.74)/.2)*Math.PI);
+      if(pose===3)y-=14*Math.sin(Math.PI*walk);
+    }
+    bugPortrait(g,Math.round(bx),Math.round(by),i,type,frame);
+    if(t<4.8)bigOne(g,x,y,1,data.red);
+    else {
+      const u=sat((t-4.8)/.9);
+      if(!still) for(let j=0;j<13;j++) {
+        const a=j*2.4,r=7+22*u;box(251+r*Math.cos(a),40+r*Math.sin(a)-10*u,2,2,j%2?'#ffc656':'#ffeeb5');
+      }
+      g.save();g.translate(231,32);g.scale(2,2);drawCheer(g,i);g.restore();
+      if(data.red)bigOne(g,258,37,1.35,true);
+    }
+    for(let j=0;j<(rid==='neon'?24:7);j++)if(Math.sin(t*2+j)>.25)box(14+(j*41)%207+3*Math.sin(t+j),37+j*37%36,1,1,'#ebfa77');
+  }
+
+  // Cumulative renovations stay in the stand and the net, clear of the playable turf.
+  function trimLevel() {
+    if(!CREW_ON || mode!=='game' || !state || STRIP.on)return 0;
+    if(isOwned(rangeId()))return 4;
+    const k=state.paid|0;
+    return k>=parts()-1 ? 3 : k>=parts()/2 ? 2 : k || ballTier()>0 ? 1 : 0;
+  }
+  function crestPx(g,id,x,y) {
+    const ink={'#':'#2a1c16',a:'#f2c641',o:'#b8864f',b:'#7d5636',g:'#a9bd5a',h:'#3d5a2e',p:'#e8a193',r:'#c9473b',w:'#fffaee',y:'#fff2a6',s:'#9fd0e2',c:'#2f5486',t:'#4cb5ae'};
+    COURSE_MARKS[id].forEach((row,v)=>{for(let u=0;u<row.length;u++)if(ink[row[u]]){
+      g.fillStyle=ink[row[u]];g.fillRect(x+u*.5,y+v*.5,.5,.5);
+    }});
+  }
+  function crewRail(g) {
+    const level=trimLevel(), rid=rangeId(); if(!level||!COURSE_ART[rid])return;
+    const y=G.netD, w=G.W;
+    stamp(g,'clubrail:'+rid+level+'|'+w,0,y,0,0,w,14,(q,X,Y)=>{
+      const [cloth,dark,trim]=COURSE_ART[rid],wood='#2a1c16',gold='#eeb54d';
+      const box=(x,y,w,h,c)=>{q.fillStyle=c;q.fillRect(X+x,Y+y,w,h);};
+      for(let j=0;j<6;j++){
+        const mid=Math.round(w*(.1+.16*j)), l=mid-13;
+        if(level===1 && j!==2 && j!==3)continue;
+        if(level===2 && (j===0 || j===5))continue;
+        box(l-1,2,28,12,wood);box(l,2,26,11,dark);box(l,2,26,1,trim);box(l,12,26,1,cloth);
+        if(level>1)for(let k=0;k<6;k++){
+          box(l+k*4,4,3,7,cloth);box(l+k*4,10,3,1,dark);
+        }
+        if (j===2 || j===3) {
+          box(l+6,3,14,9,wood);box(l+7,3,12,9,'#efdfb6');
+          crestPx(q,rid,X+mid-4,Y+3.5);
+        } else {
+          for (let k=0;k<8;k++) {
+            const v=Math.floor(3*Math.sin(k*Math.PI/7));
+            box(l+5+k*2,4+v,2,1,trim);box(l+5+k*2,5+v,1,2,k%2 ? gold : trim);
+          }
+        }
+        for(const x of [l+2,l+22]) {
+          box(x,7,2,1,trim);
+          if(level>=3){box(x+.5,5,1,5,gold);box(x-1,7,4,1,'#ffec99');}
+        }
+        if(level===4){box(l,2,26,1,gold);box(l,12,26,1,gold);}
+      }
+    });
+  }
+  function crewRoof(g) {
+    const level=trimLevel(),rid=rangeId(),m=sprMeta('stand_upper');
+    if(!m || !level || level<2 || !COURSE_ART[rid] || AMB.deck.sy!==1 || thirdDeckOn())return;
+    const top=deckBase()-m.oy, w=DECK_X1-DECK_X0, trimTier=ballTier();
+    stamp(g,'clubroof:'+rid+level+'|'+w+'|'+trimTier,DECK_X0,top,0,9,w,15,(q,x,y)=>{
+      const [cloth,dark,trim]=COURSE_ART[rid],gold=level>=3?'#f2c641':trim;
+      const box=(u,v,a,b,c)=>{q.fillStyle=c;q.fillRect(x+u,y+v,a,b);};
+      box(0,0,w,5,'#2a1c16');box(1,.5,w-2,3.5,dark);
+      for(let j=2;j<w-3;j+=6){
+        box(j,1,4,3,cloth);box(j,1,4,.5,trim);box(j,3.5,4,1,dark);
+        if(trimTier>1)box(j+1,2,2,1,trim);
+      }
+      box(1,4,w-2,.5,gold);
+      if(level>=3)for(const mid of [13,Math.floor(w/2),w-14]){
+        box(mid-7,-3,14,7,'#2a1c16');box(mid-6,-6,12,10,'#2a1c16');box(mid-5,-7,10,1,'#2a1c16');
+        box(mid-5,-6,10,9,gold); box(mid-4,-5,8,8,'#fff2c4');
+        crestPx(q,rid,x+mid-4,y-5);
+      }
+    });
+  }
+
+  // Keyed poses use integer offsets, with a separate paw and the collected
+  // ball travelling to the basket. No collision, target or hopper coordinates move.
+  function ratAct(p,kind,b) {
+    if(!RAT_ACT || !p || RM_() || p.roll || p.stun>0)return;
+    const old=p.act;
+    if(kind==='take' && old && renderMs-old.start<(old.kind==='take'?210:400))return;
+    p.act={start:renderMs,kind,side:b&&b.x<p.x?-1:b?1:p.flip?-1:1,ball:b&&b.type,one:b&&b.one};
+  }
+  function ratPose(p) {
+    const a=p.act;
+    if(!a || p.roll || p.stun>0 || RM_())return 0;
+    const k=Math.floor((renderMs-a.start)/50);
+    const ride=gearDef().id==='tractor' || gearDef().id==='cart';
+    const frames=a.kind==='take'?[0,1,1,0,-1,0]:a.kind==='full'?[1,1,-1,-3,-3,-2,-1,0,1,0]:[1,2,1,-2,-4,-4,-3,-1,0,1,0];
+    if(k<0 || k>=frames.length){p.act=null;return 0;}
+    return ride ? 0 : frames[k];
+  }
+  function ratPaw(g,p,y) {
+    const a=p.act;if(!a || p.roll || p.stun>0 || RM_())return;
+    const k=(renderMs-a.start)/1000, s=a.side, x=Math.round(p.x);
+    if(a.kind==='take'){
+      const u=clamp(k/.28,0,1),ride=gearDef().id==='tractor' || gearDef().id==='cart';
+      const px=x+s*Math.round((ride?12:9)*(1-u)+2*u),py=Math.round(y-3-9*u-6*Math.sin(u*Math.PI));
+      if(!ride && u<.6){
+        g.fillStyle='#321e1c';g.fillRect(px-2,py+1,5,4);
+        g.fillStyle='#e7a38a';g.fillRect(px-1,py+1,3,3);
+      }
+      drawSprite(g,ballSprNow(a.ball),px,py);
+      if(a.one){g.fillStyle='#cc382a';g.fillRect(px,py-2,1,3);}
+    } else {
+      const t=clamp(k/.48,0,1);
+      for(const dir of [-1,1]){
+        const u=x+dir*Math.round(7+5*t),v=Math.round(y-11-6*Math.sin(t*Math.PI));
+        if(t<.82) {
+          g.fillStyle='#52312a';g.fillRect(u-2,v-2,4,4);
+          g.fillStyle=a.kind==='full'?'#ffcd49':'#ffefa6';g.fillRect(u-1,v-3,2,6);g.fillRect(u-3,v-1,6,2);
+        }
+      }
+    }
+  }
   // ===================================================================== §I3 LIVING RANGE (owner: "I really want the environment to feel like it's live and lived in")
   // Small ambient life and lived-in detail, specific to each range. All of it is decoration: nothing blocks, hides or
   // costs a ball, and the one optional reward (a golfer's stray glove, returned) only ever pays. Entities are pooled
@@ -48136,7 +49293,9 @@ a.rr-linkbtn{display:inline-flex;align-items:center;justify-content:center;box-s
     }
     F.lv = Math.ceil(clamp(world.fog, 0, 1) * 4) / 4; // fading in / out: four steps
     if (hcOn()) F.lv = Math.min(F.lv, 0.5); // High contrast: a lighter veil (and the night's ball dots never hidden: fogHides needs > 0.5)
-    g.globalAlpha = F.lv; g.drawImage(cv, 0, 0, G.W, G.H); g.globalAlpha = 1; F.drawn++; F.at = renderMs; F.calls = calls; if (calls > F.cmax) F.cmax = calls;
+    // Keep the tee line and the lighthouse readable where the bright daytime banks overlap.
+    // The mask and weather mechanics use F.lv unchanged.
+    g.globalAlpha = F.lv * (night ? 1 : 0.81); g.drawImage(cv, 0, 0, G.W, G.H); g.globalAlpha = 1; F.drawn++; F.at = renderMs; F.calls = calls; if (calls > F.cmax) F.cmax = calls;
   }
   /** a gust's direction (unit, whole 1/16ths of a turn): east off the sea, or on kite day from the field toward the ball house */
   function gustDir(home) {
@@ -48642,6 +49801,9 @@ body.rr-body{margin:0;background:var(--rr-bg);height:100vh;height:100dvh;overflo
 .rr-gusbadge{display:inline-flex;align-items:center;gap:3px;margin-left:6px;padding:0 6px 0 2px;border-radius:999px;background:rgba(242,198,65,.18);border:1px solid var(--rr-gold);color:var(--rr-gold);font-size:calc(12px*var(--rr-fs));font-weight:700;vertical-align:middle;white-space:nowrap}.rr-gusbadge img{width:16px;height:16px;image-rendering:pixelated}
 /* DECISIONS 40: the "Gus would buy" card at the top of the shop (phone sheet and the wide side column alike) */
 .rr-gusbuy{display:flex;align-items:center;gap:8px;padding:6px 6px 6px 4px;border-radius:calc(12px*var(--rr-round));background:var(--rr-hi-bg);background-clip:var(--rr-card-clip);border:2px solid var(--rr-hi-line);border-image:var(--rr-fr-hi);box-shadow:var(--rr-hi-sh)}
+.rr-tubeplan [data-fund]{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--rr-gold)}
+.rr-tubeplan .nm{flex-wrap:wrap}
+.rr-tubeplan .rr-tab{margin:8px 0 2px;width:100%;min-height:44px;white-space:normal;border-color:var(--rr-line);color:var(--rr-gold)!important;background:var(--rr-badge)}
 .rr-gusbuy img.gus{width:32px;height:32px;image-rendering:pixelated;flex:0 0 auto;align-self:flex-start}
 .rr-gusbuy .mid{flex:1;min-width:0}
 .rr-gusbuy .hd{font-family:var(--rr-font-label);font-weight:700;font-size:calc(12px*var(--rr-fs));letter-spacing:.04em;text-transform:uppercase;color:var(--rr-gold);line-height:1.2}
@@ -48791,6 +49953,38 @@ body.rr-body{margin:0;background:var(--rr-bg);height:100vh;height:100dvh;overflo
 .rr-btn.pri{background:var(--rr-on-bg);border-color:var(--rr-on-line);border-image:var(--rr-fr-btn)}
 .rr-btn.gold{background:var(--rr-gold-bg);border-color:var(--rr-gold);border-image:var(--rr-fr-btn);color:var(--rr-gold-fg,var(--rr-gold))!important}
 /* the idle pass: "While you were away" and Gus's Ledger */
+/* Deeds, Ball No. 1 and the skippable card on return */
+.rr-seals{display:flex;justify-content:center;gap:6px;margin:6px auto}
+.rr-seals i{box-sizing:border-box;width:36px;height:36px;border:2px solid #281a1b;box-shadow:0 2px #281a1b,inset 0 0 0 2px #91653d;background:#62412e;display:grid;place-items:center}
+.rr-seals i:after{content:"";background:var(--pin) center/contain no-repeat;width:26px;height:26px;image-rendering:pixelated;filter:brightness(.5) sepia(1);opacity:.66}
+.rr-seals .owned,.rr-seals.signed .next{background:#ffde84;box-shadow:0 2px #281a1b,inset 0 2px #fff3bd,inset 0 -3px #c58034}
+.rr-seals .owned:after,.rr-seals.signed .next:after{filter:none;opacity:1}
+.rr-po-sign .rr-seals{margin:4px auto;gap:3px}
+.rr-po-sign .rr-seals i{height:27px;width:27px}
+.rr-po-sign .rr-seals i:after{width:21px;height:21px}
+.rr-seals.fin{position:absolute;top:1%;left:0;right:0;opacity:0;z-index:6}
+.rr-seals.fin.signed{opacity:1}
+.rr-crewmodal .rr-book{display:grid;gap:10px;font-size:calc(14px*var(--rr-fs));text-align:center;line-height:1.28}
+.rr-crewmodal .rr-book h2{margin-bottom:0}
+.rr-passport,.rr-one{padding:10px 6px;background:#ffeac1;color:#42251c;box-shadow:inset 0 2px #fff7db,inset 0 -3px #bf8a4c,0 0 0 2px #281914}
+.rr-roster,.rr-one{display:flex;align-items:center;text-align:left;gap:9px}
+.rr-roster canvas{width:82px;height:auto;image-rendering:pixelated;background:linear-gradient(#8ab1ba 0 52%,#6b8b3c 52% 83%,#507235 83%);box-shadow:0 0 0 2px #2a1c16}
+.rr-one canvas{width:36px;height:auto;image-rendering:pixelated;margin:0 4px}
+.rr-one small{font-size:.92em;color:#67462a}
+.rr-roster b,.rr-one b{font:600 calc(18px*var(--rr-fs)) var(--rr-font-head)}
+.rr-staff{display:flex;justify-content:center;flex-wrap:wrap;gap:5px}
+.rr-staff:empty,[data-recap]:empty,[data-one]:empty{display:none}
+.rr-stamps i{display:inline-block;width:17px;height:17px;vertical-align:middle;image-rendering:pixelated;background-size:contain}
+.rr-staffpin,.rr-skipfilm{cursor:pointer;min-height:36px;padding:4px 8px;font:600 calc(14px*var(--rr-fs)) var(--rr-font-label);color:var(--rr-text);background:var(--rr-panel);border:1px solid var(--rr-line);box-shadow:0 2px #20150f}
+.rr-staffpin:before{content:"";display:inline-block;width:8px;height:8px;background:var(--dot);margin-right:5px;box-shadow:0 0 0 1px #311b1b}
+#rr-root .rr-book .rr-staffpin[aria-pressed=true]{color:#2a1c16;text-shadow:none;background:#ffdc81;border-color:#fff2ad}
+.rr-film{padding:4px 5px 6px;background:#211b29;color:#ffefcb;border:2px solid #91653d;margin:6px 0}
+.rr-film canvas{width:100%;height:auto;display:block;image-rendering:pixelated}
+.rr-slate{display:flex;align-items:center;justify-content:space-between;font:600 calc(16px*var(--rr-fs)) var(--rr-font-head);color:#ffd372;padding-left:4px}
+.rr-skipfilm{margin-bottom:4px;min-width:64px;background:#553d38;color:#ffefd1;border-color:#b8864f}
+.rr-caption{margin-top:5px;font:500 calc(14px*var(--rr-fs)) var(--rr-font-label);text-align:center}
+.rr-awaymodal:has(.rr-film) .rr-awaycard>div:last-child{position:sticky;bottom:0;z-index:1}
+@media(max-height:520px){.rr-po-sign .rr-seals{display:none}.rr-film canvas{max-height:68px;object-fit:contain}}
 .rr-awaycard,.rr-ledger{text-align:left}
 .rr-awayhd{display:flex;align-items:center;gap:10px;margin-bottom:4px}
 .rr-awayhd canvas{width:56px;height:52px;image-rendering:pixelated;flex:0 0 auto}
@@ -48826,6 +50020,9 @@ body.rr-body{margin:0;background:var(--rr-bg);height:100vh;height:100dvh;overflo
 .rr-modal .rr-awayhow.rr-awaytill{color:var(--rr-text)}
 .rr-awayrow.big b{font-family:var(--rr-font-head);font-weight:600;font-size:calc(26px*var(--rr-fs));color:var(--rr-gold)}
 .rr-modal .rr-awayhow,.rr-modal .rr-awayranges,.rr-modal .rr-awayledger{font-size:calc(14px*var(--rr-fs));color:var(--rr-text2);margin:4px 0}
+.rr-modal .rr-awayready{color:var(--rr-gold);font-weight:700;margin:7px 0}
+.rr-awaydetails summary{cursor:pointer;padding:9px 0;font:700 calc(15px*var(--rr-fs)) var(--rr-font-label)}
+.rr-awaydetails summary:focus-visible{outline:2px solid var(--rr-gold)}
 .rr-awaycard>div:last-child{text-align:center;margin-top:8px}
 .rr-awaygo{min-width:min(180px,100%);font-size:calc(18px*var(--rr-fs))!important}
 .rr-awaycoin{position:absolute;width:16px;height:16px;image-rendering:pixelated;pointer-events:none;z-index:60}
@@ -49319,6 +50516,31 @@ body.rr-body{margin:0;background:var(--rr-bg);height:100vh;height:100dvh;overflo
     const coin = maxed ? '' : `<img class="coin" alt="" src="${iconURL('coin', 2)}">`;
     return `<button class="rr-buy ${maxed ? '' : can ? '' : 'off'}" data-buy="${kind}:${esc(id)}" data-k="${esc(opts.k || 'buy-' + kind + '-' + id)}"${opts.one ? ' data-one="1"' : ''} ${maxed ? 'disabled' : ''} ${!maxed && !can ? 'aria-disabled="true"' : ''} aria-label="${esc(maxed ? tx('shop.maxedAria', '{name}: maxed', { name: opts.name || id }) : tx(can ? 'shop.buyAria' : 'shop.needAria', can ? '{name}: buy for {n} acorns' : '{name}: need {n} acorns', { name: opts.name || id, n: fmt(cost) }) + (sub && !can ? ', ' + sub : ''))}"><i class="fill" style="width:${can || maxed ? 0 : Math.round(frac * 100)}%"></i><span>${coin}${esc(label)}</span>${sub || qty ? `<small class="sub">${qty ? `<b>${esc(qty)}</b>` : ''}${qty && sub ? ' · ' : ''}${sub ? `<span class="eta" data-cost="${cost}">${esc(sub)}</span>` : ''}</small>` : ''}</button>`;
   };
+  // A voluntary shop guard. No acorns are moved and the gear still takes a deliberate purchase.
+  function tubePlanHTML() {
+    if (!tubeGoal()) return '';
+    const cost = gearCost(1), ready = canAfford(cost), saving = tubeSaving();
+    const shown = gearShown();
+    const button = ready ? costBtn('gear', 'tube', cost, { name: gearName(1), one: true, k: 'gusbuy' }) : '';
+    const toggle = saving ? tx('shop.resume', 'Resume spending') : tx('buy.saveFor', 'Save for {name}', { name: gearName(1) });
+    return `<div class="rr-gusbuy rr-tubeplan${shown ? ' rr-row' : ''}" data-k="tubeplan"${shown ? ' data-gus="gear:tube" data-kind="gear" data-id="tube"' : ''}>
+      <div class="mid"><div class="nm"><img class="ic" alt="" src="${iconURL('player_tube', 2)}">${esc(gearName(1))} · <span data-fund></span></div>
+      <div class="ef">${esc(gearWhyText(1))}</div>${gearBarHTML(cost)}
+      ${saving || !ready ? `<button class="rr-tab" data-k="tubeplan-toggle" data-fund-toggle aria-pressed="${saving}">${esc(toggle)}</button>` : ''}</div>${button}</div>`;
+  }
+  function bindTubePlan(inst) {
+    const toggle = inst.el.querySelector('[data-fund-toggle]');
+    if (toggle) on1(toggle, 'click', () => {
+      if (!tubeGoal()) return;
+      if (tubeSaving()) delete state.first2.saveTube; else state.first2.saveTube = true;
+      sfx('ui_tap'); refreshPanels(true);
+      inst.el.querySelector('[data-fund-toggle]')?.focus({ preventScroll: true });
+    });
+    if (tubeSaving()) inst.el.querySelectorAll('[data-buy]:not([data-buy^="gear:"]), [data-sgall]').forEach((b) => {
+      b.disabled = true;
+      b.classList.add('off');
+    });
+  }
   function bindBuys(inst) {
     inst.el.querySelectorAll('[data-buy]').forEach((b) => on1(b, 'click', (e) => {
       e.stopPropagation(); unlockAudio();
@@ -49336,6 +50558,15 @@ body.rr-body{margin:0;background:var(--rr-bg);height:100vh;height:100dvh;overflo
   }
   /** between rebuilds: the "not yet" buttons' progress fill and ETA (and its aria-label suffix), written only on change */
   function shopTick(inst) {
+    const fund = inst.el.querySelector('[data-fund]');
+    if (fund) {
+      const cost = gearCost(1), have = Math.min(cost, Math.floor(state.cash)), text = fmt(have) + ' / ' + fmt(cost);
+      if (fund.textContent !== text) {
+        fund.textContent = text;
+        const bar = inst.el.querySelector('.rr-tubeplan .rr-gearbar'), pct = Math.floor(have * 100 / cost);
+        bar.setAttribute('aria-valuenow', pct); bar.firstElementChild.style.width = pct + '%';
+      }
+    }
     const bs = inst.el.querySelectorAll('.rr-buy.off');
     for (let i = 0; i < bs.length; i++) {
       const b = bs[i], eta = b.querySelector('.eta'); if (!eta) continue;
@@ -49497,7 +50728,7 @@ body.rr-body{margin:0;background:var(--rr-bg);height:100vh;height:100dvh;overflo
       const ct = chuteOn() ? chuteTrip() : 1; // §M1114 preview: the chute shortens the rat's (and Pip's) trips
       return { dk, L, pDk, blind, cw, ct };
     });
-    if (ratOn) cols.push({ cap: playerCap(), reach: playerRadius() * (capOn() ? Math.pow(moveK(), MOVECAP.reach) : 1) * feel.pickupRadiusMult * feel.magnet.mult * pDk, speed: ratSpeed(), player: true, trip: ct < 1 ? Math.min(cw ? cw.playerTrip : 1, ct) : cw ? cw.playerTrip : 1 });
+    if (ratOn) cols.push({ cap: playerCap(), reach: playerRadius() * (capOn() ? Math.pow(moveK(), MOVECAP.reach) : 1) * feel.pickupRadiusMult * ratMagnet() * pDk, speed: ratSpeed(), player: true, trip: ct < 1 ? Math.min(cw ? cw.playerTrip : 1, ct) : cw ? cw.playerTrip : 1 });
     const robo = siv('robo', () => {
       const n = robotCount(), rs = robotStats(), out = [];
       const oK = schHas('c3') ? SC_().ordersMult || 1 : 1, rT = schHas('c4') ? SC_().relayTrip || 1 : 1; // §S Orders, Crate Relay (design/sim.js the same)
@@ -49806,7 +51037,7 @@ body.rr-body{margin:0;background:var(--rr-bg);height:100vh;height:100dvh;overflo
   function sgReset() { SHG.open = {}; SHG.auto = {}; SHG.held = {}; SHG.ask = {}; SHG.best = null; SHG.small = null; SHG.lt = SHG.st = -1e9; }
   const sgName = (g) => (g === 'done' ? dstr('ui.maxedHeader', tx('shop.allDone', 'All done')) : tx('shopGroups.' + g, { rat: 'Rat', beetles: 'Beetles', golfers: 'Golfers', range: 'This range' }[g]));
   /** the kind:id Gus's card shows ('' none): not repeated as a lead, and the Next gear row hides while it's the gear */
-  const sgCardKey = () => { if (prestigeAvailable() || !gusCardOn()) return ''; const g = gusPick().pick; return g && ['upgrade', 'gear', 'helper'].includes(g.kind) ? g.kind + ':' + g.id : ''; };
+  const sgCardKey = () => { if (tubeGoal()) return 'gear:tube'; if (prestigeAvailable() || !gusCardOn()) return ''; const g = gusPick().pick; return g && ['upgrade', 'gear', 'helper'].includes(g.kind) ? g.kind + ':' + g.id : ''; };
   /** every buyable row as { kind, id, cost, g } (Gus's candidates, the Dodge Roll's, Pip's hire) */
   function sgCands() {
     const out = pickCandidates().map((c) => ({ kind: c.kind, id: c.id, cost: c.cost }));
@@ -49887,7 +51118,7 @@ body.rr-body{margin:0;background:var(--rr-bg);height:100vh;height:100dvh;overflo
   }
   /** every row of the shop, in the flat list's order: { g, st: 'buy' | 'other' | 'locked' | 'note' | 'done', html, kind, id, cost } */
   function sgEntries(amt) {
-    const E = [], card = gusPickOn() ? '' : sgCardKey(), ni = state.gear + 1; // (the Gus's pick setting: the gear row stays, for its badge)
+    const E = [], card = gusPickOn() && !tubeGoal() ? '' : sgCardKey(), ni = state.gear + 1; // (the Gus's pick setting: the gear row stays, for its badge)
     if (ni < B.gear.length && gearShown() && card !== 'gear:' + B.gear[ni].id) E.push({ g: 'rat', st: 'buy', kind: 'gear', id: B.gear[ni].id, cost: gearCost(ni), html: gearRowHTML(ni) }); // not twice (Gus's card)
     if (ni >= B.gear.length) E.push({ g: 'done', st: 'done', html: shopDoneRow(iconURL('icon_gear'), gearName(state.gear), tx('shop.topGear', 'Top of the range.'), 'gear:' + B.gear[state.gear].id) });
     for (const id of allUpIds()) {
@@ -49974,7 +51205,7 @@ body.rr-body{margin:0;background:var(--rr-bg);height:100vh;height:100dvh;overflo
     if (maxed) return { st: 'done', html: shopDoneRow(iconURL(upIcon(id)), upName(id), upEffectText(id), 'upgrade:' + id) };
     const plan = bulkPlan(id, amt), cost = plan.cost;
     const lvTxt = maxed ? '' : (plan.n > 1 || amt !== 1 ? ` → ${plan.level}` : '');
-    const hl = introOn() && state.shopIntro.hl && SI_().focus === id ? ' rr-introhl' : ''; // the shop introduction: the first buy Gus pointed at
+    const hl = introOn() && !tubeGoal() && state.shopIntro.hl && SI_().focus === id ? ' rr-introhl' : ''; // the shop introduction: the first buy Gus pointed at
     return { st: 'buy', cost, html: `<div class="rr-row ${!maxed && state.cash < cost && state.cash >= cost * nearAt() ? 'near' : ''}${hl}" data-help="upgrade:${esc(id)}"><img class="ic" alt="" src="${iconURL(upIcon(id))}"><div class="mid">${S2S ? s2RowMid(id, lvTxt, plan.n) : `<div class="nm">${esc(upName(id))}${pickBadge('upgrade', id)}${schTag(id)}</div><div class="rr-lvrow"><span class="rr-lvpill">${esc(lvPill(id, lvTxt))}</span>${id === 'deck' ? '' : BT_() && id === BT_().upgrade ? bucketRowBits() : lvBar(id)}${lookRowBits(id)}</div><div class="ef">${esc(upWhyText(id, plan.n))}</div>`}</div>${costBtn('upgrade', id, cost, { maxed, name: upName(id), prefix: plan.n > 1 ? '×' + plan.n + ' ' : '' })}</div>` };
   }
   const PANELS = {
@@ -49982,20 +51213,20 @@ body.rr-body{margin:0;background:var(--rr-bg);height:100vh;height:100dvh;overflo
       // perf: rebuilt only when what the rows SHOW changes (each price's affordable / "Almost!" state, levels, gear, the
       // visible rows, Gus's pick). Fill bars and ETAs in between are updated in place by tick(). It used to rebuild on
       // every ~9% of cash and 5% of the cheapest price: several full innerHTML renders a second in the late game.
-      sig: (inst) => [gusCardOn() || gusPickOn() ? gusPickKey() : '-', buyAmt(), state.gear, JSON.stringify(state.levels), JSON.stringify((state.esc && state.esc.perm) || 0), shopExtraSig(), robotCount(), prestigeAvailable() ? 'p' + starsForSale() : '', state.rangeIdx, bayCount(), allUpIds().filter(upVisible).length, lockedUpgrades().length, introSig(), shopCashSig(inst), sgSig()].join('|'),
+      sig: (inst) => [tubeGoal() ? (tubeSaving() ? 'saving' : 'tube') + canAfford(gearCost(1)) : '', gusCardOn() || gusPickOn() ? gusPickKey() : '-', buyAmt(), state.gear, JSON.stringify(state.levels), JSON.stringify((state.esc && state.esc.perm) || 0), shopExtraSig(), robotCount(), prestigeAvailable() ? 'p' + starsForSale() : '', state.rangeIdx, bayCount(), allUpIds().filter(upVisible).length, lockedUpgrades().length, introSig(), shopCashSig(inst), sgSig()].join('|'),
       resig: true, morph: true,
       tick: (inst) => shopTick(inst),
       html(inst) {
         costLog = []; if (inst) inst.state.costs = costLog;
         let h = '<div class="rr-p">';
-        const gusCard = prestigeAvailable() ? '' : gusCardHTML(); // DECISIONS 40: what Gus would buy next, at the top (the default helper)
+        const gusCard = prestigeAvailable() ? '' : tubePlanHTML() || gusCardHTML(); // DECISIONS 40: what Gus would buy next, at the top (the default helper)
         if (prestigeAvailable()) h += `<div class="rr-row ready" data-k="row-pay"><img class="ic" alt="" src="${iconURL('star')}"><div class="mid"><div class="nm">${esc(buyBtnLabel())}</div><div class="ef">${esc(tx('buy.partCost', '{n} acorns', { n: fmt(nextPartCost()) }))}${(state.paid | 0) >= parts() - 1 ? ' · +' + starsForSale() + ' ★' : ''}</div></div><button class="rr-buy" data-k="sellbtn" data-sell="1">${esc(ui('sell', 'Pay'))}</button></div>`;
         else h += gusCard || saveRowHTML();
         const amt = buyAmt();
         // the ×1 / ×10 / Max choice waits until the shop introduction's third stage (one less thing in the first shops)
         const amtOn = !(introOn() && (state.shopIntro.n | 0) < 3);
         if (sgOn()) { if (inst && !inst.state.sgUp) { inst.state.sgUp = 1; sgOpening(); } h += sgShopHTML(amt, amtOn); costLog = null; return h + '</div>'; } // §SHG the grouped shop (?shopgroups=1, DECISIONS 104)
-        const ni = state.gear + 1, gearOn = gearShown(); // the shop introduction holds the Next gear row back for a while
+        const ni = state.gear + 1, gearOn = gearShown() && !tubeGoal(); // the shop introduction holds the Next gear row back for a while
         if (gearOn) h += `<h3>${esc(ui('nextGear', 'Next gear'))}</h3>`;
         if (ni < B.gear.length && gearOn) h += gearRowHTML(ni);
         // maxed things grey out and sink to the bottom of the list (owner feedback)
@@ -50014,7 +51245,7 @@ body.rr-body{margin:0;background:var(--rr-bg);height:100vh;height:100dvh;overflo
         costLog = null;
         return h + '</div>';
       },
-      bind(inst) { bindBuys(inst); if (sgOn()) sgBind(inst); { const first = !inst.state.bound; inst.state.bound = 1; const r = inst.el.querySelector('.rr-introhl'); if (r && first && !inst.state.hlShown && r.getClientRects().length) { inst.state.hlShown = 1; try { r.scrollIntoView({ block: 'nearest' }); } catch (e) { /* ignore */ } } } inst.el.querySelectorAll('[data-amt]').forEach((b) => on1(b, 'click', () => { const v = b.dataset.amt; state.settings.buyAmt = v === 'max' ? 'max' : +v; sfx('ui_tap'); fx.bounce(b); inst.update(true); })); const s = inst.el.querySelector('[data-sell]'); if (s) on1(s, 'click', () => { sfx('ui_tap'); confirmSell(); }); const lg = inst.el.querySelector('[data-ledger]'); if (lg) on1(lg, 'click', () => { sfx('ui_tap'); openLedger(); }); inst.el.querySelectorAll('[data-asstcard]').forEach((b) => on1(b, 'click', (e) => { e.stopPropagation(); sfx('ui_tap'); openAsstCard(b.dataset.asstcard); })); }
+      bind(inst) { bindBuys(inst); if (sgOn()) sgBind(inst); bindTubePlan(inst); { const first = !inst.state.bound; inst.state.bound = 1; const r = inst.el.querySelector('.rr-introhl'); if (r && first && !inst.state.hlShown && r.getClientRects().length) { inst.state.hlShown = 1; try { r.scrollIntoView({ block: 'nearest' }); } catch (e) { /* ignore */ } } } inst.el.querySelectorAll('[data-amt]').forEach((b) => on1(b, 'click', () => { const v = b.dataset.amt; state.settings.buyAmt = v === 'max' ? 'max' : +v; sfx('ui_tap'); fx.bounce(b); inst.update(true); })); const s = inst.el.querySelector('[data-sell]'); if (s) on1(s, 'click', () => { sfx('ui_tap'); confirmSell(); }); const lg = inst.el.querySelector('[data-ledger]'); if (lg) on1(lg, 'click', () => { sfx('ui_tap'); openLedger(); }); inst.el.querySelectorAll('[data-asstcard]').forEach((b) => on1(b, 'click', (e) => { e.stopPropagation(); sfx('ui_tap'); openAsstCard(b.dataset.asstcard); })); }
     }),
     wardrobe: component('wardrobe', {
       morph: (inst) => (inst.state.slot || 'hat') !== 'look', // (the rat look picker binds its own keys: rebuilt, it's a short list)
@@ -50394,6 +51625,7 @@ body.rr-body{margin:0;background:var(--rr-bg);height:100vh;height:100dvh;overflo
       </div>
       <div class="rr-stat" data-h="starwrap" role="group" aria-label="${esc(ui('stars', 'Stars'))}" title="${esc(ui('stars', 'Stars'))}"><img alt="" src="${iconURL('star', 3)}"><b data-h="stars">0</b><small data-h="starpct" class="rr-starpct" aria-hidden="true"></small></div>
       ${wtBuild() ? `<button class="rr-wtpill" data-h="wt" data-k="wt" hidden aria-label="${esc(tx('focus.open', 'Work timer'))}"></button>` : ''}<button class="rr-iconbtn" data-h="mute" data-k="mute" aria-label="${esc(tx('hud.mute', 'Mute sound'))}" aria-pressed="false">${hudIcon('icon_music')}</button><button class="rr-iconbtn rr-hudpause" data-h="pause" data-k="hudpause" aria-label="${esc(sl_('pause', 'Pause'))}" aria-pressed="false">${hudIcon('icon_pause')}</button>`;
+    if (ART_PASS.on) artPassHud();
     f2HudBuilt(h); // §FT b (preview)
     h.querySelector('[data-h=pause]').addEventListener('click', (e) => { e.stopPropagation(); unlockAudio(); sfx('ui_tap'); setUserPause(!paused.user); }); // wide/duo; phones use the bottom bar (ui/UI.md §3.1a)
     { const wb = h.querySelector('[data-h=wt]'); if (wb) wb.addEventListener('click', (e) => { e.stopPropagation(); unlockAudio(); sfx('ui_tap', { cue: true }); openFocusPanel(); }); } // §4g: the Work timer pill (desktop build, while one runs)
@@ -50532,6 +51764,7 @@ body.rr-body{margin:0;background:var(--rr-bg);height:100vh;height:100dvh;overflo
   function updateHud_(force) {
     checkAffordable(); partNotchTick(); tickerTick();
     const h = els().hud; if (!h) return;
+    if (ART_PASS.on && (force || h.dataset.artRange !== rangeId())) artPassHud();
     dialTick(h.querySelector('[data-h=dial]'));
     const q = (k) => h.querySelector(`[data-h=${k}]`);
     if (Math.abs(hudVals.cash - state.cash) > 0.5 && (!hudCashTween || hudCashTween.to.cash !== state.cash) && !(state.cash > hudVals.cash && renderMs < feelRT.hudHoldUntil)) {
@@ -52037,6 +53270,7 @@ body.rr-body{margin:0;background:var(--rr-bg);height:100vh;height:100dvh;overflo
     poMix(0.45, 600);
     requestAnimationFrame(() => sc.classList.add('on'));
     const D = calm ? { deed: 150, sign0: 0, write: 300, stamp: 1100, flip: 1500, gus: 1500, party: 9e9, end: 4600 } : { deed: 350, sign0: 0, write: 1000, stamp: 2700, flip: 3200, gus: 3500, party: 3500, end: 8600 };
+    if (CREW_ON) crewSign(sc, rid, S, D.flip + 240);
     if (MOM2.has('y') && !calm) momYours(S, D, sc, { deed, sign, gusBox, gusCv, fb });
     // the sign drops in over the range (swinging on its ropes)
     if (!calm) poAnim(sign, [{ transform: 'translate(-50%,-140%) rotate(0deg)', opacity: 0 }, { transform: 'translate(-50%,0) rotate(4deg)', opacity: 1, offset: 0.55 }, { transform: 'translate(-50%,0) rotate(-2.5deg)', offset: 0.78 }, { transform: 'translate(-50%,0) rotate(0deg)' }], { duration: 900, easing: 'ease-out', fill: 'both' });
@@ -52072,7 +53306,7 @@ body.rr-body{margin:0;background:var(--rr-bg);height:100vh;height:100dvh;overflo
     });
     // Gus raises his mug
     S.at(D.gus, () => {
-      say.textContent = tx('payoff.yours.' + rid, YOURS_GUS_FB[rid] || 'Cheers.');
+      say.textContent = CREW_ON ? crewGus(rid) : tx('payoff.yours.' + rid, YOURS_GUS_FB[rid] || 'Cheers.');
       poAnim(gusBox, calm ? [{ opacity: 0 }, { opacity: 1 }] : [{ opacity: 0, transform: 'translateY(30px)' }, { opacity: 1, transform: 'translateY(-4px)', offset: 0.7 }, { opacity: 1, transform: 'translateY(0)' }], { duration: calm ? 300 : 420, easing: 'ease-out', fill: 'both' });
       if (!calm && !MOM2.has('y')) poAnim(gusCv, [{ transform: 'rotate(0deg)' }, { transform: 'translateY(-6px) rotate(-5deg)', offset: 0.35 }, { transform: 'translateY(-6px) rotate(-5deg)', offset: 0.7 }, { transform: 'rotate(0deg)' }], { duration: 1100, delay: 350, easing: 'ease-in-out' });
       setTimeout(() => sfx('coin_tink', { volume: 0.5, pitch: 7 }), calm ? 0 : 700); // the clink
@@ -52206,7 +53440,7 @@ body.rr-body{margin:0;background:var(--rr-bg);height:100vh;height:100dvh;overflo
     poMix(0.5, 1500);
     const line = (key, at, ms) => {
       S.at(at, () => {
-        const t = tx('payoff.finale.' + key, FIN_FB[key]); say.textContent = t; if (sr) sr.textContent = t; S.talk = true;
+        const t = CREW_ON && key === 'gus2' ? crewGus('links') : tx('payoff.finale.' + key, FIN_FB[key]); say.textContent = t; if (sr) sr.textContent = t; S.talk = true;
         emit('dialog', { trigger: 'payoff:finale:' + key, kind: 'scene', speaker: 'gus', text: t, blocking: false });
         poAnim(gusBox, [{ opacity: 0, transform: 'translate(-50%,12px)' }, { opacity: 1, transform: 'translate(-50%,0)' }], { duration: calm ? 250 : 400, easing: 'ease-out', fill: 'both' });
         if (PO.gus) PO.gus.talk = true;
@@ -52216,6 +53450,7 @@ body.rr-body{margin:0;background:var(--rr-bg);height:100vh;height:100dvh;overflo
     };
     const D = calm ? { cam: -1, walk: -1, l1: 600, l1ms: 3400, lit: 4300, out: -1, l2: 5400, l2ms: 3600, fade: 9000, end: 9800 }
       : { cam: 300, walk: 600, l1: 5000, l1ms: 4300, lit: 9600, out: 11400, l2: 15200, l2ms: 4800, fade: 20400, end: 21800 };
+    if (CREW_ON) crewSign(sc, 'links', S, D.lit);
     // the view moves to the lighthouse; the rat walks up, Gus comes in from the left
     const spotX = GLX + 16, spotY = G.backRowD + 4;
     if (D.cam >= 0) S.at(D.cam, () => poCam(DESK.on ? 1 : layout.scale >= 3 ? 2.1 : 2.4, GLX, GLB - 12));
@@ -52337,6 +53572,13 @@ body.rr-body{margin:0;background:var(--rr-bg);height:100vh;height:100dvh;overflo
     e.append(nm, m2Sprite('player_' + p.id, k), wy); e.setAttribute('aria-hidden', 'true'); e.style.left = '50%'; e.style.top = '46%'; fw.appendChild(e); M2.el = e;
     if (poCalm()) poAnim(e, [{ opacity: 0 }, { opacity: 1 }], { duration: 250, fill: 'both' });
     else poAnim(e, [{ transform: 'translate(-50%,-50%) scale(.35)', opacity: 0 }, { transform: 'translate(-50%,-50%) scale(1.1)', opacity: 1, offset: 0.6 }, { transform: 'translate(-50%,-50%) scale(1)' }], { duration: 380, easing: 'ease-out', fill: 'both' });
+    if (!poCalm()) {
+      // Settle, then show off the new gear in a short two-step hop at whole pixel offsets.
+      const rat = e.querySelector('canvas');
+      poAnim(rat, [{ transform: 'none' }, { transform: 'translateY(-12px)', offset: 0.34 },
+        { transform: 'none', offset: 0.65 }, { transform: 'translateY(-4px)', offset: 0.82 },
+        { transform: 'none' }], { delay: 400, duration: 540, easing: 'steps(5)' });
+    }
     emit('fx', { kind: 'banner', text: nm.textContent });
     return true;
   }
@@ -52358,7 +53600,7 @@ body.rr-body{margin:0;background:var(--rr-bg);height:100vh;height:100dvh;overflo
       if (gus.width !== 48) { gus.style.width = gus.width / 2 * gk + 'px'; gus.style.height = gus.height / 2 * gk + 'px'; }
       const rat = m2Sprite('player_' + (gearDef().id || 'hands'), k);
       pair.append(gus, rat); pair.style.left = (fb.x + fb.w / 2) + 'px'; pair.style.top = (fb.y + fb.h * 0.36) + 'px'; say.style.left = (fb.x + fb.w / 2) + 'px'; say.style.top = (fb.y + fb.h * 0.36 + 48 * gk + 18) + 'px';
-      say.textContent = tx('payoff.yours.' + rid, YOURS_GUS_FB[rid] || 'Cheers.'); sc.append(pair, say);
+      say.textContent = CREW_ON ? crewGus(rid) : tx('payoff.yours.' + rid, YOURS_GUS_FB[rid] || 'Cheers.'); sc.append(pair, say); S.pairVisible = true;
       poAnim(pair, [{ opacity: 0, transform: 'translate(-50%,24px)' }, { opacity: 1, transform: 'translate(-50%,-3px)', offset: 0.7 }, { opacity: 1, transform: 'translate(-50%,0)' }], { duration: 420, easing: 'ease-out', fill: 'both' });
       poAnim(say, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: 350, fill: 'both' });
       poAnim(gus, [{ transform: 'none' }, { transform: 'translateY(-16px) rotate(-7deg)', offset: 0.3 }, { transform: 'translateY(-16px) rotate(-7deg)', offset: 0.75 }, { transform: 'none' }], { duration: 1500, delay: 500, easing: 'ease-in-out' });
@@ -52816,7 +54058,8 @@ body.rr-body{margin:0;background:var(--rr-bg);height:100vh;height:100dvh;overflo
   // leave at null (null = this build). Then put a fresh { id: 'next', draft: true } on top. A draft never shows.
   const WN_LOG = [
     { id: 'next', at: null, draft: true },
-    { id: '2026-12-12-train29', at: null }, // train 29 (wip/golfer-walk, 12 Dec): golfers walk and queue with their own bag, fur shades, the bay's bucket on the mat, clubs under the roof, the rat's hat on the side views, the ball house's cosmetics bounce with it (DECISIONS 123); + wip/pip-art: Pip drawn properly, the town rat alive, the verge's fence and green, the dial's pixel sun and moon (DECISIONS 124-126)
+    { id: '2026-12-13-train30', at: null }, // Night Shift, Ball No. 1, crew and deeds
+    { id: '2026-12-12-train29', at: 1797074031 }, // train 29 (wip/golfer-walk, 12 Dec): golfers walk and queue with their own bag, fur shades, the bay's bucket on the mat, clubs under the roof, the rat's hat on the side views, the ball house's cosmetics bounce with it (DECISIONS 123); + wip/pip-art: Pip drawn properly, the town rat alive, the verge's fence and green, the dial's pixel sun and moon (DECISIONS 124-126)
     { id: '2026-12-11-train28', at: null }, // train 28 (wip/review-left, 11 Dec): game review 1's leftovers: the deposit's balls + the Washer's chip, the Pro Shop's lit window, one pointer in town, no tap ring (DECISIONS 121)
     { id: '2026-12-11-train27', at: null }, // train 27 (wip/review2-1210, 11 Dec): game review 2: the part ramp (3x, capped 27x; Oakridge 6 parts), Gus on arrival, the credits estimate refit, the six review fixes (DECISIONS 120)
     { id: '2026-12-09-train26', at: null }, // train 26 (wip/fable-polish-1209 + wip/review-fixes-1209, 9 Dec): Fable art polish (Moth & Button front, School crew beetle, gear icon, gold card, lily pads); the game review fixes (goal bar spent stretch, one goal cheer, Gus's shop line, School counts + wording + no jump)
@@ -54124,13 +55367,25 @@ body.rr-body{margin:0;background:var(--rr-bg);height:100vh;height:100dvh;overflo
     // the old text size, no pill, a thin dark outline so it reads on sky, sand and night) in the field's top-right corner,
     // away from the counter (top-left), the toasts and the Feedback pill (which still avoids it); placeFieldChips puts it
     if (!fpsC || !fpsC.isConnected) { fpsC = el('div', 'rr-fpsc'); fpsC.setAttribute('aria-hidden', 'true'); fpsC.style.cssText = 'position:absolute;right:auto;left:0;top:0;z-index:5;white-space:nowrap;pointer-events:none;visibility:hidden'; fpsC.textContent = '-- fps'; fw.appendChild(fpsC); chipK = ''; chipT = -1e9; fpsCLast = nowMs(); fpsCN = 0; fpsCW = 0; fpsCMax = 0; fpsCP = 0; }
-    const now = nowMs(); fpsCN++; fpsCW += w; if (fpsCP) fpsCMax = Math.max(fpsCMax, now - fpsCP); fpsCP = now;
+    const now = nowMs(); if (idleDraw.last === renderMs) fpsCN++; fpsCW += w; if (fpsCP) fpsCMax = Math.max(fpsCMax, now - fpsCP); fpsCP = now;
     if (now - fpsCLast >= 1000) { // once a second: frames delivered, mean engine work per frame, the longest gap between two frames
       const n = Math.round(fpsCN * 1000 / (now - fpsCLast)), ms = (fpsCW / Math.max(1, fpsCN)).toFixed(1);
       // compact: "60 fps · 2.7/20ms" = frames a second · mean work / longest gap (was "60 fps · 2.7 ms · max 20 ms")
       const t = tpl(GFX.level > 0 ? sl_('fpsReduced', '{n} fps (lite)') : sl_('fps', '{n} fps'), { n }) + ' · ' + ms + '/' + Math.round(fpsCMax) + 'ms' + (GFX.level > 0 ? ' · Q' + GFX.level : '');
       if (fpsC.textContent !== t) { const wd = fpsC.textContent.length !== t.length; fpsC.textContent = t; if (wd) placeFieldChips(true); } fpsCLast = now; fpsCN = 0; fpsCW = 0; fpsCMax = 0;
     }
+  }
+  // Leave the fixed step, UI, input and already throttled windows alone. Gate just the field.
+  const idleDraw = { on: QS.get('idlefps') !== '0', last: -Infinity, skipped: 0, draws: 0 };
+  function skipIdleField(lp) {
+    const p = world.player;
+    if (!idleDraw.on || lp || mode !== 'game' || STRIP.on || testHold || UN.quiet < 20 ||
+        !p || p.moving || p.roll || p.target || p.stick || p.stun > 0 || p.keys.x || p.keys.y ||
+        cap30Now() || paused.scene || paused.user || paused.modal || paused.menu || paused.away ||
+        paused.dialog || sheet || chestScene || bgDirty || GFXR.pending || M2.el || creditsAnim) return false;
+    if (renderMs - idleDraw.last >= CAP30_MS - Math.min(HZ.ema, 1000 / 60) * 0.5) return false;
+    idleDraw.skipped++;
+    return true;
   }
   function frameBody(t) {
     const now = t || nowMs();
@@ -54164,7 +55419,7 @@ body.rr-body{margin:0;background:var(--rr-bg);height:100vh;height:100dvh;overflo
     const townCovers = !!(W.RANGE_RAT_TOWN && W.RANGE_RAT_TOWN.covers && W.RANGE_RAT_TOWN.covers()); // the town covers the field: the sim runs, nothing is drawn
     if (introLater && mode === 'game' && !(W.RANGE_RAT_TOWN && W.RANGE_RAT_TOWN.showing)) rangeIntro(); // the town just closed: Gus tells the new range's story now
     const winSkip = winHidden(); if (winSkip) WIN.skipped++; // minimised / hidden desktop window: nothing to draw into
-    if (!deskSkip && !winSkip && !townCovers && !(sideMode && sideMode.paused) && !(chestScene && (++chestSkipN & 7))) try { const _pt = nowMs(); if (STRIP.on) stripRender(); else render(); drawnAt = nowMs(); perfPush('frame', drawnAt - _pt); } catch (e) { if (!render._warned) { render._warned = true; console.error('[RangeRat] render', e); } }
+    if (!deskSkip && !winSkip && !townCovers && !(sideMode && sideMode.paused) && !(chestScene && (++chestSkipN & 7)) && !skipIdleField(lp)) try { const _pt = nowMs(); idleDraw.last = renderMs; idleDraw.draws++; if (STRIP.on) stripRender(); else render(); drawnAt = nowMs(); perfPush('frame', drawnAt - _pt); } catch (e) { if (!render._warned) { render._warned = true; console.error('[RangeRat] render', e); } }
     hudTick += dtReal; if (hudTick > (chestScene || DESK.on || winHidden() ? 0.5 : 0.1) && mode === 'game' && !(sideMode && sideMode.paused)) { checkReveals(hudTick); try { focusTick(); } catch (e) { frameError('focus', e); } hudTick = 0; updateHud(); refreshPanels(false); }
     if (fpsEl) { fpsAcc += dtReal; fpsN++; if (fpsAcc > 0.5) { fpsEl.textContent = Math.round(fpsN / fpsAcc) + ' fps' + (lowPower() ? ' (low)' : '') + ' ×' + timeScale; fpsAcc = 0; fpsN = 0; } }
   }
@@ -55055,6 +56310,7 @@ body.rr-body{margin:0;background:var(--rr-bg);height:100vh;height:100dvh;overflo
   }
   function applySettings() {
     const st = state.settings, r = layout.root; if (!r) return;
+    if (ART_PASS.on && !r.classList.contains('rr-artpass')) artPassToggle(true);
     r.classList.toggle('rr-deck', DECK); r.classList.toggle('rr-pad', inputMode === 'pad'); r.classList.toggle('rr-kb', inputMode === 'kb'); r.classList.toggle('rr-tin', inputMode === 'touch');
     r.classList.toggle('rr-large', !!st.largeText || (st.textScale || 1) > 1.05);
     if (st.textScale && st.textScale !== 1 && !st.largeText) r.style.setProperty('--rr-fs', String(st.textScale)); else r.style.removeProperty('--rr-fs');
@@ -55168,6 +56424,9 @@ body.rr-body{margin:0;background:var(--rr-bg);height:100vh;height:100dvh;overflo
       /** §OG: switch the flags for this page (tests) */
       oddFlags(odd, gifts) { if (odd != null) ODD.on = !!odd; if (gifts != null) GIFTS.on = !!gifts; return { odd: ODD.on, gifts: GIFTS.on }; },
       /** §RS B) the peers slot: P = { v: 1, n, q: { metric: [7 quantiles] }, picks: { route: { hands, crew, club } } } and on (BALANCE.runStats.peers.enabled for this page); null clears */
+      idleDraw() { return { ...idleDraw }; },
+      playerPull() { const p = world.player; return p ? playerReach(p.x, p.y) * feel.pickupRadiusMult * ratMagnet() : 0; },
+      artPass(on) { return artPassToggle(on); },
       runStatsPeers(P, on) { RS_PEERS = isObj(P) ? P : null; if (RS_() && isObj(RS_().peers)) RS_().peers.enabled = !!on; return rsPeersOn(); },
       runStatsOn(on) { RUNSTATS.on = on == null ? null : !!on; return rsOn(); },
       /** §SG the grouped shop (DECISIONS 104, preview): on / off for this page (the open shop re-renders); returns whether it's on */
@@ -55644,6 +56903,7 @@ body.rr-body{margin:0;background:var(--rr-bg);height:100vh;height:100dvh;overflo
       living(force) { return lvDebug(!!force); },
       unlockAch(id) { if (mode !== 'game') return null; const a = B.achievements.find((x) => x.id === id && !state.ach[x.id]) || (id ? null : B.achievements.find((x) => !state.ach[x.id])); if (!a) return null; unlockAchievement(a); save(); return a.id; }
     },
+    openCrew: CREW_ON || ONE_ON || NIGHT_SHIFT ? openCrew : null, crewTitle: () => crewText('title'),
     getStats, getShop,
     /** ui/town.js (town life, 2026-11-07): the current range's day clock, cheap enough to read 12 times a second. t: state.dayT
      *  in game s; D / f / C: day length, dusk fade, whole cycle (dnTimes); lights 0..1 (lightsLevel: how far the evening lamps
@@ -57485,6 +58745,10 @@ body.rr-body{margin:0;background:var(--rr-bg);height:100vh;height:100dvh;overflo
 .rl-rc .th.rl-po-pic.sil{aspect-ratio:1.4/1}
 .rl-rc .th.rl-po-pic.sil img.art{filter:brightness(.22) saturate(.3)}
 .rl-rc .th.rl-po-pic.sil::before{display:none}
+.rl-po-next .rl-windshot{position:absolute;width:3.3%;aspect-ratio:1;right:9%;bottom:6%;border-radius:50%;background:#fffaee;box-shadow:0 2px 0 #847260,0 0 0 2px #382316;animation:rl-gust 2.9s .55s ease-in-out 2 both}
+@keyframes rl-gust{0%{bottom:8%;right:70%;opacity:0}10%{opacity:1}42%{bottom:65%;right:35%}65%{bottom:7%;right:13%}74%{bottom:14%;right:11%}83%,100%{bottom:6%;right:9%}}
+.rr-reduced .rl-windshot{animation:none}
+@media (prefers-reduced-motion:reduce){.rl-po-next .rl-windshot{animation:none}}
 .rl-po-next .nm{font-family:var(--rr-font-head);font-weight:600;font-size:calc(18px*var(--rr-fs))}
 .rl-rc.rl-tease:not(.next){background:#3a2a20;color:var(--rr-text2)}
 .rl-rc.rl-tease:not(.next) .nm{color:#c9b8a8}.rl-rc.rl-tease:not(.next) .tw{color:#c9b8a8}
@@ -58113,6 +59377,7 @@ body.rr-body{margin:0;background:var(--rr-bg);height:100vh;height:100dvh;overflo
       <div class="rl-card rl-nh" data-rl="holes" hidden><div class="rl-nhhd"><span class="rl-h" data-rl="nhh"></span><span class="rl-nhpips" data-rl="nhpips" aria-hidden="true"></span><button class="rr-btn rl-nhbtn" data-rl-act="scorecard"></button></div><div class="rl-nhline" data-rl="nhline"></div></div>
       <div class="rl-card" data-rl="route"><div data-rl="routebody"></div></div>
       <div class="rl-card" data-rl="catch"><div class="rl-h" data-rl="catchh"></div><div class="rl-catch" data-rl="catchbody"></div></div>
+      ${R.openCrew ? `<button class="rr-btn rl-crew" data-rl-act="crew">${esc(R.crewTitle())}</button>` : ''}
       ${musicShopHTML()}
       <div class="rl-card" data-rl="life"><div class="rl-h">${esc(ui('lifetime', 'Lifetime'))}</div><div class="rl-credits" data-rl="credits" hidden>${img('decor_trophy', 2)}<span class="k">${esc(ui('toCredits', 'To the credits'))}</span><span class="v" data-rl="creditsv"></span></div><div class="rl-stats" data-rl="lifebody"></div><button class="rr-btn rl-runbtn" data-rl-act="yourrun" hidden>${esc(dget('text.runStats.journal', 'Your run'))} ▸</button><div class="rl-curios" data-rl="curios" hidden><button class="rr-btn rl-cur" data-rl-act="odd" hidden></button><button class="rr-btn rl-cur" data-rl-act="gifts" hidden></button></div></div>`;
     if (opts.portrait) {
@@ -58122,6 +59387,8 @@ body.rr-body{margin:0;background:var(--rr-bg);height:100vh;height:100dvh;overflo
     }
     // §RS "Your run" (after the credits): Gus's tally again, in a modal over the game (the phone's Journal sheet closes first)
     // §NH nine holes: the scorecard in a modal over the game (the phone's Journal sheet closes first, as "Your run")
+    const book = c.querySelector('[data-rl-act=crew]');
+    if (book) book.onclick = e => { e.stopPropagation(); tap(); if (c !== els.corner && R.closePanels) R.closePanels(); R.openCrew(); };
     const sb = c.querySelector('[data-rl-act=scorecard]');
     if (sb) sb.addEventListener('click', (e) => { e.stopPropagation(); tap(); try { if (c !== els.corner && R.closePanels) R.closePanels(); if (R.openScorecard) R.openScorecard(); } catch (er) { /* ignore */ } });
     const rb = c.querySelector('[data-rl-act=yourrun]');
@@ -58800,7 +60067,7 @@ body.rr-body{margin:0;background:var(--rr-bg);height:100vh;height:100dvh;overflo
     const t = theme(r.id);
     if (PO_TEASE()) {
       const pic = W.RANGE_RAT_TOWN.rangeArt(r.id, 8);
-      if (isNext) return `<div class="rl-rc rl-tease next rl-po-next"><div class="th rl-po-pic"><img class="art" alt="" src="${pic}"></div><div class="nm">${esc(dget('ranges.' + r.id + '.name', r.id))}</div><div class="tw">${esc(dget('ranges.' + r.id + '.tease', ui('nextTease', 'A bigger, posher range. Sell up to find out.')))}</div></div>`;
+      if (isNext) return `<div class="rl-rc rl-tease next rl-po-next"><div class="th rl-po-pic"><img class="art" alt="" src="${pic}">${r.id === 'county' ? '<span class="rl-windshot" aria-hidden="true"></span>' : ''}</div><div class="nm">${esc(dget('ranges.' + r.id + '.name', r.id))}</div><div class="tw">${esc(dget('ranges.' + r.id + '.tease', ui('nextTease', 'A bigger, posher range. Sell up to find out.')))}</div></div>`;
       return `<div class="rl-rc rl-tease"><div class="th rl-po-pic sil"><img class="art" alt="" src="${pic}"><span class="lock">${img('badge_locked', 2)}</span></div><div class="nm">???</div></div>`;
     }
     if (isNext) {

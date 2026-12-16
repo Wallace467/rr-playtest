@@ -1,11 +1,23 @@
-/* Range Rat playtest service worker, build 2026-12-16-22487b76-cca940db */
-const CACHE = 'range-rat-2026-12-16-22487b76-cca940db-d4d29a4a8c';
-const FILES = ['./', 'index.html', 'manifest.webmanifest?art=d4d29a4a8c', 'icon-180.png?art=d4d29a4a8c', 'icon-192.png?art=d4d29a4a8c', 'icon-512.png?art=d4d29a4a8c'];
+/* Range Rat playtest service worker, build 2026-12-16-bad59bf5-987dc4e7 */
+const ROOT = self.registration.scope;
+const CACHE = 'range-rat-2026-12-16-bad59bf5-987dc4e7-d4d29a4a8c:' + ROOT;
+const PAGE = ROOT + 'index.html';
+const FILES = ['index.html', 'manifest.webmanifest?art=d4d29a4a8c', 'icon-180.png?art=d4d29a4a8c', 'icon-192.png?art=d4d29a4a8c', 'icon-512.png?art=d4d29a4a8c'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting())); });
-self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
+self.addEventListener('activate', (e) => {
+  // CacheStorage belongs to the whole origin. The previous worker had no
+  // scope suffix, so check that its cached index belongs to this install.
+  e.waitUntil(caches.keys().then(keys => Promise.all(keys.map(async key => {
+    if (key === CACHE || !key.startsWith('range-rat-')) return;
+    if (key.endsWith(':' + ROOT) || (/^range-rat-[\w.-]+-[a-f0-9]{8}-[a-f0-9]{10}$/.test(key) &&
+        await caches.match(PAGE, { cacheName: key }))) await caches.delete(key);
+  }))).then(() => self.clients.claim()));
+});
 self.addEventListener('fetch', (e) => {
-  const req = e.request; if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
-  const isApp = /\/(index\.html)?$/.test(new URL(req.url).pathname);
+  const req = e.request; if (req.method !== 'GET' || !req.url.startsWith(ROOT)) return;
+  const path = req.url.split('?')[0];
+  if (path === ROOT + 'version.txt') return;
+  const isApp = path === ROOT || path === PAGE;
   if (isApp) { // network first (3 s), fall back to the cached page offline
     // A temporary server error can use the installed game. Keep 404s, redirects and version checks
     // visible to the caller. Only a good page can replace the last working build.
@@ -17,7 +29,7 @@ self.addEventListener('fetch', (e) => {
         if (res.status === 200) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put('index.html', copy)); }
         return res;
       })
-      .catch(() => caches.match('index.html').then((hit) => hit || fetch(req))));
+      .catch(() => caches.match(PAGE, { cacheName: CACHE }).then((hit) => hit || fetch(req))));
     return;
   }
   // another page next to the game (site/privacy*.html, opened as a page or in the game's policy sheet): network first,
@@ -25,8 +37,8 @@ self.addEventListener('fetch', (e) => {
   if (req.mode === 'navigate') {
     e.respondWith(Promise.race([fetch(req), new Promise((_, rej) => setTimeout(rej, 3000))])
       .then((res) => { if (res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); } return res; })
-      .catch(() => caches.match(req, { ignoreSearch: true }).then((hit) => hit || Response.error())));
+      .catch(() => caches.match(req, { cacheName: CACHE, ignoreSearch: true }).then((hit) => hit || Response.error())));
     return;
   }
-  e.respondWith(caches.match(req).then((hit) => hit || fetch(req)));
+  e.respondWith(caches.match(req, { cacheName: CACHE }).then((hit) => hit || fetch(req)));
 });

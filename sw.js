@@ -1,6 +1,6 @@
-/* Range Rat playtest service worker, build 2026-12-17-8ace2b99-285f34d4 */
+/* Range Rat playtest service worker, build 2026-12-18-33d9e853-05cff71b */
 const ROOT = self.registration.scope;
-const CACHE = 'range-rat-2026-12-17-8ace2b99-285f34d4-d4d29a4a8c:' + ROOT;
+const CACHE = 'range-rat-2026-12-18-33d9e853-05cff71b-d4d29a4a8c:' + ROOT;
 const PAGE = ROOT + 'index.html';
 const FILES = ['index.html', 'manifest.webmanifest?art=d4d29a4a8c', 'icon-180.png?art=d4d29a4a8c', 'icon-192.png?art=d4d29a4a8c', 'icon-512.png?art=d4d29a4a8c'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting())); });

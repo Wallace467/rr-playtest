@@ -6,7 +6,8 @@
 <!-- Range Rat public play stats (Ben 2026-11-16). Reads GET <endpoint>/v1/stats (server/analytics: aggregates only, any group
      under 20 players hidden). The endpoint is filled in by scripts/publish_phone.sh once the Worker exists; empty = "coming
      soon". ?demo=1 draws made-up numbers so the page can be judged before there are players. No trackers, no third-party
-     requests: the fonts are the game's own (fonts.css, a copy of ui/fonts.css), the charts are plain SVG drawn here. -->
+     requests: the fonts are the game's own (fonts.css, a copy of ui/fonts.css), the charts are plain SVG drawn here. header.png (Gullhaven's beach
+     with the queue, drawn by the game's own tally card) and sign.png (the title's sign) are the game's art at 1:1. -->
 <meta name="rr-stats-endpoint" content="https://range-rat-analytics.wallace467.workers.dev">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
@@ -21,16 +22,18 @@ html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.45 "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif; overflow-x: hidden; }
 .wrap { max-width: 600px; margin: 0 auto; padding: calc(16px + env(safe-area-inset-top, 0px)) calc(16px + env(safe-area-inset-right, 0px)) calc(24px + env(safe-area-inset-bottom, 0px)) calc(16px + env(safe-area-inset-left, 0px)); }
 header { text-align: center; margin: 4px 0 14px; }
-.logo { font-family: "Pixelify Sans", "Atkinson Hyperlegible", sans-serif; font-weight: 600; font-size: 34px; line-height: .95; color: var(--gold); text-shadow: 3px 3px 0 #2a1c16, 0 0 0 #000; letter-spacing: .02em; }
-h1 { font-family: "Pixelify Sans", "Atkinson Hyperlegible", sans-serif; font-weight: 600; font-size: 22px; margin: 6px 0 2px; color: var(--fg); }
+.top { position: relative; height: 144px; border: 3px solid #2a1c16; box-shadow: 0 0 0 2px #8a5a33; overflow: hidden; background: #8fcbe4; }
+.art { display: block; position: absolute; left: 50%; bottom: 0; width: 564px; height: 138px; transform: translateX(-50%); image-rendering: pixelated; }
+.logo { position: absolute; left: 50%; top: 6px; transform: translateX(-50%); width: 228px; height: 69px; padding-top: 11px; display: grid; place-items: center; background: url(sign.png) center/100% 100% no-repeat; image-rendering: pixelated; font-family: "Fredoka", "Atkinson Hyperlegible", sans-serif; font-weight: 600; font-size: 25px; line-height: 1; color: #ffdc6a; text-shadow: 0 2px #502711, 1px 2px #2b180f, -1px 2px #2b180f, -1px -1px #32180e, 1px -1px #32180e; letter-spacing: .025em; }
+h1 { font-family: "Fredoka", "Atkinson Hyperlegible", sans-serif; font-weight: 600; font-size: 22px; margin: 12px 0 2px; color: var(--fg); }
 .sub { margin: 0; color: var(--mute); font-size: 14px; }
-.demo { display: inline-block; margin-top: 8px; padding: 2px 10px; border-radius: 999px; background: #4d2a1a; border: 2px solid #e8892c; color: #ffd9b0; font-weight: 700; font-size: 13px; }
-.card { background: var(--card); border: 3px solid var(--line); border-radius: 12px; padding: 12px 14px 12px; margin: 12px 0; box-shadow: 0 4px 0 rgba(0,0,0,.35); }
-.card h2 { font-family: "Pixelify Sans", "Atkinson Hyperlegible", sans-serif; font-weight: 600; font-size: 19px; line-height: 1.15; margin: 0 0 2px; color: var(--gold); }
+.demo { display: inline-block; margin-top: 8px; padding: 2px 10px; background: #4d2a1a; border: 2px solid #e8892c; color: #ffd9b0; font-weight: 700; font-size: 13px; }
+.card { background: var(--card); border: 2px solid #8a5a33; outline: 3px solid #2a1c16; padding: 12px 14px 12px; margin: 15px 3px; box-shadow: 0 7px 0 #120c08; }
+.card h2 { font-family: "Fredoka", "Atkinson Hyperlegible", sans-serif; font-weight: 600; font-size: 19px; line-height: 1.15; margin: 0 0 2px; color: var(--gold); }
 .card .what { margin: 0 0 8px; color: var(--mute); font-size: 13.5px; }
 .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.tile { background: var(--card2); border: 2px solid var(--line); border-radius: 10px; padding: 8px 10px; min-width: 0; }
-.tile b { display: block; font-family: "Pixelify Sans", "Atkinson Hyperlegible", sans-serif; font-weight: 600; font-size: 26px; line-height: 1.1; color: var(--gold); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.tile { background: var(--card2); border: 2px solid var(--line); padding: 8px 10px; min-width: 0; }
+.tile b { display: block; font-family: "Fredoka", "Atkinson Hyperlegible", sans-serif; font-weight: 600; font-size: 26px; line-height: 1.1; color: var(--gold); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 .tile span { display: block; color: var(--mute); font-size: 13px; line-height: 1.25; }
 svg { display: block; width: 100%; height: auto; overflow: visible; }
 svg text { font-family: "Atkinson Hyperlegible", system-ui, sans-serif; fill: var(--fg); }
@@ -44,19 +47,33 @@ svg .track { fill: #1a110c; }
 svg .grid { stroke: #3a2a20; stroke-width: 1; }
 svg .hit { fill: transparent; }
 svg .hit:hover + .bar, svg g:hover > .bar, svg g:hover > .bar2 { filter: brightness(1.15); }
+.sub2 { font-family: "Fredoka", "Atkinson Hyperlegible", sans-serif; font-weight: 600; font-size: 15px; margin: 12px 0 0; color: var(--fg); }
+.bq { padding: 9px 0 10px; border-top: 1px dashed #4a372a; }
+.sub2 + .bq { border-top: 0; }
+.bq p { margin: 0; font-size: 15px; line-height: 1.35; }
+.bs { display: flex; height: 16px; margin: 5px 0 4px; border: 2px solid #120c08; }
+.bs i { display: block; background: #96683a; box-shadow: inset 0 -3px #744d28; }
+.bs i.most { background: var(--gold); box-shadow: inset 0 2px #fff2a6, inset 0 -3px #b98a2c; }
+.bs i + i { border-left: 2px solid #120c08; }
+.be { display: flex; justify-content: space-between; gap: 14px; font-size: 13.5px; line-height: 1.3; color: var(--mute); }
+.be span:last-child { text-align: right; }
+.be .most { color: var(--fg); font-weight: 700; }
 details { margin-top: 6px; }
-summary { cursor: pointer; color: var(--mute); font-size: 13px; min-height: 32px; display: flex; align-items: center; }
+summary { cursor: pointer; color: var(--mute); font-size: 13px; min-height: 44px; display: flex; align-items: center; gap: 8px; font-weight: 700; }
+summary::-webkit-details-marker { display: none; }
+summary::before { content: ""; border: 5px solid transparent; border-left-color: var(--gold); margin-right: -3px; }
+details[open] summary::before { border-color: var(--gold) transparent transparent; margin: 5px 2px 0 0; }
 table { width: 100%; border-collapse: collapse; font-size: 13.5px; font-variant-numeric: tabular-nums; }
 th, td { text-align: left; padding: 3px 4px; border-bottom: 1px dashed #4a372a; }
 td.n, th.n { text-align: right; }
 .state { text-align: center; padding: 22px 14px; }
 .state p { margin: 6px 0 0; color: var(--mute); }
-.state .big { font-family: "Pixelify Sans", "Atkinson Hyperlegible", sans-serif; font-weight: 600; font-size: 24px; color: var(--gold); margin: 0; }
-.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 4px 18px; margin-top: 12px; border-radius: 10px; border: 2px solid #2a1c16; background: #4d6a24; color: var(--fg); font: 700 15px "Atkinson Hyperlegible", system-ui, sans-serif; text-decoration: none; cursor: pointer; }
+.state .big { font-family: "Fredoka", "Atkinson Hyperlegible", sans-serif; font-weight: 600; font-size: 24px; color: var(--gold); margin: 0; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 4px 18px; margin-top: 12px; border: 2px solid #2a1c16; background: #4d6a24; color: var(--fg); font: 700 15px "Atkinson Hyperlegible", system-ui, sans-serif; text-decoration: none; cursor: pointer; }
 footer { margin: 18px 0 0; color: var(--dim); font-size: 13px; text-align: center; }
-footer a { color: var(--gold); }
+footer a { color: var(--gold); display: inline-flex; align-items: center; min-height: 44px; padding: 0 6px; }
 .legend { display: flex; flex-wrap: wrap; gap: 2px 14px; margin: 2px 0 6px; font-size: 13px; color: var(--mute); }
-.legend i { display: inline-block; width: .75em; height: .75em; border-radius: 2px; margin-right: .35em; vertical-align: -.05em; }
+.legend i { display: inline-block; width: .75em; height: .75em; margin-right: .35em; vertical-align: -.05em; }
 .legend .hatch { background: repeating-linear-gradient(135deg, var(--hatch) 0 3px, #1a110c 3px 6px); border: 1px solid #6b5140; }
 [hidden] { display: none !important; }
 :focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
@@ -65,7 +82,7 @@ footer a { color: var(--gold); }
 <body>
 <div class="wrap">
   <header>
-    <div class="logo" aria-hidden="true">RANGE<br>RAT</div>
+    <div class="top" aria-hidden="true"><img class="art" src="header.png" width="564" height="138" alt=""><div class="logo">RANGE RAT</div></div>
     <h1>Play stats</h1>
     <p class="sub" id="sub">From players who chose to share anonymous play stats.</p>
     <span class="demo" id="demo" hidden>Demo: made-up numbers, not real players</span>
@@ -78,6 +95,9 @@ footer a { color: var(--gold); }
     <p><a href="../">Play Range Rat</a> · <a href="../privacy.html">Privacy</a></p>
   </footer>
 </div>
+<!-- bench:start (scripts/stats_bench.js) -->
+<script type="application/json" id="bench-text">{"beaver_fox":["We’ve made a sandwich press from two spare planks. What goes in first?","Cheese and onion","Jam and butter"],"beaver_mole":["A tea shelf for every tee. Where should the mugs go?","On the left","In the ball bucket"],"beaver_hedgehog":["Our new bench has tiny holes in it. Can we call that a feature?","Built-in drainage","A biscuit rack"],"beaver_squirrel":["We’re counting the rings in this old beam. Where do we start?","Start at the knot","Count the dents"],"beaver_hare":["The Colonel wants a faster bridge. Any ideas?","Fit a springboard","Shorten the river"],"beaver_otter":["One spare door and a paddle. Will it float?","Try the shallows","Plug the keyhole"],"beaver_frog":["We’re building a diving board for the pond. How high?","Two lily pads","Up to the flag"],"beaver_duck":["The ducklings need a ramp. Which end should face the stream?","The low end","Both ends"],"beaver_sheep":["A draught comes up through the bench. Your prescription?","A knitted cushion","Move it into the sun"],"beaver_puffin":["Where should we hang the new harbour bell?","On the jetty","Above the tea cart"],"beaver_wildcat":["Brindle’s taking a portrait of the bench. Should we be in it?","Sit very still","Hide behind it"],"fox_mole":["We’ve got one teabag and two mugs. Who gets first dip?","The hungrier one","Brew it in the pot"],"fox_hedgehog":["Two biscuits with butter in the middle. What’s the ruling?","A tiny sandwich","A very large biscuit"],"fox_squirrel":["Should a sandwich cut into quarters count as four lunches?","Four on the card","Weigh the crumbs"],"fox_hare":["A race against the clock to finish a sandwich. What’s fair?","A flying start","A seated start"],"fox_otter":["Our picnic basket is drifting away. What do we rescue first?","Save the scones","Save the map"],"fox_frog":["Watercress has taken over the pond. What should we do?","Make soup","Open a salad bar"],"fox_duck":["Someone ate the crusts off our picnic loaf. Where shall we look?","Follow the crumbs","Check the beaks"],"fox_sheep":["Marigold has knitted a lunch bag. What size should it be?","Room for one roll","Extra room for cake"],"fox_puffin":["Is a lighthouse a good place for a midnight snack?","Picnic on the steps","Eat at the top"],"fox_wildcat":["A perfect sandwich photo needs a bit of drama.","Catch the first bite","Stack it higher"],"mole_hedgehog":["The biscuit tin rattles when a putt drops. How do we keep it quiet?","Line it with a napkin","Empty the tin"],"mole_squirrel":["Kate has measured the perfect brew at three minutes. When do we start the clock?","When the kettle sings","When the tea goes in"],"mole_hare":["The Colonel can run a lap before the kettle boils. Shall we test it?","Put the kettle on","Try a smaller kettle"],"mole_otter":["Tea on a rowing boat is a tricky business. Which cups?","Wide and shallow","Lids on everything"],"mole_frog":["Can a lily pad double as a saucer?","Float the cup","Use it as a lid"],"mole_duck":["Pippa’s flock is queueing at the tea cart again. What should we serve?","Water for the little ones","Set out tiny stools"],"mole_sheep":["Which design for the new tea cosy?","A bobble on top","A hole for the handle"],"mole_puffin":["Can we deliver hot tea all the way up the lighthouse?","Send a pulley","Carry the kettle"],"mole_wildcat":["The steam keeps fogging the lens. What’s a tea cart portrait without a kettle?","Wait for it to clear","Photograph the reflection"],"hedgehog_squirrel":["One crumb left. Is it worth recording?","Give it a whole page","File it under snacks"],"hedgehog_hare":["We’re planning the half-time snack for the big race.","Pass a flapjack","Put it at the finish"],"hedgehog_otter":["The regatta prize is a biscuit. How do we keep it dry?","Seal it in a jar","Give it out on land"],"hedgehog_frog":["A biscuit has landed on a lily pad. Is it still good?","Test the edges","Leave it for the pond"],"hedgehog_duck":["The ducklings have lined up by height. What’s the occasion?","Biscuit inspection","School photograph"],"hedgehog_sheep":["A scarf keeps snagging on Nettie’s spines. What next?","Knit a looser stitch","Try a neck warmer"],"hedgehog_puffin":["How many oatcakes does a lighthouse keeper need overnight?","One for every hour","A tin for foggy nights"],"hedgehog_wildcat":["We’re taking close-ups of crumbs for the club quiz.","Photograph the ginger nut","Zoom in on shortbread"],"squirrel_hare":["Two stopwatches. Two very different records. Which one goes in the book?","Average both times","Time another lap"],"squirrel_otter":["A new event for regatta day. How shall we score it?","Straightest wake","Best splash"],"squirrel_frog":["Do we count a ball that skips twice across the pond as one shot?","Only count the swing","Give points for style"],"squirrel_duck":["We need a quick way to tally ducklings at the bridge.","An acorn for each","Count the feet"],"squirrel_sheep":["What would look good on the club’s new jumpers?","Your best score","A tiny flag"],"squirrel_puffin":["Kipper counted more stars than Kate did last night. How do we settle it?","Leave out shooting stars","Count them together"],"squirrel_wildcat":["A ball balanced on the lip for eleven seconds. Should we keep the photograph?","Frame the suspense","Wait for the drop"],"hare_otter":["A race along the bank against a boat. Where’s the finish?","Under the bridge","Past the last bend"],"hare_frog":["Which event should open the village games?","The standing jump","The slowest lap"],"hare_duck":["The ducklings keep wandering into the running lane. Any ideas?","Make a duck crossing","Let them enter the race"],"hare_sheep":["What colour socks make a runner faster?","Racing scarlet","A stripe of every colour"],"hare_puffin":["Race up the lighthouse stairs or take the scenic route?","Two steps at a time","Stop at every window"],"hare_wildcat":["How can we get the Colonel to stay still for a portrait?","Call a false start","Use a faster shutter"],"otter_frog":["The pond is missing a proper name. Any suggestions?","The Great Inland Sea","Pondsworth Sound"],"otter_duck":["Who gets right of way at the bend?","The smallest boat","Whoever waves first"],"otter_sheep":["What can we make with a spare sail and a ball of wool?","A windproof jacket","A flag for the boat"],"otter_puffin":["The boat club needs a signal for the start of the race.","Flash the lantern","Ring the harbour bell"],"otter_wildcat":["We want a photograph from water level. How close should we get?","Rest on the jetty","Lean over the side"],"frog_duck":["Whose turn is it to look after the pond?","Duck patrol till dusk","Frog patrol at dawn"],"frog_sheep":["Can wool keep a frog dry?","Try a little cape","Knit an umbrella"],"frog_puffin":["One of the stars has fallen into the pond. How do we get it back?","Scoop it up","Wait for calm water"],"frog_wildcat":["We’ve been trying to photograph a leap. Where’s the best angle?","Face the splash","Stand on the bank"],"duck_sheep":["The yellow bobble hat is missing again. How do we call it home?","Try a gentle quack","Shake the wool basket"],"duck_puffin":["The ducklings want to be lighthouse keepers. What’s lesson one?","Learn the signals","Polish the windows"],"duck_wildcat":["Which picture should go on the town postcard?","Ducklings in a row","One enormous beak"],"sheep_puffin":["What should a lighthouse keeper wear on a winter night?","A double-knit scarf","Mittens on a string"],"sheep_wildcat":["We’re designing the cover of the club annual. What should everyone wear?","Sunday best","Matching jumpers"],"puffin_wildcat":["There’s one frame left on the roll. What should we save it for?","The last light","The first star"],"puffin_wildcat_day":["There’s one frame left on the roll. What should we save it for?","The sailing boats","A portrait of you two"],"frog_puffin_day":["A little cloud has fallen into the pond. How do we get it back?","Scoop it up","Wait for calm water"],"squirrel_puffin_day":["Kate and Kipper are counting boats. Does a canoe count?","Only with a paddle","Count it twice"],"beaver_fox_gift":["Which cloth shall we bring for our next picnic?","Red checks","Green checks"],"otter_frog_gift":["I’ve folded a scorecard into a boat. Which sail?","A yellow sail","A blue sail"],"duck_sheep_gift":["Enough wool for a new flag on the practice green. Which colour?","Plum purple","Sunflower yellow"]}</script>
+<!-- bench:end -->
 <script>
 (function () {
   'use strict';
@@ -109,9 +129,9 @@ footer a { color: var(--gold); }
       var y = pad + i * rh, by = y + (rh - bh) / 2 - 2;
       out += '<g><title>' + esc(r.tip || (r.label + ': ' + r.text)) + '</title>';
       out += '<text class="lab" x="0" y="' + (by + bh - 3) + '">' + esc(r.label) + '</text>';
-      out += '<rect class="track" x="' + LW + '" y="' + by + '" width="' + bw + '" height="' + bh + '" rx="4"/>';
-      if (r.hidden) out += '<rect x="' + LW + '" y="' + by + '" width="' + bw + '" height="' + bh + '" rx="4" fill="url(#hatch)" opacity=".9"/>';
-      else if (r.v > 0) { var w = Math.max(4, bw * r.v / max); out += '<rect class="' + (opt.cls || 'bar') + '" x="' + LW + '" y="' + by + '" width="' + w.toFixed(1) + '" height="' + bh + '" rx="4"/>'; if (r.mark != null) { var mx = LW + Math.max(2, bw * r.mark / max); out += '<line class="tick" x1="' + mx.toFixed(1) + '" x2="' + mx.toFixed(1) + '" y1="' + (by - 3) + '" y2="' + (by + bh + 3) + '"/>'; } }
+      out += '<rect class="track" x="' + LW + '" y="' + by + '" width="' + bw + '" height="' + bh + '"/>';
+      if (r.hidden) out += '<rect x="' + LW + '" y="' + by + '" width="' + bw + '" height="' + bh + '" fill="url(#hatch)" opacity=".9"/>';
+      else if (r.v > 0) { var w = Math.max(4, bw * r.v / max); out += '<rect class="' + (opt.cls || 'bar') + '" x="' + LW + '" y="' + by + '" width="' + w.toFixed(1) + '" height="' + bh + '"/>'; if (r.mark != null) { var mx = LW + Math.max(2, bw * r.mark / max); out += '<line class="tick" x1="' + mx.toFixed(1) + '" x2="' + mx.toFixed(1) + '" y1="' + (by - 3) + '" y2="' + (by + bh + 3) + '"/>'; } }
       out += '<text class="val" x="' + (LW + bw + 8) + '" y="' + (by + bh - 3) + '">' + esc(r.hidden ? 'under ' + MG : r.text) + '</text>';
       out += '<rect class="hit" x="0" y="' + y + '" width="' + W + '" height="' + rh + '"/></g>';
     });
@@ -126,8 +146,8 @@ footer a { color: var(--gold); }
     cols.forEach(function (c, i) {
       var x = left + i * (cw + gap), h = c.hidden ? ph : Math.max(c.v > 0 ? 4 : 0, ph * (c.v || 0) / max), y = top + ph - h;
       out += '<g><title>' + esc(c.label + ' sessions: ' + (c.hidden ? 'fewer than ' + MG + ' players' : num(c.v) + ' players')) + '</title>';
-      if (c.hidden) out += '<rect x="' + x.toFixed(1) + '" y="' + top + '" width="' + cw.toFixed(1) + '" height="' + ph + '" rx="4" fill="url(#hatch)"/>';
-      else if (h > 0) out += '<rect class="bar" x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + cw.toFixed(1) + '" height="' + h.toFixed(1) + '" rx="4"/>';
+      if (c.hidden) out += '<rect x="' + x.toFixed(1) + '" y="' + top + '" width="' + cw.toFixed(1) + '" height="' + ph + '" fill="url(#hatch)"/>';
+      else if (h > 0) out += '<rect class="bar" x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + cw.toFixed(1) + '" height="' + h.toFixed(1) + '"/>';
       out += '<text class="val" text-anchor="middle" x="' + (x + cw / 2).toFixed(1) + '" y="' + (c.hidden ? top + ph / 2 + 4 : y - 5).toFixed(1) + '">' + esc(c.hidden ? '<' + MG : big(c.v)) + '</text>';
       out += '<text class="lab" text-anchor="middle" x="' + (x + cw / 2).toFixed(1) + '" y="' + (H - bottom + 18) + '">' + esc(c.label) + '</text>';
       out += '<rect class="hit" x="' + x.toFixed(1) + '" y="0" width="' + cw.toFixed(1) + '" height="' + H + '"/></g>';
@@ -144,6 +164,22 @@ footer a { color: var(--gold); }
   function card(id, title, what, body) { return '<section class="card" id="' + id + '"><h2>' + esc(title) + '</h2>' + (what ? '<p class="what">' + esc(what) + '</p>' : '') + body + '</section>'; }
   var hiddenLegend = '<div class="legend"><span><i class="hatch"></i>fewer than ' + MG + ' players: hidden</span></div>';
 
+  var BENCH = {}; try { BENCH = JSON.parse(document.getElementById('bench-text').textContent); } catch (e) { /* no bench card */ }
+  /** the bench's questions with enough answers: the closest three, the clearest three, then all of them */
+  function benchCard(V) {
+    var q = (V && V.q) || {}, rows = Object.keys(q).filter(function (k) { return BENCH[k] && Array.isArray(q[k]); }).map(function (k) { return { t: BENCH[k], p: Math.max(1, Math.min(99, Math.round(q[k][0] * 100))), n: q[k][1] }; });
+    if (!rows.length) return '';
+    var row = function (r) {
+      var side = function (i) { var p = i ? 100 - r.p : r.p; return '<span class="' + (p >= 50 ? 'most' : '') + '">' + p + '% ' + esc(r.t[i + 1]) + '</span>'; };
+      return '<div class="bq"><p>' + esc(r.t[0]) + '</p><div class="bs" aria-hidden="true"><i class="' + (r.p >= 50 ? 'most' : '') + '" style="width:' + r.p + '%"></i><i class="' + (r.p <= 50 ? 'most' : '') + '" style="width:' + (100 - r.p) + '%"></i></div><div class="be">' + side(0) + side(1) + '</div></div>';
+    };
+    var by = rows.slice().sort(function (a, b) { return Math.abs(a.p - 50) - Math.abs(b.p - 50); }), body;
+    if (by.length <= 6) body = by.map(row).join('');
+    else body = '<p class="sub2">Too close to call</p>' + by.slice(0, 3).map(row).join('') + '<p class="sub2">Nearly settled</p>' + by.slice(-3).reverse().map(row).join('') +
+      '<details><summary>Show the other ' + (by.length - 6) + '</summary>' + by.slice(3, -3).map(row).join('') + '</details>';
+    return card('bench', 'On the bench', 'How players answered the locals on the bench in town. No answer is wrong.', body);
+  }
+
   function render(S) {
     MG = S.minGroup || 20; document.getElementById('mg').textContent = MG;
     hiddenLegend = '<div class="legend"><span><i class="hatch"></i>fewer than ' + MG + ' players: hidden</span></div>';
@@ -157,6 +193,8 @@ footer a { color: var(--gold); }
       '<div class="tile"><b>' + big(T && T.tips) + '</b><span>tip balls</span></div>' +
       '<div class="tile"><b>' + big(T && T.gold) + '</b><span>gold balls</span></div>' +
       '<div class="tile"><b>' + (T && T.credits != null ? num(T.credits) : '–') + '</b><span>saw the credits</span></div></div>');
+    // the bench in town: how everyone answered
+    h += benchCard(S.votes);
     // funnel
     var F = S.funnel || [], all = (F[0] && F[0].n) || S.players;
     h += card('funnel', 'How far players got', 'Players who reached each range (everyone starts at Mudbank).',
@@ -185,7 +223,7 @@ footer a { color: var(--gold); }
       table(['Sessions', 'Players'], Se.map(function (s) { return [s.b, s.hidden ? '<' + MG : num(s.n)]; })));
     // fps by device
     var Fp = (S.fps || []).filter(function (f) { return !f.hidden; });
-    h += card('fps', 'Frame rate', 'Frames a second, the middle player on each kind of device. The white tick: their slowest moments (5th percentile).',
+    h += card('fps', 'Frame rate', 'Frames a second, the middle player on each kind of device. The white tick: their slowest moments.',
       (Fp.length ? hbars(Fp.map(function (f) { return { label: DEVICES[f.device] || f.device, v: f.med, mark: f.p5, text: Math.round(f.med) + ' fps', tip: (DEVICES[f.device] || f.device) + ': ' + Math.round(f.med) + ' fps, slowest moments ' + Math.round(f.p5) + ' fps (' + num(f.n) + ' players)' }; }), { aria: 'Median frame rate by device', max: 60, valW: 64 }) : '<p class="what">Not enough players on any one kind of device yet.</p>') +
       table(['Device', 'Median fps', 'Slow moments', 'Players'], (S.fps || []).map(function (f) { return [DEVICES[f.device] || f.device, f.hidden ? '' : Math.round(f.med), f.hidden ? '' : Math.round(f.p5), f.hidden ? '<' + MG : num(f.n)]; })));
     main.innerHTML = h;
@@ -213,6 +251,7 @@ footer a { color: var(--gold); }
       sessions: [{ b: '1', n: 402 }, { b: '2', n: 288 }, { b: '3-5', n: 466 }, { b: '6-10', n: 371 }, { b: '11-20', n: 214 }, { b: '21+', n: null, hidden: true }],
       sessionMin: 38,
       fps: [{ device: 'phone', n: 1104, med: 59, p5: 41 }, { device: 'tablet', n: 96, med: 60, p5: 48 }, { device: 'desktop', n: 588, med: 60, p5: 52 }, { device: 'deck', n: null, hidden: true }],
+      votes: { v: 1, q: Object.keys(BENCH).reduce(function (o, k, i) { o[k] = [[0.64, 0.51, 0.28, 0.83, 0.45, 0.57, 0.38, 0.72, 0.49, 0.61, 0.9][(i * 7) % 11], 420 + (i * 37) % 600]; return o; }, {}) },
       totals: { players: n, balls: 48213977, tips: 391240, gold: 21877, credits: 287 }
     };
   }

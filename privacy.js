@@ -1,5 +1,5 @@
 // site/privacy.js: the "Back to the game" buttons and the language switcher of the privacy pages (site/privacy*.html).
-// Ben, round 4: on the iPhone home-screen app the policy took over the app with no way back. Back goes back in history
+// the owner, round 4: on the iPhone home-screen app the policy took over the app with no way back. Back goes back in history
 // when the player came here from the game (so the game picks up where it was), otherwise it is a plain link to ./ (the
 // game, next to these pages). The language switcher replaces the page instead of adding to history, so one Back still
 // reaches the game. Without this script both are plain links and still work.

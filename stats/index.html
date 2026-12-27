@@ -77,21 +77,31 @@ footer a { color: var(--gold); display: inline-flex; align-items: center; min-he
 .legend .hatch { background: repeating-linear-gradient(135deg, var(--hatch) 0 3px, #1a110c 3px 6px); border: 1px solid #6b5140; }
 [hidden] { display: none !important; }
 :focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.ledger { margin: 14px 0 0; padding: 16px 18px; background: #18433c; border: 2px solid #978055; box-shadow: inset 0 0 0 3px #15362f; color: #fff1d2; }
+.ledger h2 { color: #ffdd88; font-size: 20px; margin: 0 0 5px }
+.ledger p { margin: 5px 0; line-height: 1.36 }
+.ledger .slip { background: #ffeec9; color: #3b241b; border-bottom: 3px solid #bc8754; margin: 13px -4px 2px; padding: 11px 14px; }
+.ledger .slip strong { font-family: Fredoka, sans-serif; color: #792915 }
+.ledger .slip span { display: block; font-size: 14px; padding-top: 5px }
+.ledger ul { list-style: none; padding: 0; margin: 4px 0 8px }
+.ledger li { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px dashed #6d947e; align-items: baseline; padding: 7px 0 }
+.ledger li b { color: #fff5cd; font: 600 21px 'Fredoka', sans-serif; text-align: right }
+.ledger .smallprint { font-size: 14px; color: #cfe2c9 }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
     <div class="top" aria-hidden="true"><img class="art" src="header.png" width="564" height="138" alt=""><div class="logo">RANGE RAT</div></div>
-    <h1>Play stats</h1>
-    <p class="sub" id="sub">From players who chose to share anonymous play stats.</p>
-    <span class="demo" id="demo" hidden>Demo: made-up numbers, not real players</span>
+    <h1>The clubhouse ledger</h1>
+    <p class="sub" id="sub">Play stats from people who chose to share. Each device counts once.</p>
+    <span class="demo" id="demo" hidden>Demo numbers · For illustration only</span>
   </header>
   <main id="main" aria-live="polite">
     <section class="card state" id="loading"><p class="big">Loading…</p></section>
   </main>
   <footer>
-    <p>Only totals and medians are shown. Any group of fewer than <span id="mg">20</span> players stays hidden. This page has no trackers or ads.</p>
+    <p>Only grouped results are shown. Any group of fewer than <span id="mg">20</span> devices stays hidden. This page has no trackers or ads.</p>
     <p><a href="../">Play Range Rat</a> · <a href="../privacy.html">Privacy</a></p>
   </footer>
 </div>
@@ -180,14 +190,39 @@ footer a { color: var(--gold); display: inline-flex; align-items: center; min-he
     return card('bench', 'On the bench', 'How players answered the locals on the bench in town. No answer is wrong.', body);
   }
 
+  // Use only public summaries. Each median has its own minimum sample.
+  function ledger(S) {
+    var p = S.peers, T = S.totals, rows = '', slip = '';
+    function middle(key, text, fmt) {
+      var a = p && p.q && p.q[key];
+      if (!p || !(p.n >= Math.max(50, MG)) || !Array.isArray(a) || a.length !== 7 ||
+          !Number.isFinite(a[3]) || a[3] < 0) return;
+      rows += '<li><span>' + text + '</span><b>' + fmt(a[3]) + '</b></li>';
+    }
+    middle('walkM', 'Distance walked', function (m) { return m >= 1000 ? (m / 1000).toFixed(1) + ' km' : num(m) + ' m'; });
+    middle('bonked', 'Hits from a stray shot', num);
+    middle('goldBalls', 'Gold balls found', num);
+    middle('sittings', 'Visits to the range', num);
+    middle('own', 'Balls carried by the rat', function (x) { return (x / 10).toFixed(1) + '%'; });
+    if (T && T.players >= MG && Number.isSafeInteger(T.balls) && T.balls > 0 &&
+        Number.isSafeInteger(T.gold) && T.gold > 0 && T.gold <= T.balls) {
+      slip = '<p class="slip"><strong>One gold ball in about ' + num(T.balls / T.gold) +
+        ' pickups</strong><span>Across the latest saves shared by ' + num(T.players) + ' devices. Your luck may vary.</span></p>';
+    }
+    if (!rows && !slip) return '';
+    return '<section class="ledger" id="ledger"><h2>' + (rows ? 'By the time the credits roll' : 'On the range') + '</h2>' +
+      (rows ? '<ul>' + rows + '</ul><p class="smallprint">Each line shows the middle result from at least 50 finished runs.</p>' : '') + slip + '</section>';
+  }
+
   function render(S) {
-    MG = S.minGroup || 20; document.getElementById('mg').textContent = MG;
+    MG = Math.max(20, Number(S.minGroup) || 20); document.getElementById('mg').textContent = MG;
     hiddenLegend = '<div class="legend"><span><i class="hatch"></i>fewer than ' + MG + ' players: hidden</span></div>';
     var h = '';
-    if (S.players == null) { show('few'); return; }
+    if (!(S.players >= MG)) { show('few'); return; }
+    h += ledger(S);
     // fun totals
-    var T = S.totals;
-    h += card('totals', 'Everyone together', (S.asOf && S.asOf !== 'demo' ? 'As of ' + S.asOf + '. ' : '') + num(S.players) + ' players share their stats.',
+    var T = S.totals && S.totals.players >= MG ? S.totals : null;
+    h += card('totals', 'Everyone together', (S.asOf && S.asOf !== 'demo' ? 'As of ' + S.asOf + '. ' : '') + num(S.players) + ' devices have shared stats. Pickup totals use the last save reported by each device and can change when someone starts over.',
       '<div class="tiles">' +
       '<div class="tile"><b>' + big(T && T.balls) + '</b><span>golf balls picked up</span></div>' +
       '<div class="tile"><b>' + big(T && T.tips) + '</b><span>tip balls</span></div>' +
@@ -252,6 +287,7 @@ footer a { color: var(--gold); display: inline-flex; align-items: center; min-he
       sessionMin: 38,
       fps: [{ device: 'phone', n: 1104, med: 59, p5: 41 }, { device: 'tablet', n: 96, med: 60, p5: 48 }, { device: 'desktop', n: 588, med: 60, p5: 52 }, { device: 'deck', n: null, hidden: true }],
       votes: { v: 1, q: Object.keys(BENCH).reduce(function (o, k, i) { o[k] = [[0.64, 0.51, 0.28, 0.83, 0.45, 0.57, 0.38, 0.72, 0.49, 0.61, 0.9][(i * 7) % 11], 420 + (i * 37) % 600]; return o; }, {}) },
+      peers: { n: 287, q: { walkM: [500,900,1970,3450,5300,6440,7380], bonked: [2,3,7,18,26,38,47], goldBalls: [3,9,24,36,49,60,78], sittings: [2,4,7,13,16,24,29], own: [41,60,133,285,438,667,773] } },
       totals: { players: n, balls: 48213977, tips: 391240, gold: 21877, credits: 287 }
     };
   }
@@ -262,7 +298,7 @@ footer a { color: var(--gold); display: inline-flex; align-items: center; min-he
     var done = false, t = setTimeout(function () { if (!done) { done = true; show('error'); } }, 8000);
     fetch(endpoint + '/v1/stats', { mode: 'cors', credentials: 'omit', cache: 'default', referrerPolicy: 'no-referrer' })
       .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
-      .then(function (S) { if (done) return; done = true; clearTimeout(t); if (!valid(S)) throw new Error('shape'); render(S); })
+      .then(function (S) { if (done) return; if (!valid(S)) throw new Error('shape'); render(S); done = true; clearTimeout(t); })
       .catch(function () { if (done) return; done = true; clearTimeout(t); show('error'); });
   }
   if (qs.get('demo') === '1') { document.getElementById('demo').hidden = false; document.getElementById('sub').textContent = 'What this page will look like once players share their stats.'; render(demo()); }
